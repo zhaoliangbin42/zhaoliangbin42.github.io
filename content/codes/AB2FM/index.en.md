@@ -3,21 +3,19 @@ title: "High-Resolution Uplink Sensing in Millimeter-Wave ISAC Systems"
 date: 2025-11-16
 image: "index.assets/banner.png"
 author: "Liangbin"
+math: true
+translationKey: "code-ab2fm"
 summary: "Simulation for paper \"High-Resolution Uplink Sensing in Millimeter-Wave ISAC Systems\""
 updated_date: 2025-11-16
 paper_url: "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11071294"
 github_url: "https://github.com/zhaoliangbin42/UplinkSensing_mmWave"
 ---
 
-
-
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![MATLAB](https://img.shields.io/badge/MATLAB-2025a-blue.svg)](https://www.mathworks.com/) [![ArXiv](https://img.shields.io/badge/ArXiv-2503.10107-green.svg)](https://arxiv.org/abs/2503.10107)
+Requires MATLAB 2025a. The code is available under the [MIT license](https://opensource.org/licenses/MIT).
 
 ## Introduction
 
 This repository provides a demonstrative implementation of the algorithms presented in the paper ["High-Resolution Uplink Sensing in Millimeter-Wave ISAC Systems"](https://arxiv.org/abs/2503.10107). The code simulates an uplink sensing framework based on millimeter-wave hybrid arrays, enabling high-precision target parameter estimation.
-
 
 The simulation generates a scene with $L_s$ static targets and $L_d$ dynamic targets, each with different distances, velocities, and angles of arrival (AoA). The system first performs high-resolution AoA estimation followed by AoA-based 2D-FFT-MUSIC (AB2FM) for target parameter estimation.
 

@@ -3,6 +3,8 @@ title: "Passive Sensing for Multiple Vehicles in Bi-static ISAC Systems"
 date: 2025-09-30
 image: "index.assets/banner.png"
 author: "Liangbin"
+math: true
+translationKey: "code-swip_music"
 summary: "VTC 2025 Spring 论文《Passive Sensing for Multiple Vehicles in Bi-static ISAC Systems》的仿真代码与实现说明。"
 updated_date: 2025-09-30
 paper_url: "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11174283"
@@ -10,7 +12,7 @@ github_url: "https://github.com/zhaoliangbin42/VTC2025-SWIP-MUSIC"
 
 ---
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![MATLAB](https://img.shields.io/badge/MATLAB-2025a-blue.svg)](https://www.mathworks.com/) [![VTC 2025](https://img.shields.io/badge/VTC-2025-orange.svg)](https://vtc2025-spring.ieee-vtc.org/)
+运行环境为 MATLAB 2025a。代码采用 [MIT 许可](https://opensource.org/licenses/MIT)。
 
 ## 简介
 
@@ -21,7 +23,6 @@ github_url: "https://github.com/zhaoliangbin42/VTC2025-SWIP-MUSIC"
 2. **SWIP-MUSIC 算法**结合周期图与 MUSIC 方法，实现稳健的时偏估计。
 3. 采用基于周期图的算法进行**多普勒—时延联合估计**，恢复车辆参数。
 4. 对估计结果与算法性能进行**完整可视化**。
-
 
 ## 快速开始
 

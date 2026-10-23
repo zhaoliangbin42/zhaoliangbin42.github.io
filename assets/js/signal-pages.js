@@ -24,41 +24,6 @@ function initializeSignalPages() {
       count.textContent = `${visible} ${count.dataset.rpCountUnit}`;
     });
   });
-
-  document.querySelectorAll("[data-rp-copy-target]").forEach((button) => {
-    const source = document.getElementById(button.dataset.rpCopyTarget);
-    const label = button.querySelector("[data-rp-copy-label]");
-    const status = document.getElementById(
-      button.getAttribute("aria-describedby"),
-    );
-    if (!source || !label || !status) return;
-    let resetTimer;
-    button.hidden = false;
-    button.addEventListener("click", async () => {
-      window.clearTimeout(resetTimer);
-      button.disabled = true;
-      button.setAttribute("aria-busy", "true");
-      try {
-        if (!navigator.clipboard?.writeText)
-          throw new Error("Clipboard is unavailable");
-        await navigator.clipboard.writeText(source.textContent);
-        label.textContent = button.dataset.rpCopyDone;
-        status.textContent = button.dataset.rpCopySuccess;
-        status.classList.remove("rp-copy-error");
-        resetTimer = window.setTimeout(() => {
-          label.textContent = button.dataset.rpCopyIdle;
-          status.textContent = "";
-        }, 3500);
-      } catch {
-        label.textContent = button.dataset.rpCopyIdle;
-        status.textContent = button.dataset.rpCopyError;
-        status.classList.add("rp-copy-error");
-      } finally {
-        button.disabled = false;
-        button.removeAttribute("aria-busy");
-      }
-    });
-  });
 }
 
 if (document.readyState === "loading") {

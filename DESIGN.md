@@ -37,7 +37,7 @@ Manrope is locally hosted for Latin letters. Chinese uses the system sans stack,
 ## Layout and interaction
 
 - Use flat editorial rows, generous spacing, and simple rules. Avoid nested cards, decorative badges and heavy shadows.
-- Main navigation links to Research, Writing, Projects, and About pages, not homepage anchors.
+- Main navigation links to Research, Blog, Projects, and About pages, not homepage anchors.
 - Language switching goes to the corresponding page and preserves the topic. Do not present an untranslated body as an English article.
 - On scroll, the same home name moves into the header. The surname clears the first word before their baselines merge. Position and scale ease continuously, and scroll frames only change transforms and opacity; sizes are measured outside the animation loop. The heading stays readable with JavaScript disabled.
 - The copper field is an approved image, displaced by scroll position only. No time-driven animation runs while idle. Reduced-motion mode keeps the field static and snaps the name between its two positions.
@@ -87,3 +87,9 @@ The normal `npm run build` still creates `docs/` for an explicitly requested rel
 - Homepage feature explanations use text beside screenshots on desktop. Do not stretch reading or Library screenshots across the whole page.
 - Use actual ChatGPT conversations with harmless educational content for product captures. Capture at high pixel density, crop out unrelated UI, and keep lossless responsive images with an original-size viewing link. Remove added gray picture frames.
 - Both Chinese and English product pages share English-interface screenshots: `reader.png`, `library.png`, `composer.png`, `export.png`, and `settings.png` under `assets/ai-markdone/images/guide/`. Localize alt text and captions, not screenshot files; do not add language suffixes.
+
+## Markdown articles
+
+- Research paper details, code notes, and blog posts share the same Markdown article layout. Keep paper explanations in their bilingual content files; publication metadata and BibTeX remain in `data/signal/research.json`, rendered as ordinary lists and fenced code with the `publication` shortcode.
+- The visible navigation name is 博客 / Blog; retain `/writing/` and existing article URLs.
+- Body text stays 18px on desktop and 17px on phones. Code and tables retain readable sizes and scroll within focusable regions; figures open the original image without decorative frames.

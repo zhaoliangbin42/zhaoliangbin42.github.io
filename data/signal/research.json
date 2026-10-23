@@ -18,53 +18,6 @@
         "zh": "从毫米波上行通信中，估计目标的角度、距离与速度。",
         "en": "Estimating angles, ranges, and velocities from millimeter-wave uplink signals."
       },
-      "question": {
-        "zh": "基于毫米波混合阵列的上行感知框架。",
-        "en": "An uplink sensing framework based on millimeter-wave hybrid arrays."
-      },
-      "overview": {
-        "zh": "代码仿真了一个基于毫米波混合阵列的上行感知框架，用于高精度目标参数估计。仿真场景包含具有不同距离、速度和到达角的静态目标与动态目标。系统首先进行高分辨率到达角估计，再利用基于到达角的二维 FFT-MUSIC（AB2FM）算法估计目标参数。",
-        "en": "The code simulates an uplink sensing framework based on millimeter-wave hybrid arrays, enabling high-precision target parameter estimation. The simulation generates a scene with static and dynamic targets, each with different distances, velocities, and angles of arrival (AoA). The system first performs high-resolution AoA estimation followed by AoA-based 2D-FFT-MUSIC (AB2FM) for target parameter estimation."
-      },
-      "steps": [
-        {
-          "label": "AoA",
-          "title": {
-            "zh": "到达角估计",
-            "en": "AoA estimation"
-          },
-          "text": {
-            "zh": "基于频域平滑的 MUSIC 算法进行高分辨率到达角估计。",
-            "en": "High-resolution AoA estimation using MUSIC based on frequency-domain smoothing."
-          }
-        },
-        {
-          "label": "Beamforming",
-          "title": {
-            "zh": "波束形成",
-            "en": "Beamforming"
-          },
-          "text": {
-            "zh": "支持 Bartlett、零空间、SINR 优化以及混合波束形成策略。",
-            "en": "Multiple beamforming strategies, including Bartlett, Null-Space, SINR optimization, and hybrid approaches."
-          }
-        },
-        {
-          "label": "AB2FM",
-          "title": {
-            "zh": "多普勒与时延联合估计",
-            "en": "Joint Doppler–delay estimation"
-          },
-          "text": {
-            "zh": "利用基于到达角的二维 FFT-MUSIC（AB2FM）算法，联合估计目标的多普勒与时延。",
-            "en": "AoA-based 2D-FFT-MUSIC (AB2FM) for joint Doppler–delay estimation."
-          }
-        }
-      ],
-      "codeNote": {
-        "zh": "MATLAB 仿真包含角度估计、波束形成与时延—多普勒估计。Main.m 设置场景，Params.m 配置阵列和信号参数。",
-        "en": "The MATLAB simulation includes angle estimation, beamforming, and delay–Doppler estimation. Main.m sets up the scenario; Params.m configures the array and signal parameters."
-      },
       "bibtex": "@ARTICLE{Zhao2025HighResolution,\n  author={Zhao, Liangbin and Ni, Zhitong and Feng, Yimeng and Li, Jianguo and Bu, Xiangyuan and Andrew Zhang, J.},\n  journal={IEEE Transactions on Communications},\n  title={High-Resolution Uplink Sensing in Millimeter-Wave ISAC Systems},\n  year={2025},\n  volume={73},\n  number={11},\n  pages={12680-12695},\n  doi={10.1109/TCOMM.2025.3585582}\n}",
       "materialsPath": "/codes/ab2fm/"
     },
@@ -85,53 +38,6 @@
       "summary": {
         "zh": "在时钟不同步的双基地系统中，感知多辆车的运动。",
         "en": "Sensing multiple vehicles in a bistatic system with unsynchronized clocks."
-      },
-      "question": {
-        "zh": "双基地通信感知一体化系统中的多车辆被动感知。",
-        "en": "Passive sensing of multiple vehicles in a bi-static ISAC system."
-      },
-      "overview": {
-        "zh": "代码仿真了一个双基地通信感知一体化（ISAC）系统，用于对多辆车进行被动感知。主要包括用于快拍扩增的前后向平滑算法、结合周期图与 MUSIC 的 SWIP-MUSIC 时偏估计，以及基于周期图的多普勒与时延联合估计。",
-        "en": "The code simulates a bi-static Integrated Sensing and Communication (ISAC) system for passive sensing of multiple vehicles. It includes forward-backward smoothing for snapshot augmentation, SWIP-MUSIC combining periodogram and MUSIC methods for time-offset estimation, and periodogram-based joint Doppler–delay estimation."
-      },
-      "steps": [
-        {
-          "label": "Snapshots",
-          "title": {
-            "zh": "前后向平滑",
-            "en": "Forward-backward smoothing"
-          },
-          "text": {
-            "zh": "利用前后向平滑（FBS）算法扩增快拍。",
-            "en": "FBS (Forward-Backward Smoothing) for snapshot augmentation."
-          }
-        },
-        {
-          "label": "SWIP-MUSIC",
-          "title": {
-            "zh": "时偏估计",
-            "en": "Time-offset estimation"
-          },
-          "text": {
-            "zh": "SWIP-MUSIC 结合周期图与 MUSIC 方法进行时偏估计。",
-            "en": "SWIP-MUSIC combines periodogram and MUSIC methods for time-offset estimation."
-          }
-        },
-        {
-          "label": "Delay–Doppler",
-          "title": {
-            "zh": "多普勒与时延联合估计",
-            "en": "Joint Doppler–delay estimation"
-          },
-          "text": {
-            "zh": "利用基于周期图的算法，联合估计多普勒与时延。",
-            "en": "Joint Doppler–delay estimation using periodogram-based algorithms."
-          }
-        }
-      ],
-      "codeNote": {
-        "zh": "从 main.m 运行仿真，在 params.m 中调整参数。仓库还包含会议演示的 LaTeX 源文件与 PDF。",
-        "en": "Run main.m to start the simulation and adjust parameters in params.m. The repository also includes the conference presentation as LaTeX source and PDF."
       },
       "bibtex": "@INPROCEEDINGS{Zhao2025PassiveSensing,\n  author={Zhao, Liangbin and Feng, Yimeng and Ni, Zhitong and Bu, Xiangyuan},\n  booktitle={2025 IEEE 101st Vehicular Technology Conference (VTC2025-Spring)},\n  title={Passive Sensing for Multiple Vehicles in Bi-Static ISAC Systems},\n  year={2025},\n  pages={1-6},\n  doi={10.1109/VTC2025-Spring65109.2025.11174283}\n}",
       "materialsPath": "/codes/swip_music/"
@@ -172,9 +78,7 @@
   "copy": {
     "zh": {
       "eyebrow": "RESEARCH",
-      "heading": [
-        "科研成果"
-      ],
+      "heading": ["科研成果"],
       "intro": "目前主要研究方向为无线通信（wireless communication）、信号处理（signal processing）以及通信感知一体化（integrated sensing and communication, ISAC）。",
       "collection": "发表论文",
       "topics": [
@@ -218,9 +122,7 @@
     },
     "en": {
       "eyebrow": "RESEARCH",
-      "heading": [
-        "Research"
-      ],
+      "heading": ["Research"],
       "intro": "My main research areas are wireless communication, signal processing, and integrated sensing and communication (ISAC).",
       "collection": "Publications",
       "topics": [

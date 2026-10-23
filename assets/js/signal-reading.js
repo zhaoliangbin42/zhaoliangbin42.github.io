@@ -136,6 +136,7 @@
       toolbar.className = "wp-code-toolbar";
       const label = document.createElement("span");
       const code = pre.querySelector("code");
+      pre.tabIndex = 0;
       label.textContent =
         code?.dataset.lang ||
         [...(code?.classList || [])]
@@ -164,7 +165,32 @@
       block.append(toolbar, pre);
     });
 
+    body.querySelectorAll("table").forEach((table) => {
+      if (table.closest(".wp-table-scroll")) return;
+      const wrapper = document.createElement("div");
+      wrapper.className = "wp-table-scroll";
+      wrapper.tabIndex = 0;
+      wrapper.setAttribute("role", "region");
+      wrapper.setAttribute(
+        "aria-label",
+        body.lang.startsWith("zh")
+          ? "表格，可横向滚动"
+          : "Table, scroll horizontally",
+      );
+      table.before(wrapper);
+      wrapper.append(table);
+    });
+
     body.querySelectorAll("img").forEach((image) => {
+      if (!image.closest("a")) {
+        const link = document.createElement("a");
+        link.className = "wp-image-link";
+        link.href = image.currentSrc || image.src;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        image.before(link);
+        link.append(image);
+      }
       const onError = () => {
         if (image.dataset.wpFailed) return;
         image.dataset.wpFailed = "true";

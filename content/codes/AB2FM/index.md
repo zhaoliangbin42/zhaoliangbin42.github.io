@@ -3,21 +3,19 @@ title: "High-Resolution Uplink Sensing in Millimeter-Wave ISAC Systems"
 date: 2025-11-16
 image: "index.assets/banner.png"
 author: "Liangbin"
+math: true
+translationKey: "code-ab2fm"
 summary: "论文《High-Resolution Uplink Sensing in Millimeter-Wave ISAC Systems》的仿真代码与实现说明。"
 updated_date: 2025-11-16
 paper_url: "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11071294"
 github_url: "https://github.com/zhaoliangbin42/UplinkSensing_mmWave"
 ---
 
-
-
-
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![MATLAB](https://img.shields.io/badge/MATLAB-2025a-blue.svg)](https://www.mathworks.com/) [![ArXiv](https://img.shields.io/badge/ArXiv-2503.10107-green.svg)](https://arxiv.org/abs/2503.10107)
+运行环境为 MATLAB 2025a。代码采用 [MIT 许可](https://opensource.org/licenses/MIT)。
 
 ## 简介
 
 本仓库提供论文 ["High-Resolution Uplink Sensing in Millimeter-Wave ISAC Systems"](https://arxiv.org/abs/2503.10107) 中算法的演示实现。代码仿真了一个基于毫米波混合阵列的上行感知框架，用于高精度目标参数估计。
-
 
 仿真生成一个包含 $L_s$ 个静态目标和 $L_d$ 个动态目标的场景，各目标具有不同的距离、速度和到达角（AoA）。系统首先进行高分辨率到达角估计，再使用基于到达角的二维 FFT-MUSIC（AB2FM）算法估计目标参数。
 

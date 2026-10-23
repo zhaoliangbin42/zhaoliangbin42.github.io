@@ -23,7 +23,7 @@
   {{ end }}</div>
 </section>
 <section class="section writing-section">
-  <div class="section-heading home-section-heading"><div><h2>{{ $copy.writingHeading }}</h2><p>{{ $copy.writingIntro }}</p></div><a class="text-link" href="{{ "/writing/" | relLangURL }}">{{ cond $zh "全部文章" "All writing" }}{{ partial "signal/icon.html" "arrow-up-right" }}</a></div>
+  <div class="section-heading home-section-heading"><div><h2>{{ $copy.writingHeading }}</h2><p>{{ $copy.writingIntro }}</p></div><a class="text-link" href="{{ "/writing/" | relLangURL }}">{{ cond $zh "全部文章" "All posts" }}{{ partial "signal/icon.html" "arrow-up-right" }}</a></div>
   <div class="article-list">{{ range first 3 (where site.RegularPages "Section" "notes").ByDate.Reverse }}<a class="article" href="{{ .RelPermalink }}"><span class="article-category">{{ with .Params.categories }}{{ index . 0 }}{{ else }}{{ cond $zh "笔记" "Notes" }}{{ end }}</span><span class="article-title">{{ .Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ partial "signal/icon.html" "arrow-up-right" }}</a>{{ end }}</div>
 </section>
 <section class="section projects-section">

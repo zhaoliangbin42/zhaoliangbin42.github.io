@@ -1,0 +1,11 @@
+{{- $paper := index (where hugo.Data.signal.research.papers "id" .Page.Params.paper) 0 -}}
+{{- $en := eq .Page.Language.Lang "en" -}}
+{{- if eq (.Get 0) "citation" -}}
+  {{- .Page.RenderString (dict "display" "block") (printf "```bibtex\n%s\n```" $paper.bibtex) -}}
+{{- else -}}
+  {{- $text := printf "- **%s**: %s\n- **%s**: %s, %s. %s\n- **DOI**: [%s](https://doi.org/%s)\n\n[%s](%s) · [%s](%s)" (cond $en "Authors" "作者") $paper.authors (cond $en "Published in" "发表信息") $paper.venue $paper.year $paper.publication $paper.doi $paper.doi (cond $en "Read the paper" "阅读论文") $paper.paperUrl (cond $en "Source code" "开源代码") $paper.codeUrl -}}
+  {{- with $paper.preprintUrl -}}
+    {{- $text = printf "%s · [%s](%s)" $text (cond $en "Preprint" "预印本") . -}}
+  {{- end -}}
+  {{- .Page.RenderString (dict "display" "block") $text -}}
+{{- end -}}

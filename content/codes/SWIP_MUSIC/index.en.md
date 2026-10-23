@@ -3,6 +3,8 @@ title: "Passive Sensing for Multiple Vehicles in Bi-static ISAC Systems"
 date: 2025-09-30
 image: "index.assets/banner.png"
 author: "Liangbin"
+math: true
+translationKey: "code-swip_music"
 summary: "Simulation for paper \"Passive Sensing for Multiple Vehicles in Bi-static ISAC Systems\", accepted by VTC-2025 Spring"
 updated_date: 2025-09-30
 paper_url: "https://ieeexplore.ieee.org/stamp/stamp.jsp?arnumber=11174283"
@@ -10,7 +12,7 @@ github_url: "https://github.com/zhaoliangbin42/VTC2025-SWIP-MUSIC"
 
 ---
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![MATLAB](https://img.shields.io/badge/MATLAB-2025a-blue.svg)](https://www.mathworks.com/) [![VTC 2025](https://img.shields.io/badge/VTC-2025-orange.svg)](https://vtc2025-spring.ieee-vtc.org/)
+Requires MATLAB 2025a. The code is available under the [MIT license](https://opensource.org/licenses/MIT).
 
 ## Introduction
 
@@ -21,7 +23,6 @@ Key features of this implementation include:
 2. **SWIP-MUSIC algorithm** combining periodogram and MUSIC methods for robust time offset estimation.
 3. **Joint Doppler-delay estimation** using periodogram-based algorithms for comprehensive vehicle parameter recovery.
 4. **Comprehensive visualization** of estimation results and algorithm performance.
-
 
 ## Quick Start
 

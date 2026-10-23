@@ -1,11 +1,11 @@
 {{- $en := eq .Language.Lang "en" -}}
 {{- $copy := dict
-  "title" "我的笔记" "intro" "所思所感，唯笔为证。"
+  "title" "博客" "intro" "所思所感，唯笔为证。"
   "all" "全部文章" "research" "研究笔记" "tools" "工具与开发" "reflections" "日常随笔"
   "search" "搜索文章" "placeholder" "标题、内容或关键词" "clear" "清除搜索"
   "topics" "按主题筛选" "count" "篇文章" "empty" "没有找到匹配的文章。"
   "emptyHint" "换个关键词，或查看全部主题。" "reset" "清除筛选" "read" "阅读全文"
-  "back" "返回写作" "backResearch" "返回研究" "backHome" "返回首页"
+  "back" "返回博客" "backResearch" "返回研究" "backHome" "返回首页"
   "published" "发布于" "summary" "摘要" "toc" "本文目录" "body" "正文"
   "language" "阅读语言" "links" "文章链接" "permalink" "永久链接"
   "next" "继续阅读" "top" "返回文章顶部" "progress" "阅读进度"
@@ -15,12 +15,12 @@
 -}}
 {{- if $en -}}
   {{- $copy = dict
-    "title" "My Notes" "intro" "What I think and feel, kept in writing."
-    "all" "All writing" "research" "Research notes" "tools" "Tools & development" "reflections" "Reflections"
+    "title" "Blog" "intro" "What I think and feel, kept in writing."
+    "all" "All posts" "research" "Research notes" "tools" "Tools & development" "reflections" "Reflections"
     "search" "Search articles" "placeholder" "Title, text, or keyword" "clear" "Clear search"
     "topics" "Filter by topic" "count" "articles" "empty" "No articles match this search."
     "emptyHint" "Try another keyword or browse all topics." "reset" "Clear filters" "read" "Read article"
-    "back" "Back to writing" "backResearch" "Back to research" "backHome" "Back to home"
+    "back" "Back to blog" "backResearch" "Back to research" "backHome" "Back to home"
     "published" "Published" "summary" "Summary" "toc" "On this page" "body" "Article"
     "language" "Read in" "links" "Article links" "permalink" "Permalink"
     "next" "Keep reading" "top" "Back to article top" "progress" "Reading progress"
@@ -35,7 +35,7 @@
 {{- if .IsSection -}}
 <div class="wp-page wp-archive" data-wp-archive data-count-label="{{ $copy.count }}">
   <header class="wp-archive-header">
-    <div><p class="wp-eyebrow">WRITING</p><h1>{{ $copy.title }}</h1><p class="wp-introduction">{{ $copy.intro }}</p></div>
+    <div><p class="wp-eyebrow">BLOG</p><h1>{{ $copy.title }}</h1><p class="wp-introduction">{{ $copy.intro }}</p></div>
     <p class="wp-archive-count"><span>{{ printf "%02d" (len $notes) }}</span>{{ $copy.count }}{{ if $notes }}<small>{{ (index $notes (sub (len $notes) 1)).Date.Format "2006" }} — {{ (index $notes 0).Date.Format "2006" }}</small>{{ end }}</p>
   </header>
   <div class="wp-archive-tools">
@@ -71,10 +71,10 @@
 {{- $backURL := "writing/" | relLangURL -}}
 {{- $backLabel := $copy.back -}}
 {{- $category := "" -}}
-{{- if eq .Section "codes" -}}
+{{- if in (slice "codes" "research") .Section -}}
   {{- $backURL = "research/" | relLangURL -}}
   {{- $backLabel = $copy.backResearch -}}
-  {{- $category = $copy.software -}}
+  {{- $category = cond (eq .Section "codes") $copy.software (cond $en "Research paper" "研究论文") -}}
 {{- else if ne .Section "notes" -}}
   {{- $backURL = "" | relLangURL -}}
   {{- $backLabel = $copy.backHome -}}
@@ -82,8 +82,9 @@
 {{- with .Params.categories -}}
   {{- $category = index $categoryLabels (index . 0) | default (index . 0) -}}
 {{- end -}}
-{{- $toc := replaceRE `<nav[^>]*>|</nav>` "" .TableOfContents | safeHTML -}}
-{{- $summary := .Params.reading_summary | default .Params.summary -}}
+{{- $toc := replaceRE `<nav[^>]*>|</nav>` "" .TableOfContents -}}
+{{- $toc = replaceRE `^\s*<ul>\s*<li>\s*(<ul>[\s\S]*</ul>)\s*</li>\s*</ul>\s*$` `${1}` $toc | safeHTML -}}
+{{- $summary := .Params.reading_summary | default .Params.summary | default .Description -}}
 {{- $body := .Content -}}
 {{- range .Resources.ByType "image" -}}
   {{- /* Legacy raw HTML images do not pass through the Markdown image hook. */ -}}

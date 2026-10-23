@@ -4,7 +4,7 @@
   <div class="header-inner">
     <span class="header-name-anchor">{{ if not .IsHome }}<a class="header-brand" href="{{ site.Home.RelPermalink }}">Liangbin Zhao</a>{{ end }}</span>
     <nav class="desktop-nav" aria-label="{{ cond (eq .Language.Lang "zh") "主要导航" "Main navigation" }}">
-      {{ range $copy.nav }}{{ $path := printf "/%s/" .id }}<a href="{{ $path | relLangURL }}"{{ if or (eq $.Section .id) (and (eq .id "writing") (eq $.Section "notes")) }} aria-current="page"{{ end }}>{{ .label }}</a>{{ end }}
+      {{ range $copy.nav }}{{ $path := printf "/%s/" .id }}<a href="{{ $path | relLangURL }}"{{ if or (eq $.Section .id) (and (eq .id "writing") (eq $.Section "notes")) (and (eq .id "research") (eq $.Section "codes")) }} aria-current="page"{{ end }}>{{ .label }}</a>{{ end }}
     </nav>
     <div class="header-tools">
       <div class="language-switch" aria-label="Language">
