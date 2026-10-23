@@ -12,7 +12,7 @@ github_url: "https://github.com/zhaoliangbin42/VTC2025-SWIP-MUSIC"
 
 ---
 
-Requires MATLAB 2025a. The code is available under the [MIT license](https://opensource.org/licenses/MIT).
+The examples use MATLAB 2025a. The code is available under the [MIT license](https://opensource.org/licenses/MIT).
 
 ## Introduction
 
@@ -29,6 +29,22 @@ Key features of this implementation include:
 Simply run the `main.m`.
 
 All parameters are configured in `params.m` and will be loaded automatically.
+
+### First run
+
+1. Download the [source repository](https://github.com/zhaoliangbin42/VTC2025-SWIP-MUSIC), or clone it:
+
+   ```bash
+   git clone https://github.com/zhaoliangbin42/VTC2025-SWIP-MUSIC.git
+   ```
+
+2. Open the repository root in MATLAB and make it the current folder. Keep `main.m`, `params.m`, and `Funcs/` in their supplied directory structure.
+3. Run `main.m` with the supplied parameters. Use this result as a reference before editing `params.m`.
+4. Change the desired settings in `params.m`, rerun `main.m`, and compare the estimation plots. Keep a record of the parameter changes when comparing runs.
+
+### Simulation stages
+
+The implementation includes signal generation with timing offset and carrier-frequency offset, forward-backward smoothing for snapshot augmentation, SWIP-MUSIC for time-offset estimation, and periodogram-based joint Doppler–delay estimation. The following directory listing identifies the corresponding files so you can follow the implementation from the main script.
 
 ## Repository Structure
 
@@ -49,7 +65,15 @@ All parameters are configured in `params.m` and will be loaded automatically.
 
 ## Simulation Results
 
+### SWIP-MUSIC time-offset estimation
+
+Use this plot to examine the time-offset estimate produced by SWIP-MUSIC and compare it with the simulated setting.
+
 ![SWIP-MUSIC](index.assets/swip-music.svg)
+
+### Joint Doppler–delay estimation
+
+The periodogram result shows the joint estimation surface. Compare its peaks with the Doppler and delay parameters assigned to the vehicles.
 
 ![Periodogram](index.assets/periodogram.svg)
 
@@ -60,6 +84,13 @@ We have also open-sourced our conference presentation materials in the `Presenta
 We have adopted the [Nord theme](https://www.nordtheme.com/) color scheme for an aesthetically pleasing visual experience. 
 
 **Compile**: `xelatex -> xelatex`
+
+Open `Presentation-Latex/` as the working directory and compile the presentation source twice:
+
+```bash
+xelatex VTC-2025-Liangbin.tex
+xelatex VTC-2025-Liangbin.tex
+```
 
 If you find it useful, please consider giving us a star ⭐!
 

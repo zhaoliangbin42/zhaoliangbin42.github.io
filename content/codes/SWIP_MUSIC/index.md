@@ -12,7 +12,7 @@ github_url: "https://github.com/zhaoliangbin42/VTC2025-SWIP-MUSIC"
 
 ---
 
-运行环境为 MATLAB 2025a。代码采用 [MIT 许可](https://opensource.org/licenses/MIT)。
+示例环境为 MATLAB 2025a。代码采用 [MIT 许可](https://opensource.org/licenses/MIT)。
 
 ## 简介
 
@@ -29,6 +29,22 @@ github_url: "https://github.com/zhaoliangbin42/VTC2025-SWIP-MUSIC"
 运行 `main.m` 即可开始仿真。
 
 所有参数均在 `params.m` 中配置，运行时会自动加载。
+
+### 第一次运行
+
+1. 下载[源代码仓库](https://github.com/zhaoliangbin42/VTC2025-SWIP-MUSIC)，或通过 Git 克隆：
+
+   ```bash
+   git clone https://github.com/zhaoliangbin42/VTC2025-SWIP-MUSIC.git
+   ```
+
+2. 在 MATLAB 中打开仓库根目录，并将其设为当前工作目录。保持 `main.m`、`params.m` 与 `Funcs/` 的原有目录关系。
+3. 使用示例参数运行 `main.m`，先得到一组基准结果，再修改 `params.m`。
+4. 在 `params.m` 中调整需要比较的设置，重新运行 `main.m` 并查看估计结果。比较不同运行结果时，记录各次修改了哪些参数。
+
+### 仿真包含哪些阶段
+
+实现包含带有时偏和载波频偏的信号生成、用于快拍扩增的前后向平滑、SWIP-MUSIC 时偏估计，以及基于周期图的多普勒—时延联合估计。下面保留了对应的文件结构，便于从主脚本继续查看各部分实现。
 
 ## 仓库结构
 
@@ -49,7 +65,15 @@ github_url: "https://github.com/zhaoliangbin42/VTC2025-SWIP-MUSIC"
 
 ## 仿真结果
 
+### SWIP-MUSIC 时偏估计
+
+这张图用于查看 SWIP-MUSIC 的时偏估计结果，并与仿真中设置的时偏进行比较。
+
 ![SWIP-MUSIC](index.assets/swip-music.svg)
+
+### 多普勒—时延联合估计
+
+周期图结果展示了联合估计谱，可以将谱峰位置与场景中各车辆对应的多普勒、时延参数对照。
 
 ![Periodogram](index.assets/periodogram.svg)
 
@@ -60,6 +84,13 @@ github_url: "https://github.com/zhaoliangbin42/VTC2025-SWIP-MUSIC"
 演示文稿采用 [Nord theme](https://www.nordtheme.com/) 配色，以获得舒适的视觉效果。
 
 **编译顺序**：`xelatex -> xelatex`
+
+将工作目录切换到 `Presentation-Latex/`，对演示文稿源文件连续编译两次：
+
+```bash
+xelatex VTC-2025-Liangbin.tex
+xelatex VTC-2025-Liangbin.tex
+```
 
 如果这些内容对你有帮助，欢迎在 GitHub 上点一颗 Star ⭐！
 

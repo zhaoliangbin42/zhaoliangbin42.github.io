@@ -11,7 +11,7 @@ paper_url: "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=11071294"
 github_url: "https://github.com/zhaoliangbin42/UplinkSensing_mmWave"
 ---
 
-Requires MATLAB 2025a. The code is available under the [MIT license](https://opensource.org/licenses/MIT).
+The examples use MATLAB 2025a. The code is available under the [MIT license](https://opensource.org/licenses/MIT).
 
 ## Introduction
 
@@ -26,6 +26,20 @@ Key features of this implementation include:
 4. **AoA-based 2D-FFT-MUSIC (AB2FM)** algorithm for joint Doppler-delay estimation, enabling accurate recovery of all target parameters (angles, distances, velocities).
 
 The implementation allows for flexible configuration of system parameters and scenario complexity.
+
+## Quick start
+
+1. Download the [source repository](https://github.com/zhaoliangbin42/UplinkSensing_mmWave), or clone it:
+
+   ```bash
+   git clone https://github.com/zhaoliangbin42/UplinkSensing_mmWave.git
+   ```
+
+2. Open the repository folder in MATLAB and make it the current folder. Start with the supplied settings so that you have a reference result before changing the scenario.
+3. Check the target counts, noise setting, and beamforming choice in `Main.m`. Array and signal parameters are in `Params.m`.
+4. Run `Main.m`. Inspect the AoA spectrum, beam pattern, and Doppler–delay spectrum described below.
+
+The simulation starts from a scene containing static and dynamic paths. It estimates angles of arrival, applies a beamforming strategy, and then uses AB2FM for joint Doppler–delay estimation. Keep the configured target parameters alongside the plots when comparing the estimates.
 
 ## Parameters
 
@@ -54,15 +68,40 @@ c        = 3e8;    % Speed of light (m/s)
 
 Note that `L` should be less than `Nr` and `K/2`.
 
+### What the parameters control
+
+| Parameter | Role |
+| --- | --- |
+| `Ls`, `Ld` | Number of static and dynamic paths in the simulated scene. |
+| `L` | Total path count, calculated as `Ls + Ld`. |
+| `EbN0_dB` | Noise-level setting used by the simulation. |
+| `BF_type` | Beamforming choice: `BART` for Bartlett, `NULL` for null-space, `SINR` for SINR optimization, or `HYBD` for the hybrid approach. |
+| `Nr` | Number of antennas. |
+| `Snap_AoA`, `Snap_DD` | Snapshot counts used for AoA estimation and Doppler–delay estimation, respectively. |
+| `K`, `M` | Number of subcarriers and number of symbols in a frame. |
+| `Tm` | Interval between frames, measured in samples. |
+| `fc` | Carrier frequency, in Hz. |
+| `D_f` | Subcarrier spacing; the example calculates it as `100e6 / K`. |
+| `Ts` | Sampling interval; the example sets it to `1 / D_f`. |
+| `c` | Propagation speed used in the calculation. |
+
+When changing `Ls` or `Ld`, update the resulting `L` and keep the stated constraints `L < Nr` and `L < K/2`. If you change `K`, also check the dependent `D_f` and `Ts` values. To compare beamforming choices, keep the other scenario and signal settings consistent.
+
 ## Result Visualization
 
 ### MUSIC Spectrum for AoA Estimation
+Inspect the AoA spectrum to locate angular peaks and compare them with the angles assigned to the simulated targets.
+
 ![AoA Spectrum](index.assets/MUSIC_AoA.svg)
 
 ### Beam Pattern
+Use the beam pattern to inspect the response across angles for the selected beamforming strategy.
+
 ![Beamforming Pattern](index.assets/BF_Pattern.svg)
 
 ### 2D-MUSIC Spectrum for Doppler-Delay Estimation
+Inspect peaks in the two-dimensional spectrum to compare the estimated Doppler and delay with the simulated target parameters.
+
 ![Doppler-Delay Spectrum](index.assets/AB2FM.svg)
 
 ## Citation

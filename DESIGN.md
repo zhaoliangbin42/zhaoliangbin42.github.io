@@ -93,3 +93,5 @@ The normal `npm run build` still creates `docs/` for an explicitly requested rel
 - Research paper details, code notes, and blog posts share the same Markdown article layout. Keep paper explanations in their bilingual content files; publication metadata and BibTeX remain in `data/signal/research.json`, rendered as ordinary lists and fenced code with the `publication` shortcode.
 - The visible navigation name is 博客 / Blog; retain `/writing/` and existing article URLs.
 - Body text stays 18px on desktop and 17px on phones. Code and tables retain readable sizes and scroll within focusable regions; figures open the original image without decorative frames.
+
+- Research entry pages must show the complete simulation article, including parameter blocks, result figures, repository structure, and presentation instructions. Use `content_source` to share the corresponding bilingual `content/codes/` Markdown body and table of contents; never replace it with a shorter overview behind another link.

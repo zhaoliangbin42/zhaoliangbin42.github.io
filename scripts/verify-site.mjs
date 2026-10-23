@@ -187,6 +187,24 @@ for (const route of core) {
     );
   }
 }
+// Research entry points must retain the complete simulation article, not a summary.
+for (const lang of ["", "en/"]) {
+  for (const [paper, code] of [
+    ["uplink-sensing", "ab2fm"],
+    ["passive-sensing", "swip_music"],
+  ]) {
+    const articleBody = (html) =>
+      html.match(
+        /<article\b[^>]*\bclass=(?:"wp-prose"|'wp-prose'|wp-prose)[^>]*>([\s\S]*?)<\/article>/,
+      )?.[1];
+    const original = articleBody(readRoute(`${lang}codes/${code}`));
+    const entry = articleBody(readRoute(`${lang}research/${paper}`));
+    check(
+      Boolean(original && entry?.includes(original)),
+      `${lang}research/${paper}: complete simulation article missing`,
+    );
+  }
+}
 let articles = 0;
 for (const entry of fs
   .readdirSync(path.join(root, "content/notes"), { withFileTypes: true })
@@ -209,7 +227,8 @@ for (const entry of fs
   for (const lang of ["", "en/"]) {
     const html = readRoute(`${lang}notes/${slug}`);
     check(
-      html.includes("wp-prose") && /\bdata-mapping=(?:"pathname"|'pathname'|pathname(?=[\s>]))/.test(html),
+      html.includes("wp-prose") &&
+        /\bdata-mapping=(?:"pathname"|'pathname'|pathname(?=[\s>]))/.test(html),
       `${lang}${slug}: reading surface or comment mapping missing`,
     );
     const compatibility = readRoute(`${lang}writing/${slug}`);

@@ -82,16 +82,31 @@
 {{- with .Params.categories -}}
   {{- $category = index $categoryLabels (index . 0) | default (index . 0) -}}
 {{- end -}}
-{{- $toc := replaceRE `<nav[^>]*>|</nav>` "" .TableOfContents -}}
-{{- $toc = replaceRE `^\s*<ul>\s*<li>\s*(<ul>[\s\S]*</ul>)\s*</li>\s*</ul>\s*$` `${1}` $toc | safeHTML -}}
-{{- $summary := .Params.reading_summary | default .Params.summary | default .Description -}}
-{{- $body := .Content -}}
-{{- range .Resources.ByType "image" -}}
-  {{- /* Legacy raw HTML images do not pass through the Markdown image hook. */ -}}
-  {{- if strings.Contains $body (printf `src="%s"` .Name) -}}
-    {{- $body = replace $body (printf `src="%s"` .Name) (printf `src="%s"` .RelPermalink) -}}
+{{- $contentPages := slice . -}}
+{{- with .Params.content_source -}}
+  {{- with $.Site.GetPage . -}}
+    {{- $contentPages = $contentPages | append . -}}
+  {{- else -}}
+    {{- errorf "Missing article content source %s for %s" . $.RelPermalink -}}
   {{- end -}}
 {{- end -}}
+{{- $toc := "" -}}
+{{- $body := "" -}}
+{{- range $contentPages -}}
+  {{- $pageToc := replaceRE `<nav[^>]*>|</nav>` "" .TableOfContents -}}
+  {{- $pageToc = replaceRE `^\s*<ul>\s*<li>\s*(<ul>[\s\S]*</ul>)\s*</li>\s*</ul>\s*$` `${1}` $pageToc -}}
+  {{- $toc = printf "%s%s" $toc $pageToc -}}
+  {{- $pageBody := .Content -}}
+  {{- range .Resources.ByType "image" -}}
+    {{- /* Legacy raw HTML images do not pass through the Markdown image hook. */ -}}
+    {{- if strings.Contains $pageBody (printf `src="%s"` .Name) -}}
+      {{- $pageBody = replace $pageBody (printf `src="%s"` .Name) (printf `src="%s"` .RelPermalink) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $body = printf "%s\n%s" $body $pageBody -}}
+{{- end -}}
+{{- $toc = $toc | safeHTML -}}
+{{- $summary := .Params.reading_summary | default .Params.summary | default .Description -}}
 <div class="wp-page wp-reading" data-wp-reading data-copy-code="{{ $copy.copyCode }}" data-copied="{{ $copy.copied }}" data-copy-error="{{ $copy.copyError }}" data-image-error="{{ $copy.imageError }}" data-image-link="{{ $copy.imageLink }}">
   <div class="wp-reading-progress" role="progressbar" aria-label="{{ $copy.progress }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span></span></div>
   <header class="wp-reading-header" id="article-top">
