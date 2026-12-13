@@ -1,6 +1,6 @@
 ---
 title: "Reader"
-description: "Open a ChatGPT answer in Reader, adjust its layout, navigate headings and answers, then copy, keep excerpts, highlight, annotate, or ask a follow-up."
+description: "Move between replies, jump to headings, compare excerpts and refresh a separate Reader tab."
 type: "ai-markdone"
 amd_lang: "en"
 page_kind: "manual_feature"
@@ -9,50 +9,41 @@ manual_feature: "reader"
 translation_url: "/ai-markdone/manual/reader/"
 ---
 
-Reader opens one ChatGPT answer in a separate reading view, with formatted headings, paragraphs, lists, code, tables, and formulas. While reading a long answer, you can keep your place, collect earlier passages, record questions, and move between answers.
+If a derivation refers back to its first assumption, put those lines in the excerpt tray and keep reading. Use the page numbers at the bottom to switch replies without closing Reader.
 
-## Open an answer
+## Open Reader and change replies
 
-1. Wait for ChatGPT to finish the answer, then move the pointer to the AI-MarkDone toolbar below it.
-2. Expand the toolbar if it is collapsed, then click **Reader**.
-3. Reader opens in fullscreen by default. Use the fullscreen button at the top right to change the window size.
+1. Wait for ChatGPT to finish. Hover over **More** below the reply and select **Reader**.
+2. Reader opens full screen by default. Use the top-right full-screen control to switch to a panel you can move and resize.
+3. Enter a number at the bottom to jump directly, or hover over the collapsed pager to preview replies. While reading, `←` and `→` change replies. `↑` and `↓` scroll the text.
 
-An answer that is still generating cannot be opened directly. If the button is unavailable, wait for generation to finish and make sure the answer has loaded on the page.
+The page count reflects the replies already loaded. Check the [message directory](../message-navigation/) if earlier ones are missing. Use the locate button at the bottom to return to the source. The in-page Reader closes after a successful jump.
 
-## Move between answers
-
-Use the previous, next, and page controls at the bottom to move between collected answers. While reading the body, you can also use the left and right arrow keys to change answers, and the up and down arrow keys to scroll. Reader's arrow keys work independently of the arrow-key navigation setting for the original page.
-
-The page count reflects answers collected so far, rather than the entire conversation history. If an older answer is missing, return to ChatGPT and load that part of the conversation first. Reader remembers reading positions during the current page session; refreshing the page resets them.
-
-Use the locate button at the bottom to return to the current answer on the ChatGPT page. After a successful jump, the Reader overlay closes.
+{{< amd-manual-media >}}
 
 ## Jump to a section
 
-Reader can show a heading outline when an answer contains at least two Markdown headings. Click a heading in the outline to jump to that section.
+The outline on the right appears when the reply has at least two Markdown headings. Select one to jump to its section. Bold lines may look like headings without being marked up as headings. Also check the outline switch under **Settings** at the top right of Reader.
 
-If the outline is missing, check that the answer has enough headings, then check the heading outline option in Reader's top-right settings. A bold sentence is not necessarily a Markdown heading.
+## Adjust text, themes and images
 
-## Adjust the reading view
+Use [Reader settings](../settings/#reader-settings) to adjust type size and column width. The six reading themes are GitHub Light, Solarized Light, GitHub Dark, Solarized Dark, Nord and Dracula. For a long code block, switch line wrapping on or copy the block separately.
 
-Open **Settings** at the top right of Reader to adjust the opening mode, text size, reading width, syntax highlighting, and heading outline. Turning off syntax highlighting changes code coloring; it does not remove code.
+Images are on by default. Supported SVG diagrams stay sharp when you zoom in. Interactive cards may appear as snapshots, with a description if a snapshot isn’t available. Open the original answer to use the card’s controls.
 
-If an answer changes on the original page, use the refresh button at the top of Reader to read it again. Refreshing requires the source ChatGPT page to remain available.
+## Take notes as you read
 
-## Work with the current answer
+| What you want to do | How |
+|---|---|
+| Compare an earlier assumption or reply | Select it and choose [Keep excerpt](../sticky/). It stays when you change replies and clears on reload. |
+| Return to a sentence later | Pick a [highlight color](../highlights/). The highlight saves in this browser. |
+| Record a question | Select a passage, [annotate it](../annotations/) and choose Save annotation. |
+| Keep the entire exchange | Use the [bookmark button](../bookmarks/) at the top. Opening a reply alone won’t save a copy. |
+| Take Markdown to another editor | Use the top copy button for the whole answer or [select just a passage](../partial-copy/). |
+| Ask a follow-up | Open the composer at the bottom left. Write your question or insert annotations, then review and send. |
 
-| What you need | Action and result |
-| --- | --- |
-| Copy the whole answer | Use the top copy button to copy the current answer as Markdown. |
-| Copy a passage | Select text and copy it. See [Partial copy](/ai-markdone/en/manual/partial-copy/) for formulas, code, and tables. |
-| Keep an earlier passage beside the answer | Select text and choose **Keep excerpt** to add it to the [Excerpt tray](/ai-markdone/en/manual/sticky/). |
-| Mark text to revisit | Choose a [highlight color](/ai-markdone/en/manual/highlights/). Highlights save in the current browser. |
-| Write a revision note or question | Select text and add an [annotation](/ai-markdone/en/manual/annotations/). Whether it survives a refresh depends on the annotation saving setting. |
-| Save the answer | Use the top bookmark button to save a snapshot of the answer and its corresponding question. See [Bookmarks and Library](/ai-markdone/en/manual/bookmarks/). |
-| Ask a follow-up | Open the lower-left send box, enter a question, and send it. You can also insert annotations, review the text, and then send. |
+## Read in a separate tab
 
-## What remains after closing Reader
+Choose **Open separate Reader** from the toolbar at the bottom right of ChatGPT. Move the tabs into separate windows to keep the original conversation beside a long answer.
 
-Reader does not automatically bookmark every answer you open. Excerpts belong to the current page session, highlights save locally, and annotations follow **Save new annotations for later**. Create a bookmark when you need to keep a full answer.
-
-The page controls also include an experimental separate Reader entry. Refreshing, sending, and locating from the separate Reader still require the source ChatGPT tab, so keep that tab open while using it.
+When a new reply arrives, choose **Refresh from source** to bring it into the separate Reader. Keep the ChatGPT tab open for refresh, follow-up questions and jumps to the source. Reloading the page resets remembered reading positions.

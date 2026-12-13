@@ -1,5 +1,5 @@
 ---
 title: "Liangbin Zhao"
-description: "Researching communications and sensing, writing things down, and building useful tools. Research, notes, and projects."
+description: "My main research areas are wireless communication, signal processing, and integrated sensing and communication (ISAC)."
 translationKey: home
 ---

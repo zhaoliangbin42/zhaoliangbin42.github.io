@@ -7,13 +7,13 @@ image: "index.assets/banner.png"
 categories: ["Communication"]
 author: "Liangbin"
 tags: ["Signal Processing"]
-summary: "介绍了通信系统中经典的自适应信道均衡算法，包括Sato算法、CMA恒模算法、MMA多模算法、DD算法、MCMA改进恒模算法及CADAMA等算法原理。"
+summary: "整理变速率成型滤波的推导，以及基于多相结构的高速并行匹配滤波器实现。"
 math: true
 draft: false
 
 translationKey: "notes-polyphase-matched-filtering"
 aliases: ["/writing/polyphase-matched-filtering/"]
-reading_summary: "整理变速率成型滤波的推导，以及基于多相结构的高速并行匹配滤波器实现。"
+reading_summary: "从一组滤波器系数出发，推导 32 路和 64 路并行匹配滤波的矩阵写法。"
 ---
 
 > 以毕业论文《柔性速率可变的宽带16QAM16APSK调制解调器的设计与实现》为学习材料

@@ -33,7 +33,7 @@
       {{ range $items }}
         <a
           href="{{ .url | relURL }}"
-          {{ if .active }}aria-current="page"{{ end }}
+          {{ if .active }}aria-current="{{ cond (eq $.RelPermalink .url) "page" "location" }}"{{ end }}
           >{{ .label }}</a
         >
       {{ end }}
@@ -94,7 +94,7 @@
         {{ range $items }}
           <a
             href="{{ .url | relURL }}"
-            {{ if .active }}aria-current="page"{{ end }}
+            {{ if .active }}aria-current="{{ cond (eq $.RelPermalink .url) "page" "location" }}"{{ end }}
             >{{ .label }}{{ partial "ai-markdone/icon.html" (dict "name" "arrow-right") }}</a
           >
         {{ end }}

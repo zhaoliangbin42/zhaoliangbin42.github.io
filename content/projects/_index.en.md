@@ -1,11 +1,35 @@
 ---
 title: "Projects"
-heading: "My projects"
-lead: "AI-MarkDone and Mappamory."
-products: [{"id":"ai-markdone","eyebrow":"01 / BROWSER EXTENSION","name":"AI-MarkDone","tagline":"A ChatGPT browser extension","description":"A ChatGPT browser extension for Reader mode, source-aware Markdown copy, LaTeX formula copy/export, annotations, bookmarks, Google Drive backup, and Markdown/PDF/PNG export.","href":"/ai-markdone/en/","external":false,"action":"View AI-MarkDone","platform":"Chrome · Firefox","icon":"/images/signal/ai-markdone-icon.png","image":"/images/signal/ai-markdone-promo.webp","image_label":"Explore AI-MarkDone","image_alt":"AI-MarkDone brand and product interface promotional composition"},{"id":"mappamory","eyebrow":"02 / iOS APP","name":"Mappamory","tagline":"Your personal map of friends.","description":"Keep records of people, places, and time, add context with notes and photos, and revisit those experiences on a map.","href":"https://mappamory.com","external":true,"action":"Visit Mappamory","platform":"Local first","icon":"/images/signal/mappamory-icon.png","image":"/images/signal/mappamory-promo.webp","image_label":"Visit Mappamory in a new window","image_alt":"Mappamory brand and app interface promotional composition"}]
-maker_note: "If you have a question or suggestion, you can reach me by email."
+heading: "Software"
+products:
+  - id: "ai-markdone"
+    name: "AI-MarkDone"
+    tagline: "A ChatGPT browser extension"
+    description: "Find a derivation in ChatGPT and annotate the steps. Save selected replies as Markdown or edit the formulas and layout before exporting a PDF."
+    href: "/ai-markdone/en/"
+    external: false
+    action: "View AI-MarkDone"
+    platform: "Chrome · Firefox"
+    image: ""
+    imageAsset: "ai-markdone/images/guide/pdf-editor.png"
+    image_label: "Explore AI-MarkDone"
+    image_alt: "A Markdown draft and a preview of its formulas and table in the AI-MarkDone PDF editor"
+  - id: "mappamory"
+    name: "Mappamory"
+    tagline: "Your personal map of friends."
+    description: "Where did we meet last time? Save a place, a date and a photo with a friend’s name, then find that meeting on the map."
+    href: "https://mappamory.com/en/"
+    external: true
+    action: "Visit Mappamory"
+    platform: "iOS"
+    image: "/images/signal/mappamory-promo.webp"
+    image_label: "Visit Mappamory in a new window"
+    image_alt: "Map and contact views in Mappamory"
+    width: 1586
+    height: 992
+maker_note: "If something feels awkward to use, I’d like to hear about it."
 contact_label: "Email me"
-description: "A ChatGPT browser extension for Reader mode, source-aware Markdown copy, LaTeX formula copy/export, annotations, bookmarks, Google Drive backup, and Markdown/PDF/PNG export. Mappamory is your personal map of friends."
+description: "Find a derivation in ChatGPT and annotate the steps. Save selected replies as Markdown or edit the formulas and layout before exporting a PDF. Mappamory is your personal map of friends."
 translationKey: "projects"
 aliases: ["/works/"]
 draft: false

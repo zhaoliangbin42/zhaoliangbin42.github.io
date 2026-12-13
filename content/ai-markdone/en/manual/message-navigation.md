@@ -1,6 +1,6 @@
 ---
 title: "Move through a long conversation"
-description: "Use the right-side message directory, Previous and Next controls, arrow keys, and reading-position restoration in ChatGPT."
+description: "Browse older exchanges by date, search for a phrase or jump to a section of a reply."
 type: "ai-markdone"
 amd_lang: "en"
 page_kind: "manual_feature"
@@ -10,49 +10,39 @@ manual_feature: "message-position"
 translation_url: "/ai-markdone/manual/message-navigation/"
 ---
 
-The right-side directory helps you find a reply among many messages. **Previous / Next** at the lower right moves between adjacent replies. These controls navigate messages in a ChatGPT conversation; Reader's heading outline navigates sections inside one reply.
+Remember when you asked the question? Start with the **message directory** on the right. Remember a phrase? Use **Search this conversation**. If you already have the right reply, the **reply outline** on the left takes you straight to a section.
 
-## Move to the previous or next reply
+## Find an earlier exchange
 
-1. Open a ChatGPT conversation with existing replies.
-2. Click **Previous / Next**, above the AI-MarkDone brand button at the bottom right.
-3. If arrow-key navigation is enabled, leave the input box and use **Left / Right** instead.
+1. Move the pointer to the right edge of ChatGPT. The most recent 20 exchanges appear individually. Earlier ones are grouped by date.
+2. Open a date to see times and two-line summaries. Hover over an entry to preview the question and reply.
+3. Select an entry to jump to the original. You can also copy, bookmark, read or export a reply straight from its preview.
 
-The controls do not take over ordinary cursor movement inside inputs, editors, or other controls that need those keys. Arrow keys combined with Cmd, Ctrl, Alt, or Shift are not treated as ordinary message navigation either.
+{{< amd-guide-image file="directory.png" alt="The ChatGPT message directory with a date group open and summaries of earlier turns" caption="The November 16 group has seven exchanges. Preview the fourth to find the discussion of FFT and DFT." >}}
 
-## Find a distant reply in the directory
+Each group holds up to 15 older exchanges, so you may see the same date more than once. Hover over a time. If the tooltip says **Prompt time**, that’s when you sent the question. If no date is available, use the range of turn numbers.
 
-Enable **Show the message directory on the right** under **Settings → Reading & messages**. New installations enable it by default; upgrades retain existing choices. A previously disabled directory is not automatically turned back on.
+Prefer a single list? Choose **Settings → Reading & messages → Directory display mode → Expanded**. New installations start in **Grouped** mode. If you previously selected Expanded, your choice carries over. Here you can also adjust spacing, scale, preview length and text size, or hide replies in previews.
 
-Hover over an entry to preview its reply, then click the entry to locate it. Move into the preview to use **Reader** or **Export**. Moving away or pressing Esc closes the preview. Replies containing only charts or cards may also appear; an ordinary text heading is not required.
+## Find the exact words
 
-Adjust these options under **Settings → Reading & messages**:
+Open the toolbar at the bottom right and select **Search this conversation**, or press `⌘ Shift F` on Mac or `Ctrl Shift F` on Windows or Linux.
 
-| Setting | Effect |
-|---|---|
-| How the message directory opens | **Slim strip**, or **Expand titles on hover**. |
-| Show both ends of long message titles | Retains the start and end when expanded, making similar openings easier to distinguish. |
-| Characters in a message preview | Limits hover-preview length, from 200 to 2,000 characters. |
-| Message directory space from the right edge | Increase it if the directory overlaps the scrollbar. |
+Each occurrence in a question or reply gets its own result. If “sample rate” appears three times in one paragraph, you’ll see three matches. Click a result, or select it with `↑` and `↓` and press `Enter`. A brief highlight marks the match when the wording can still be located. If the text has changed, use the surrounding exchange to find your place.
 
-## Keep your reading position after sending
+Results appear in batches of 100. Choose **Show more results** to continue. At 10,000 matches, narrow your query. To find something you saved from another conversation, search [Library](../bookmarks/).
 
-Enable **Restore reading position after sending** under **Settings → Reading & messages**. When you send a message while reading an older reply, AI-MarkDone attempts to retain the position you were reading rather than making you find it again after a jump to the latest content.
+## Missing older messages?
 
-You can still scroll, use other navigation, or return to the bottom at any time. Your reading position may briefly change when ChatGPT rearranges the page or loads history.
+Check the date groups first. ChatGPT may have loaded only part of a long conversation. Search checks the text that’s already available.
 
-## When older replies are missing
+- **Settings → Reading & messages → Automatically request full message history** is on by default. When you open a conversation, the extension asks ChatGPT for its history. The page may reload once. Turn the setting off if you prefer to refresh manually.
+- To try again, keep a copy of any unsent text and temporary excerpts, then select **Refresh message directory** above the navigation arrows at the bottom right. You can show or hide it under **Buttons & shortcuts → Buttons → Message directory**.
 
-The directory and Export dialog may not yet have the entire history. Scroll upward, let older replies load, and check whether the directory and message numbers expand.
+What appears depends on what ChatGPT returns. You can also scroll up until an older reply loads, then repeat the search. If you don’t see Grouped or the new history setting, check your extension version. Browser stores can receive updates at different times.
 
-The lower-right page drawer also has **Refresh message navigation**. It reopens the current conversation to attempt to update navigation. Keep a copy of unsent input before using it. Refreshing does not guarantee recovery of deleted replies or history the website does not provide.
+## Move between replies and sections
 
-If location fails, follow the prompt to scroll through the conversation and try again. A message number is not a permanent address: loading history or regenerating replies can change numbers. Use bookmarks or exported files for content you want to keep.
+Use the previous and next buttons at the bottom right or press `←` and `→` while reading. When you type, the arrow keys move the cursor. If you send a question while reading an earlier reply, the reading-position setting helps you return to that passage.
 
-## Adjust controls and shortcuts
-
-- Directory visibility and appearance: **Settings → Reading & messages**.
-- Previous/Next visibility: **Settings → Buttons → Message directory**.
-- Left/Right shortcuts and long-distance navigation: search Settings for “arrow” or the navigation distance, or open **Advanced settings**.
-
-Hiding the buttons does not turn off keyboard navigation. For Enter, formula completion, and other input shortcuts, see [Writing formulas in the input box](/ai-markdone/en/manual/composer/).
+The outline on the left follows the current reply. Select a heading to jump to its section. Bold text alone may leave the outline empty. The page outline and the outline inside [Reader](../reader/) have separate controls. See [Reading & messages](../settings/#chatgpt-page-behavior).

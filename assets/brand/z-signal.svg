@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 120 120">
+  <title>Liangbin Zhao</title>
+  <g transform="translate(10 21)">
+    <path id="upper" fill="#654063" d="M13.50342 22A46 46 0 0 1 93.8178 64C77 69 60 57 43 64C52 50 72 38 76 22C55 30 39 15 13.50342 22Z"/>
+    <path id="lower" fill="#39283E" transform="rotate(180 50 50)" d="M13.50342 22A46 46 0 0 1 93.8178 64C77 69 60 57 43 64C52 50 72 38 76 22C55 30 39 15 13.50342 22Z"/>
+  </g>
+  <path id="tassel" fill="#AB7639" transform="translate(100.286 18.823)" d="M-1.5 0h3v9l1.75 7h-6.5l1.75-7Z"/>
+  <g id="cap" transform="rotate(20.556 60 71) translate(60 8)" fill="#302037">
+    <path d="M-22.5 0 0 -8.44 22.5 0 0 8.44Z"/>
+    <path d="M-13.5 5.876 0 10.94 13.5 5.876V16 Q0 12 -13.5 16Z"/>
+  </g>
+</svg>

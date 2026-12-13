@@ -1,254 +1,286 @@
 {
   "zh": {
     "eyebrow": "ChatGPT 浏览器扩展",
-    "headline": "阅读、批注、整理。\n直接在 ChatGPT 里完成。",
-    "intro": "AI-MarkDone 为 ChatGPT 添加阅读器、Markdown 复制、公式工具和资料库。读到重要内容，可以高亮、写注释或保存书签；需要带走时，导出为 Markdown、PDF 或图片。",
+    "headline": "在 ChatGPT 里\n做批注，整理笔记。",
+    "intro": "推导里有一步没看懂？选中那一步，带着原文追问。讨论完，把几轮问答整理成 Markdown 笔记或 PDF 讲义。",
     "install": "安装到 Chrome",
     "firefox": "安装到 Firefox",
-    "note": "免费开源 · 支持 Chrome 与 Firefox",
-    "jump": "查看功能",
+    "note": "免费开源",
+    "jump": "常用功能",
     "sections": [
       {
         "id": "read",
-        "label": "阅读器",
-        "title": "长回答，按自己的节奏读。",
-        "body": "把一条回答放进独立的阅读窗口。通过标题大纲找到要看的部分，用上一条、下一条切换回答；需要对照前文时，把片段放进左侧摘录区。",
+        "label": "查找与阅读",
+        "title": "从一个关键词回到原文",
+        "body": "还记得对话里提过“频谱泄漏”，却忘了是哪一轮？按 ⌘/Ctrl + Shift + F 搜索当前对话。同一个词出现几次，就能逐处对照上下文。",
         "points": [
-          "标题大纲：点击标题，跳到回答中的对应位置。",
-          "摘录区：暂存段落、公式或代码，边读边对照。",
-          "阅读设置：调整字号、宽度和打开方式。"
+          "点击匹配的片段，回到提问或回答中的那句话。",
+          "目录的“聚合”模式单独列出最近 20 轮。更早的消息按日期分组，可以先预览再打开。",
+          "打开阅读器，用右侧大纲跳到某个小节。遇到还要对照的公式或段落，可以先暂存到摘录区。"
         ],
         "slug": "reader",
-        "link": "查看阅读器用法",
+        "link": "用阅读器看长回答",
         "image": "reader.png",
         "alt": "阅读器中的 DFT 公式与 DFT、FFT 计算量对比表"
       },
       {
         "id": "mark",
         "label": "高亮与注释",
-        "title": "标出重点，把问题写在原文旁。",
-        "body": "在 ChatGPT 原页面或阅读器中选中内容，标记高亮，或者添加注释。想让 ChatGPT 继续解释时，把原文引用和注释一起整理到输入框，检查后再发送。",
+        "title": "把疑问写在对应的句子旁",
+        "body": "选中没看懂的那一步，点“注释”，写下问题，再点“保存注释”。下次追问时，你可以把原文和问题一起放进输入框。",
         "points": [
-          "高亮：为要复习的内容标记颜色，在资料库中集中查找。",
-          "注释：记录修改意见、疑问或自己的理解。",
-          "保存方式：高亮会保存；新建注释是否长期保存，由设置决定。"
+          "只想标个重点，点选区工具栏里的颜色即可。高亮会自动保存。",
+          "从页面右下角打开高亮栏，按颜色筛选，再点“定位原文”回看上下文。",
+          "阅读器里的“复制注释”可以挑选当前回答的几条批注。原页面的“插入到输入框”会带上当前对话的全部注释。"
         ],
         "slug": "annotations",
-        "link": "查看高亮与注释用法"
+        "link": "用注释继续追问"
       },
       {
         "id": "formulas",
         "label": "公式工具",
-        "title": "写公式时看预览，用公式时直接导出。",
-        "body": "在 ChatGPT 输入框内输入 LaTeX，可以补全命令并查看公式预览。回答中的公式也能单独复制或保存，用于笔记、论文和演示文稿。",
+        "title": "发送前，先看看公式写对了没",
+        "body": "在 ChatGPT 输入框里写 LaTeX。把光标移进公式，就能看到排版效果，改动一个下标也会跟着更新。",
         "points": [
-          "输入公式：在 $…$ 或 $$…$$ 中输入反斜杠，选择补全项。",
-          "实时预览：随着文字光标移动，查看当前公式的排版。",
-          "复制与保存：按需使用 LaTeX、PNG、SVG 或 MathML。"
+          "在 $…$ 或 $$…$$ 里输入反斜杠和命令开头，按 Tab 或 Enter 补全。",
+          "预览下方默认可以复制或保存 PNG。要用 SVG 或 MathML，在设置的“公式按钮”里开启相应操作。",
+          "想继续编辑回答里的公式，直接点击它，复制 LaTeX 源码。"
         ],
         "slug": "composer",
-        "link": "查看输入框公式用法",
+        "link": "试写一条公式",
         "image": "composer.png",
         "alt": "输入框中的 LaTeX 命令补全候选"
       },
       {
         "id": "library",
         "label": "资料库",
-        "title": "书签、注释和高亮，集中整理。",
-        "body": "保存需要反复查看的回答，在资料库中按文件夹组织、搜索和预览。高亮与已保存注释也有各自的列表，可以回到原对话继续阅读。",
+        "title": "下次直接找这条回答",
+        "body": "把提问和回答一起存成消息书签，取个好记的标题，比如“FFT 和 DFT 的计算量”。下次在资料库搜 FFT，就能直接翻到这张对比表。",
         "points": [
-          "书签：消息书签保存提问与回答快照；页面书签保存名称和网址。",
-          "查找：搜索资料，预览保存的内容。",
-          "返回原文：从条目回到 ChatGPT；原对话仍需可访问。"
+          "消息书签保留保存时的内容。只想记下网址时，用页面书签。",
+          "按标题或正文搜索，点消息书签的标题查看快照。要继续对话，再打开仍能访问的原页。",
+          "在资料库的“书签”页打开“更多”，可以导入或导出资料库。"
         ],
         "slug": "bookmarks",
-        "link": "查看资料库用法",
+        "link": "查找和整理书签",
         "image": "library.png",
         "alt": "资料库中的 FFT 示例书签与操作入口"
       },
       {
         "id": "export",
         "label": "复制与导出",
-        "title": "带走一段，也能保存多条回答。",
-        "body": "复制整条回答，或只复制选中的 Markdown 片段。需要归档或分享时，选择多条消息，导出为 Markdown、PDF 或 PNG。Markdown 离线 ZIP 可把支持的图表、卡片保存为静态附件。",
+        "title": "把几轮讨论整理成一份讲义",
+        "body": "展开回答下方的工具栏，点“导出”，勾选要保留的问答。选 PDF 后点“预览与编辑”，就能在草稿里删掉重复的段落、补一张图，或改写公式。",
         "points": [
-          "Markdown：保留标题、列表、代码与公式，方便继续编辑。",
-          "PDF 与 PNG：按所选范围导出，适合阅读和分享。",
-          "图表与卡片：在 PDF、PNG 中保留为图片，或使用文字占位。"
+          "在“页面设置”里选主题、纸张和页边距。点“保存 PDF”，在浏览器打印预览中确认分页。",
+          "要留一份可编辑的笔记，选 Markdown。想离线查看图表，选带附件的 ZIP。",
+          "想把一段讨论发给同事，可以选 PNG。特别长的内容会分成几张图，打包下载。"
         ],
         "slug": "export",
-        "link": "查看导出选项",
-        "image": "export.png",
-        "alt": "选择消息并配置 Markdown、PDF 和 PNG 导出"
+        "link": "查看导出步骤",
+        "formats": [
+          [
+            ".md",
+            "继续编辑文字、代码和公式"
+          ],
+          [
+            ".zip",
+            "把 Markdown 和图表附件放在一起"
+          ],
+          [
+            ".pdf",
+            "编辑草稿，分页打印"
+          ],
+          [
+            ".png",
+            "把选中的问答保存为图片"
+          ]
+        ]
       }
     ],
-    "moreTitle": "还有这些日常会用到的工具。",
+    "moreTitle": "还有这些常用操作",
     "more": [
       {
-        "title": "消息目录",
-        "body": "查看对话中的消息列表，跳到需要的回答。",
+        "title": "找回较早的消息",
+        "body": "目录里少了几轮？用“刷新消息目录”让 ChatGPT 再加载一次。搜索范围取决于实际加载的内容。",
         "slug": "message-navigation"
       },
       {
-        "title": "发送后保持位置",
-        "body": "发送消息后，按设置保留当前阅读位置。",
-        "slug": "message-navigation"
+        "title": "临时对照两段话",
+        "body": "把一段话暂存到阅读器的摘录区，再往下读。想在刷新后仍能找到它，先做个高亮。",
+        "slug": "sticky"
       },
       {
-        "title": "选择工具栏",
-        "body": "在选中文字旁打开复制、注释和高亮操作。",
+        "title": "只复制选中的几行",
+        "body": "在原页面或阅读器里选中文字，按 ⌘/Ctrl + Shift + C 复制 Markdown。",
         "slug": "partial-copy"
       },
       {
-        "title": "工具按钮设置",
-        "body": "选择要显示的按钮，以及悬浮或常显方式。",
+        "title": "复用常写的提示词",
+        "body": "给提示词设个触发词。下次在公式外输入反斜杠和触发词，就能选中并插入。",
+        "slug": "composer"
+      },
+      {
+        "title": "把常用按钮固定下来",
+        "body": "在“按钮与快捷键”里固定常用的操作，也可以换掉和其他软件冲突的快捷键。",
         "slug": "settings"
       },
       {
-        "title": "提示词与注释模板",
-        "body": "复用常用提问方式，调整原文与注释的组合格式。",
-        "slug": "annotations"
-      },
-      {
-        "title": "资料库备份",
-        "body": "导出本地备份，或连接 Google Drive 后手动备份。",
+        "title": "备份到 Google Drive",
+        "body": "连接账号后，点“立即备份”保存一份资料库。恢复前可以先核对合并预览。",
         "slug": "google-drive-backup"
       }
     ],
-    "privacyTitle": "资料保存在浏览器中。",
-    "privacyBody": "书签、高亮和已保存的注释存放在扩展的本地存储。需要换设备时，你可以导出资料库；也可以连接自己的 Google Drive 账号，再手动点击立即备份。",
+    "privacyTitle": "换电脑时，笔记怎么带走？",
+    "privacyBody": "书签、高亮和已保存的注释都在当前浏览器里。换电脑前，先导出一份资料库，或手动备份到自己的 Google Drive。按钮、快捷键等偏好可以另存为设置文件。",
     "privacyLink": "查看隐私政策",
-    "helpTitle": "先看看怎么用。",
-    "helpBody": "工作流展示阅读、批注、保存和导出的完整操作。手册用于查找单项功能、配置与常见问题。",
+    "helpTitle": "从一条回答开始",
+    "helpBody": "跟着工作流整理一条带公式和表格的回答，或在手册里查找某个按钮的用法。",
     "workflow": "查看工作流",
     "manual": "打开使用手册",
     "settings": "查看配置项总表",
-    "closeTitle": "安装后，刷新 ChatGPT 即可开始。"
+    "closeTitle": "安装后，刷新已打开的 ChatGPT 页面。"
   },
   "en": {
     "eyebrow": "A browser extension for ChatGPT",
-    "headline": "Read, annotate, and organize.\nRight inside ChatGPT.",
-    "intro": "AI-MarkDone adds a reader, Markdown copying, formula tools, and a library to ChatGPT. Highlight useful passages, add notes, or save bookmarks. Export the answers you need as Markdown, PDF, or images.",
+    "headline": "Annotate and save\nChatGPT answers.",
+    "intro": "Quote a step in a derivation, ask a follow-up, then save the exchange as Markdown notes or a PDF handout.",
     "install": "Install for Chrome",
     "firefox": "Install for Firefox",
-    "note": "Free and open source · Chrome and Firefox",
-    "jump": "Explore the features",
+    "note": "Free and open source",
+    "jump": "Explore features",
     "sections": [
       {
         "id": "read",
-        "label": "Reader",
-        "title": "Read long answers at your own pace.",
-        "body": "Open an answer in a separate reading window. Use its heading outline to find a section, move between answers, and keep earlier passages in the excerpts panel while you read.",
+        "label": "Search and Reader",
+        "title": "Find the passage you remember",
+        "body": "You remember reading about spectral leakage, but which answer was it in? Press ⌘/Ctrl + Shift + F to search the current chat. If the phrase appears several times, compare the excerpts.",
         "points": [
-          "Heading outline: jump to a section of the answer.",
-          "Excerpts: keep passages, formulas, or code beside the text temporarily.",
-          "Reader settings: adjust text size, width, and how Reader opens."
+          "Select a match to jump to that passage in a question or reply.",
+          "In Grouped mode, the directory lists the latest 20 exchanges individually. Open a date group to preview older messages.",
+          "In Reader, use the outline on the right to jump to a heading. Keep a formula or a paragraph in the excerpt tray while you read on."
         ],
         "slug": "reader",
-        "link": "Read the Reader guide",
+        "link": "Read a long answer",
         "image": "reader.png",
         "alt": "The DFT formula and a table comparing DFT and FFT operation counts in Reader"
       },
       {
         "id": "mark",
         "label": "Highlights and annotations",
-        "title": "Mark a passage. Leave your question beside it.",
-        "body": "Select text on the ChatGPT page or in Reader to highlight it or add a note. To ask a follow-up, insert the source text and annotations into the composer, review them, and send.",
+        "title": "Leave a question beside the sentence",
+        "body": "Select the step you’re unsure about, choose Annotate, then write your question and select Save annotation. When you follow up, you can include the passage with your question.",
         "points": [
-          "Highlights: color passages to revisit and find them in Library.",
-          "Annotations: record edits, questions, or your own interpretation.",
-          "Saving: highlights are saved; a setting controls whether new annotations are kept permanently."
+          "For a quick highlight, select a color in the toolbar. Highlights save automatically.",
+          "Open Highlights at the lower right, filter by color and choose Locate source to see the surrounding text.",
+          "In Reader, Copy annotations lets you pick notes from the current answer. On the ChatGPT page, Insert to input includes every annotation in the current chat."
         ],
         "slug": "annotations",
-        "link": "Read about highlights and annotations"
+        "link": "Follow up on an annotation"
       },
       {
         "id": "formulas",
         "label": "Formula tools",
-        "title": "Preview formulas as you write. Export them when you need them.",
-        "body": "Complete LaTeX commands and preview formulas in the ChatGPT composer. You can also copy or save individual formulas from answers for notes, papers, and presentations.",
+        "title": "Check an equation before sending",
+        "body": "Type LaTeX in the ChatGPT input box. Move the cursor into the equation to see it typeset. Change a subscript and the preview updates as you type.",
         "points": [
-          "Write: type a backslash inside $…$ or $$…$$ to choose a completion.",
-          "Preview: see the formula at the text cursor as you type or move through it.",
-          "Copy and save: use LaTeX, PNG, SVG, or MathML as needed."
+          "Inside $…$ or $$…$$, type a backslash and the start of a command. Press Tab or Enter to accept a suggestion.",
+          "Copy or save a PNG from the preview. For SVG or MathML, enable the extra actions under Formula buttons.",
+          "To edit an equation from a reply, click it to copy the LaTeX source."
         ],
         "slug": "composer",
-        "link": "Read the composer guide",
+        "link": "Try a formula",
         "image": "composer.png",
         "alt": "LaTeX command suggestions in the ChatGPT composer"
       },
       {
         "id": "library",
         "label": "Library",
-        "title": "Keep bookmarks, annotations, and highlights together.",
-        "body": "Save answers you want to revisit. Organize them into folders, search, and preview their content. Highlights and saved annotations have their own lists, with links back to the original conversation.",
+        "title": "Keep the answer you’ll need again",
+        "body": "Bookmark the exchange and give it a title you’ll remember, like “FFT vs. DFT operation counts.” Next time, search for FFT in Library to find the comparison table.",
         "points": [
-          "Bookmarks: message bookmarks keep a question-and-answer snapshot; page bookmarks keep a name and URL.",
-          "Find: search your library and preview saved content.",
-          "Return: open the original ChatGPT conversation, provided it is still accessible."
+          "A message bookmark stores a snapshot of the exchange. A page bookmark keeps the title and URL.",
+          "Search by title or text and open the snapshot in Library. To continue the discussion, open the original chat if you still have access.",
+          "To transfer your Library, open More in the Bookmarks tab and choose Import Library or Export Library."
         ],
         "slug": "bookmarks",
-        "link": "Read the Library guide",
+        "link": "Organize your bookmarks",
         "image": "library.png",
         "alt": "An FFT example bookmark and its actions in Library"
       },
       {
         "id": "export",
         "label": "Copy and export",
-        "title": "Take a passage or save several answers.",
-        "body": "Copy a whole answer or a selected Markdown passage. For archiving or sharing, select messages and export Markdown, PDF, or PNG. Offline Markdown ZIP can include supported charts and cards as static attachments.",
+        "title": "Make a handout from several replies",
+        "body": "Open Export below an answer, select the exchanges you want, then choose PDF and Preview & edit. In the draft, cut repeated paragraphs, add an image or correct an equation.",
         "points": [
-          "Markdown: keep headings, lists, code, and formulas for further editing.",
-          "PDF and PNG: export the selected messages for reading or sharing.",
-          "Charts and cards: keep supported content as images in PDF and PNG, or use text placeholders."
+          "Pick a theme, paper size and margins in Page setup. Select Save PDF to check the final page breaks in your browser’s print preview.",
+          "Choose Markdown to keep editing your notes, or the offline ZIP bundle to keep supported charts as image files.",
+          "Choose PNG to share the discussion as an image. Very long exports may arrive as several images in a ZIP."
         ],
         "slug": "export",
-        "link": "Read about export options",
-        "image": "export.png",
-        "alt": "Message selection and Markdown, PDF, and PNG export options"
+        "link": "See export options",
+        "formats": [
+          [
+            ".md",
+            "Editable text, code and equations"
+          ],
+          [
+            ".zip",
+            "Markdown with offline attachments"
+          ],
+          [
+            ".pdf",
+            "A handout you can edit before printing"
+          ],
+          [
+            ".png",
+            "Shareable images of the discussion"
+          ]
+        ]
       }
     ],
-    "moreTitle": "Tools for everyday work, too.",
+    "moreTitle": "More ways to work with a chat",
     "more": [
       {
-        "title": "Message directory",
-        "body": "Browse the conversation and jump to the answer you need.",
+        "title": "Find older messages",
+        "body": "Missing a few exchanges? Choose Refresh message directory to ask ChatGPT to load the history again. Search covers the messages it returns.",
         "slug": "message-navigation"
       },
       {
-        "title": "Keep your reading position",
-        "body": "Choose to keep your current position after sending a message.",
-        "slug": "message-navigation"
+        "title": "Compare two passages",
+        "body": "Keep a passage in Reader’s excerpt tray while you scroll. Highlight it if you’ll need it after a refresh.",
+        "slug": "sticky"
       },
       {
-        "title": "Selection toolbar",
-        "body": "Copy, annotate, and highlight beside selected text.",
+        "title": "Copy a few lines",
+        "body": "Select a passage in ChatGPT or Reader and press ⌘/Ctrl + Shift + C to copy it as Markdown.",
         "slug": "partial-copy"
       },
       {
-        "title": "Button settings",
-        "body": "Choose visible buttons and whether they appear on hover or stay visible.",
+        "title": "Reuse a prompt",
+        "body": "Give a saved prompt a trigger. Type a backslash and the trigger outside an equation to insert it.",
+        "slug": "composer"
+      },
+      {
+        "title": "Pin your favorite tools",
+        "body": "Use Buttons & shortcuts to pin actions or change a shortcut that another app already uses.",
         "slug": "settings"
       },
       {
-        "title": "Prompts and annotation templates",
-        "body": "Reuse common requests and change how source text and notes are combined.",
-        "slug": "annotations"
-      },
-      {
-        "title": "Library backup",
-        "body": "Export a local backup or connect Google Drive and back up manually.",
+        "title": "Back up to Google Drive",
+        "body": "Connect your account and select Back up now. You can preview the merge before restoring a backup.",
         "slug": "google-drive-backup"
       }
     ],
-    "privacyTitle": "Your library stays in your browser.",
-    "privacyBody": "Bookmarks, highlights, and saved annotations are stored locally by the extension. To move devices, export your library or connect your own Google Drive account and choose Back up now manually.",
+    "privacyTitle": "Taking your notes to a new computer?",
+    "privacyBody": "Your browser stores bookmarks, highlights and saved annotations. Export your Library or back it up to your own Google Drive before switching computers. Export a separate settings file for preferences such as buttons and shortcuts.",
     "privacyLink": "Read the privacy policy",
-    "helpTitle": "See how it works.",
-    "helpBody": "Workflows show complete reading, annotation, saving, and export tasks. Use the manual to look up individual features, settings, and common questions.",
+    "helpTitle": "Try it with one answer",
+    "helpBody": "Follow a worked example with a formula and a table, or look up a specific control in the manual.",
     "workflow": "Explore workflows",
     "manual": "Open the manual",
     "settings": "Browse all settings",
-    "closeTitle": "Install, then refresh ChatGPT to begin."
+    "closeTitle": "After installation, refresh any open ChatGPT tabs."
   }
 }

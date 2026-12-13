@@ -4,9 +4,11 @@ meta_title: "Image Prompts I Have Been Using"
 description: "When I started blogging earlier this year, I used GPT-5 to generate images, but the results were still rather plain. Research kept me busy and the blog sat idle for a while. Now Gemini 3 Nano Banana Pro has taken another step forward, and I have a little more time, so I decided to replace the old images and see whether it could handle the job. These are some of the prompts I used; feel free to try them if you like the pictures."
 date: 2025-11-30
 image: "index.assets/banner.png"
+archive_image: "/images/signal/author-at-work.webp"
 categories: ["Tips"]
 author: "Liangbin"
 tags: ["Resources", "LLM", "Prompt"]
+reading_summary: "The prompts I used for my lab and Sydney Opera House illustrations."
 summary: "When I started blogging earlier this year, I used GPT-5 to generate images, but the results were still rather plain. Research kept me busy and the blog sat idle for a while. Now Gemini 3 Nano Banana Pro has taken another step forward, and I have a little more time, so I decided to replace the old images and see whether it could handle the job. These are some of the prompts I used; feel free to try them if you like the pictures."
 math: false
 draft: false

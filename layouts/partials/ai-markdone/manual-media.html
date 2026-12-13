@@ -1,10 +1,9 @@
 {{ $isEN := eq (.Params.amd_lang | default "zh") "en" }}
 {{ $media := dict
-  "reader" (dict "file" "reader" "zh" "阅读器中的 DFT 公式与 DFT、FFT 计算量对比表" "en" "The DFT formula and a table comparing DFT and FFT operation counts in Reader")
-  "bookmarks" (dict "file" "library" "zh" "资料库中的 FFT 示例书签与操作入口" "en" "An FFT example bookmark and its actions in Library")
-  "export" (dict "file" "export" "zh" "消息范围与导出格式选项" "en" "Message selection and export formats")
-  "composer" (dict "file" "composer" "zh" "输入框中的 LaTeX 命令补全候选" "en" "LaTeX command suggestions in the ChatGPT composer")
-  "settings" (dict "file" "settings" "zh" "公式命令补全、光标处公式预览和已保存提示词的设置" "en" "Settings for formula command suggestions, formula preview at the cursor, and saved prompts")
+  "reader" (dict "file" "reader" "zh" "对照 DFT 公式和下方的计算量表。右侧大纲可直接跳到对应小节。" "en" "Use the outline on the right to move between the DFT formula and the table of operation counts.")
+  "bookmarks" (dict "file" "library" "zh" "在 Research 文件夹里筛选消息书签。要导出资料库，打开右上角的“更多”菜单。" "en" "Message bookmarks in the Research folder. Open More at the top right to export the Library.")
+  "composer" (dict "file" "composer" "zh" "这里输入了 \\sqrt。确认候选后，再把光标移到根号里填写内容。" "en" "The composer suggests \\sqrt. Accept the suggestion, then enter the expression under the square root.")
+  "settings" (dict "file" "settings" "zh" "在“输入与提示词”中，命令补全和公式预览可以分别开关。" "en" "In Writing & prompts, you can switch command suggestions and formula previews on or off separately.")
 }}
 {{ with index $media (.Params.manual_feature | default "") }}
   <figure class="amd-docs-media">

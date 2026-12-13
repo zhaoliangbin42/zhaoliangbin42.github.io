@@ -7,6 +7,7 @@ image: "index.assets/banner.png"
 categories: ["Tips"]
 author: "Liangbin"
 tags: ["Software"]
+reading_summary: "On the campus network abroad, even a notice on a university website in China took ages to load. I wrote down two options."
 summary: "An application that can help improve connections to Chinese websites from an overseas university network."
 math: true
 draft: false

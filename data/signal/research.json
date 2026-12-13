@@ -19,7 +19,17 @@
         "en": "Estimating angles, ranges, and velocities from millimeter-wave uplink signals."
       },
       "bibtex": "@ARTICLE{Zhao2025HighResolution,\n  author={Zhao, Liangbin and Ni, Zhitong and Feng, Yimeng and Li, Jianguo and Bu, Xiangyuan and Andrew Zhang, J.},\n  journal={IEEE Transactions on Communications},\n  title={High-Resolution Uplink Sensing in Millimeter-Wave ISAC Systems},\n  year={2025},\n  volume={73},\n  number={11},\n  pages={12680-12695},\n  doi={10.1109/TCOMM.2025.3585582}\n}",
-      "materialsPath": "/codes/ab2fm/"
+      "materialsPath": "/codes/ab2fm/",
+      "simulation": {
+        "method": "AB2FM",
+        "zh": "先用 MUSIC 估计来波方向，再用 AB2FM 联合估计多普勒频移和时延。",
+        "en": "Estimate angles of arrival with MUSIC, then use AB2FM to estimate Doppler shifts and delays jointly."
+      },
+      "figure": "index.assets/BF_Pattern.svg",
+      "figureCaption": {
+        "zh": "波束成形后的角度响应",
+        "en": "Angular response after beamforming"
+      }
     },
     {
       "id": "passive-sensing",
@@ -40,7 +50,17 @@
         "en": "Sensing multiple vehicles in a bistatic system with unsynchronized clocks."
       },
       "bibtex": "@INPROCEEDINGS{Zhao2025PassiveSensing,\n  author={Zhao, Liangbin and Feng, Yimeng and Ni, Zhitong and Bu, Xiangyuan},\n  booktitle={2025 IEEE 101st Vehicular Technology Conference (VTC2025-Spring)},\n  title={Passive Sensing for Multiple Vehicles in Bi-Static ISAC Systems},\n  year={2025},\n  pages={1-6},\n  doi={10.1109/VTC2025-Spring65109.2025.11174283}\n}",
-      "materialsPath": "/codes/swip_music/"
+      "materialsPath": "/codes/swip_music/",
+      "simulation": {
+        "method": "SWIP-MUSIC",
+        "zh": "用 SWIP-MUSIC 估计收发时钟偏移，再从周期图中读出各辆车的多普勒频移和时延。",
+        "en": "Estimate the clock offset with SWIP-MUSIC, then read each vehicle’s Doppler shift and delay from the periodogram."
+      },
+      "figure": "index.assets/swip-music.svg",
+      "figureCaption": {
+        "zh": "用 SWIP-MUSIC 估计时钟偏移",
+        "en": "Time-offset estimation with SWIP-MUSIC"
+      }
     },
     {
       "id": "terahertz-scattering",
@@ -78,7 +98,9 @@
   "copy": {
     "zh": {
       "eyebrow": "RESEARCH",
-      "heading": ["科研成果"],
+      "heading": [
+        "科研成果"
+      ],
       "intro": "目前主要研究方向为无线通信（wireless communication）、信号处理（signal processing）以及通信感知一体化（integrated sensing and communication, ISAC）。",
       "collection": "发表论文",
       "topics": [
@@ -118,11 +140,13 @@
       "scholar": "Google Scholar",
       "scholarNote": "Google Scholar 论文列表。",
       "countUnit": "篇论文",
-      "implementation": "实现与复现说明"
+      "implementation": "复现说明"
     },
     "en": {
       "eyebrow": "RESEARCH",
-      "heading": ["Research"],
+      "heading": [
+        "Research"
+      ],
       "intro": "My main research areas are wireless communication, signal processing, and integrated sensing and communication (ISAC).",
       "collection": "Publications",
       "topics": [
@@ -162,7 +186,7 @@
       "scholar": "Google Scholar",
       "scholarNote": "Publication list on Google Scholar.",
       "countUnit": "papers",
-      "implementation": "Implementation notes"
+      "implementation": "Simulation notes"
     }
   }
 }

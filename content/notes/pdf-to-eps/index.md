@@ -7,6 +7,7 @@ image: "index.assets/banner.png"
 categories: ["Tips"]
 author: "Liangbin"
 tags: ["Software"]
+reading_summary: "在 Mac 上用 Ghostscript 批量转图，以及什么情况下我宁愿回到原来的软件里重新导出。"
 summary: "IEEE论文被接收之后，上传的最终版中，图片要求是eps格式，而如果你前期的图片是pdf格式，那么如何快速转为eps格式呢？"
 math: true
 draft: false

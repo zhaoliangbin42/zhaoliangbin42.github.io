@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 120 120">
+  <title>Liangbin Zhao</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      #upper { fill: #e6bddc }
+      #lower { fill: #c7a2ca }
+      #cap { fill: #f3e6f3 }
+      #tassel { fill: #efc178 }
+    }
+  </style>
+  <g transform="translate(10 21)">
+    <path id="upper" fill="#654063" d="M14.29286 21A46 46 0 0 1 93.48563 65C76 68 60 59 41 65C52 50 72 38 77 21C55 29 39 16 14.29286 21Z"/>
+    <path id="lower" fill="#39283E" transform="rotate(180 50 50)" d="M14.29286 21A46 46 0 0 1 93.48563 65C76 68 60 59 41 65C52 50 72 38 77 21C55 29 39 16 14.29286 21Z"/>
+  </g>
+  <path id="tassel" fill="#AB7639" transform="translate(101.433 20.321)" d="M-2.2 0h4.4v9l1.75 7h-7.9l1.75-7Z"/>
+  <path id="cap" transform="rotate(20.556 60 71) translate(60 9)" fill="#302037" d="M-25 0 0 -9.375 25 0 14 4.125V15Q0 11 -14 15V4.125Z"/>
+</svg>

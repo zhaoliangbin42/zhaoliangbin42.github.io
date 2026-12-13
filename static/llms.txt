@@ -1,23 +1,24 @@
 # AI-MarkDone
 
-AI-MarkDone is a free, open-source browser extension focused on ChatGPT. It provides Reader, Markdown copy, text highlights, annotations, bookmarks and Library, LaTeX composer completion and preview, formula export, message export, and manual library backups. Instructions are checked against the current plugin source.
+AI-MarkDone is a free, open-source ChatGPT browser extension for conversation search, reply outlines, reading, saving highlights and notes, bookmarks, Markdown copy, formula tools, message export and manual Library backups.
 
 ## Personal Website
 
 - https://zhaoliangbin42.github.io/ and https://zhaoliangbin42.github.io/en/ - Liangbin Zhao: research, writing, and independent software.
 - /research/ and /en/research/ - Publications, reproducible research and code.
+- /cv/ and /en/cv/ - Printable academic CV, education, research, publications and software.
 - /writing/ and /en/writing/ - Technical notes and essays. Chinese articles retain /notes/ URLs; full English translations use /en/notes/.
 - /projects/ and /en/projects/ - AI-MarkDone and Mappamory. Mappamory (好友迹, 你的好友地图通讯录) links to its standalone website at https://mappamory.com.
 
 ## Product pages
 
 - https://zhaoliangbin42.github.io/ai-markdone/ - Chinese: Product overview with feature explanations and example interfaces.
-- https://zhaoliangbin42.github.io/ai-markdone/workflow/ - Chinese: Six task guides: reading, annotations, bookmarks, formulas, export, and backups.
+- https://zhaoliangbin42.github.io/ai-markdone/workflow/ - Chinese: Task guides for conversation search, reading, highlights and annotations, bookmarks, formulas, export, and backups.
 - https://zhaoliangbin42.github.io/ai-markdone/manual/ - Chinese: Feature reference, settings tables, and integrated questions and troubleshooting.
 - https://zhaoliangbin42.github.io/ai-markdone/privacy/ - Chinese: Actual storage, page permissions, content transmission, optional Google Drive and drive.file disclosure.
 - https://zhaoliangbin42.github.io/ai-markdone/contact/ - Chinese: Email and GitHub Issues.
 - https://zhaoliangbin42.github.io/ai-markdone/en/ - English: Product overview with feature explanations and example interfaces.
-- https://zhaoliangbin42.github.io/ai-markdone/en/workflow/ - English: Six task guides: reading, annotations, bookmarks, formulas, export, and backups.
+- https://zhaoliangbin42.github.io/ai-markdone/en/workflow/ - English: Task guides for conversation search, reading, highlights and annotations, bookmarks, formulas, export, and backups.
 - https://zhaoliangbin42.github.io/ai-markdone/en/manual/ - English: Feature reference, settings tables, and integrated questions and troubleshooting.
 - https://zhaoliangbin42.github.io/ai-markdone/en/privacy/ - English: Actual storage, page permissions, content transmission, optional Google Drive and drive.file disclosure.
 - https://zhaoliangbin42.github.io/ai-markdone/en/contact/ - English: Email and GitHub Issues.
@@ -26,13 +27,14 @@ AI-MarkDone is a free, open-source browser extension focused on ChatGPT. It prov
 
 - /ai-markdone/manual/install/ and /ai-markdone/en/manual/install/ - Installation.
 - /ai-markdone/manual/reader/ and /ai-markdone/en/manual/reader/ - Reader.
-- /ai-markdone/manual/message-navigation/ and /ai-markdone/en/manual/message-navigation/ - Messages and reading position.
-- /ai-markdone/manual/sticky/ and /ai-markdone/en/manual/sticky/ - Excerpts.
+- /ai-markdone/manual/message-navigation/ and /ai-markdone/en/manual/message-navigation/ - Browse older turns by date, find each occurrence of a phrase, jump to a reply heading or refresh the directory.
+- /ai-markdone/manual/sticky/ and /ai-markdone/en/manual/sticky/ - Temporary Reader excerpts.
 - /ai-markdone/manual/copy-markdown/ and /ai-markdone/en/manual/copy-markdown/ - Copy an answer.
 - /ai-markdone/manual/partial-copy/ and /ai-markdone/en/manual/partial-copy/ - Copy a passage.
+- /ai-markdone/manual/export/ and /ai-markdone/en/manual/export/ - Select exchanges, edit a PDF draft, or export Markdown, PNG and offline ZIP with attachments.
 - /ai-markdone/manual/formulas/ and /ai-markdone/en/manual/formulas/ - Formulas in answers.
 - /ai-markdone/manual/composer/ and /ai-markdone/en/manual/composer/ - Formulas in the composer.
-- /ai-markdone/manual/highlights/ and /ai-markdone/en/manual/highlights/ - Highlights.
+- /ai-markdone/manual/highlights/ and /ai-markdone/en/manual/highlights/ - Highlights and the Sticky panel.
 - /ai-markdone/manual/annotations/ and /ai-markdone/en/manual/annotations/ - Annotations.
 - /ai-markdone/manual/bookmarks/ and /ai-markdone/en/manual/bookmarks/ - Bookmarks and Library.
 - /ai-markdone/manual/privacy-storage/ and /ai-markdone/en/manual/privacy-storage/ - Local backup and restore.
@@ -42,9 +44,13 @@ AI-MarkDone is a free, open-source browser extension focused on ChatGPT. It prov
 
 ## Important behavior
 
-- Highlights are saved locally. New annotations are temporary unless Save new annotations for later is enabled; existing saved annotations remain stored.
-- The excerpts panel is temporary and clears on page refresh.
+- Highlights are saved locally. Annotations are saved to the local Library on explicit Save when the conversation can be identified. Unsaved drafts clear on close or refresh.
+- Sticky shows saved highlights from the current conversation and supports color filtering, locating the source, recoloring and deletion. The Reader excerpt tray is temporary and clears on refresh.
 - Highlights stay within one assistant answer and can span paragraphs, table cells, and partial inline code. Complete formulas with reliable source are retained in mixed selections. Partial formulas, code blocks, media, chart cards, reference controls, and editable regions are skipped while supported selected content is kept. Highlight, Markdown copy, and annotation selections use different rules.
+- The directory starts in Grouped mode. It lists the latest 20 exchanges individually, then groups older exchanges by local date in batches of up to 15. Automatic history loading may reload the page once. Refresh message directory is a separate button above the navigation arrows.
+- Search this conversation lists each match in the loaded questions and replies, 100 at a time, up to 10,000 occurrences. Click a result to locate the passage. The page outline follows headings in the current reply.
+- The Current conversation action inserts all its annotations, including any hidden by search. Insert and delete removes them after insertion succeeds, before the draft is sent.
+- Export messages supports Markdown, ZIP with offline attachments, PNG and PDF. Long PNGs can be split into a ZIP of numbered images. PDF → Preview & edit allows Markdown, LaTeX and images in a temporary draft. Check final pagination in the browser print dialog.
 - Composer previews follow the text cursor. Answer-formula actions and composer-formula actions have separate settings.
 - Library backups include bookmarks, folders, highlights, and saved annotations. Settings are exported separately. Google Drive backup is manual, not continuous synchronization.
 - Legacy FAQ URLs redirect to manual/troubleshooting; legacy features and architecture URLs redirect to the manual overview. Directory and combined partial-copy/sticky URLs redirect to current chapters.

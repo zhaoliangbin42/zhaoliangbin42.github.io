@@ -12,45 +12,26 @@ next_url: "/ai-markdone/en/manual/formulas/"
 next_label: "Next: formulas"
 ---
 
-**Copy Markdown** gives you answer text that can be edited further. Headings, lists, quotations, tables, code, and formulas with available source retain their corresponding syntax where possible. Content preferences and the destination editor also affect the result.
+Choose **Copy Markdown** below a reply to keep editing it in your notes. Paste into a plain text editor to see the `#` before headings, list markers and formula source. A Markdown app may render the same text immediately.
 
-## Copy a complete reply
+## Do you want the question too?
 
-1. Find the ChatGPT reply and expand its AI-MarkDone toolbar.
-2. Click **Copy Markdown**.
-3. Paste into a Markdown editor and check headings, code, and formulas.
+- **Just the reply.** Wait for ChatGPT to finish, expand the reply toolbar and choose **Copy Markdown**. You’ll find the same action at the top of [Reader](../reader/).
+- **Question and reply.** Hover over **Copy Markdown** and choose **Copy question + reply**. The pasted text labels the two speakers separately.
+- **Just a passage.** Select the text in ChatGPT or Reader and [copy the selection](../partial-copy/).
 
-Reader also has **Copy Markdown** for the reply being read. To copy only a few sentences, select text directly on the ChatGPT page or in Reader and use selection copy. See [Partial copy](/ai-markdone/en/manual/partial-copy/). Opening Reader is not a prerequisite for copying a passage.
+**Copy as PNG** in the same menu puts the reply into an image. To combine several exchanges in a file, use [Export](../export/).
 
-## Copy the question and reply together
+## Why did the URLs disappear?
 
-Hover over **Copy Markdown** in the reply toolbar and choose **Copy question + reply** below it. The output uses short role headings to distinguish the question and answer.
+By default, the copy keeps the link text. To open the references from your notes, go to **Settings → Reading & messages → Content to keep**. Enable the link option, save and copy again.
 
-**Copy as PNG**, above the same button, produces an image rather than Markdown text. Use [Export](/ai-markdone/en/manual/export/) to save several messages at once.
+Code blocks are included by default. Turn them off to omit them in Reader, whole-reply Markdown copies and message exports. Previously saved bookmarks and passages you explicitly select keep their own contents.
 
-## Choose what to keep
+## Equations, tables and charts
 
-Open **Settings → Reading & messages → Content to keep**:
+- Click-to-copy and whole-reply copies use separate formula preferences. For a whole reply, open **Settings → Copy & export → Formula format when copying Markdown**. See [the five formats](../formulas/).
+- Code blocks keep their language, indentation and blank lines where possible. Complex tables with merged cells may need editing after conversion to Markdown.
+- A chart or interactive card may appear as a title, a description or data. Use a [Markdown offline bundle (ZIP)](../export/) to include available static images.
 
-| Setting | Default | Effect |
-|---|---|---|
-| Preserve reply links | Off | When on, keeps link destinations where available. When off, retains readable link text without the destination. |
-| Include reply code blocks | On | Turning this off omits code blocks from whole-message copying, Reader, and message exports. |
-
-These preferences do not rewrite saved bookmarks or explicitly selected passages. If copied text is missing links or code, check these settings before repeatedly copying again.
-
-Choose formula syntax under **Settings → Copy & export → Formula format when copying Markdown**. It is separate from the format used when clicking one formula. Available formats are `$...$ / $$...$$`, LaTeX delimiters, raw LaTeX, `equation`, and `equation*`. See [Formula copy and export](/ai-markdone/en/manual/formulas/).
-
-## What to expect after pasting
-
-- Headings and lists retain their Markdown hierarchy.
-- Complete code blocks aim to preserve language labels, indentation, and blank lines. Page controls such as Run or Copy are not included as code.
-- Tables become Markdown tables. Complex merged cells or unsupported destination formatting may need adjustment.
-- Formulas with available source retain LaTeX. An image of a formula is not automatically an editable formula.
-- Supported charts and cards retain readable descriptions or available data. Use **Markdown offline bundle (ZIP)** to include supported static-image attachments.
-
-## If content is incomplete
-
-Wait until the reply has finished generating. If the webpage itself is incomplete, let the target reply load again. Copying cannot reconstruct unavailable content.
-
-Inspect the source in a plain Markdown editor first, then check the destination application's support for formulas, tables, and code. Different editors do not necessarily render the same source identically. If the problem persists, provide a small failing example and reproduction steps: see [Troubleshooting](/ai-markdone/en/manual/troubleshooting/).
+If an equation appears as plain text, paste it into a text editor to check the LaTeX. If the source is complete, check your notes app’s math rendering and delimiter settings.

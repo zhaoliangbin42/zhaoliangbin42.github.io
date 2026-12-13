@@ -4,9 +4,11 @@ meta_title: "Channel Equalization Algorithms"
 description: "An introduction to classical adaptive channel-equalization methods, including Sato, constant-modulus (CMA), multimodulus (MMA), decision-directed (DD), modified CMA (MCMA), and CADAMA algorithms."
 date: 2023-10-06
 image: "index.assets/banner.png"
+archive_image: "index.assets/cleanshot-on-pdf-expert-in-20220408-at-144140.png"
 categories: ["Communication"]
 author: "Liangbin"
 tags: ["Signal Processing"]
+reading_summary: "From Sato’s algorithm for PAM to CMA and MMA for QAM, what error is each equalizer trying to correct?"
 summary: "An introduction to classical adaptive channel-equalization methods, including Sato, constant-modulus (CMA), multimodulus (MMA), decision-directed (DD), modified CMA (MCMA), and CADAMA algorithms."
 math: true
 draft: false

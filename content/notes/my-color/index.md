@@ -4,9 +4,11 @@ meta_title: "Liangbin的配色方案"
 description: ""
 date: 2025-05-20
 image: "index.assets/banner.png"
+archive_image: "index.assets/CleanShot_on_Dia_in_2025_06_24_at_17_25_42.png"
 categories: ["Tips"]
 author: "Liangbin"
 tags: ["Resource"]
+reading_summary: "挑色卡挑花了眼，最后我把 VS Code 的 Nord 主题搬进了学术汇报的 PPT。"
 summary: "一个普通工科生平时常用的一些配色方案。"
 math: true
 draft: false

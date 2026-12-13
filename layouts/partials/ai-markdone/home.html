@@ -4,27 +4,35 @@
 {{ $base := cond $isEN "/ai-markdone/en/" "/ai-markdone/" }}
 {{ $manual := printf "%smanual/" $base }}
 <section class="amd-intro amd-container">
-  <p class="amd-signal-eyebrow">{{ $copy.eyebrow }}</p>
-  <h1>{{ range split $copy.headline "\n" }}<span>{{ . }}</span>{{ end }}</h1>
-  <p class="amd-intro-description">{{ $copy.intro }}</p>
-  <div class="amd-actions">
-    <a
-      class="amd-button amd-button-primary"
-      href="https://chromewebstore.google.com/detail/ai-markdone/bmdhdihdbhjbkfaaainidcjbgidkbeoh"
-      target="_blank"
-      rel="noopener"
-      >{{ $copy.install }}{{ partial "ai-markdone/icon.html" (dict "name" "arrow-up-right") }}</a
-    ><a
-      class="amd-text-link"
-      href="https://addons.mozilla.org/en-US/firefox/addon/ai-markdone/"
-      target="_blank"
-      rel="noopener"
-      >{{ $copy.firefox }}{{ partial "ai-markdone/icon.html" (dict "name" "arrow-up-right") }}</a
-    >
+  <div class="amd-intro-copy">
+    <p class="amd-signal-eyebrow">{{ $copy.eyebrow }}</p>
+    <h1>{{ range split $copy.headline "\n" }}<span>{{ . }}</span>{{ end }}</h1>
+    <p class="amd-intro-description">{{ $copy.intro }}</p>
+    <div class="amd-actions">
+      <a
+        class="amd-button amd-button-primary"
+        href="https://chromewebstore.google.com/detail/ai-markdone/bmdhdihdbhjbkfaaainidcjbgidkbeoh"
+        target="_blank"
+        rel="noopener"
+        >{{ $copy.install }}{{ partial "ai-markdone/icon.html" (dict "name" "arrow-up-right") }}</a
+      ><a
+        class="amd-text-link"
+        href="https://addons.mozilla.org/en-US/firefox/addon/ai-markdone/"
+        target="_blank"
+        rel="noopener"
+        >{{ $copy.firefox }}{{ partial "ai-markdone/icon.html" (dict "name" "arrow-up-right") }}</a
+      >
+    </div>
+    <p class="amd-intro-note">{{ $copy.note }}</p>
   </div>
-  <p class="amd-intro-note">{{ $copy.note }}</p>
+  {{ partial "ai-markdone/feature-preview.html" . }}
   <nav class="amd-feature-jumps" aria-label="{{ $copy.jump }}">
-    {{ range $copy.sections }}<a href="#{{ .id }}">{{ .label }}</a>{{ end }}
+    <p class="amd-index-title">{{ $copy.jump }}</p>
+    {{ range $copy.sections }}
+      <a href="#{{ .id }}"
+        >{{ .label }}{{ partial "ai-markdone/icon.html" (dict "name" "arrow-right") }}</a
+      >
+    {{ end }}
   </nav>
 </section>
 {{ range $index, $section := $copy.sections }}
@@ -47,10 +55,19 @@
           >{{ .link }}{{ partial "ai-markdone/icon.html" (dict "name" "arrow-right") }}</a
         >
       </div>
-      {{ with .image }}
+      {{ if .image }}
         <figure class="amd-feature-visual">
-          {{ partial "ai-markdone/signal-image.html" (dict "path" (printf "ai-markdone/images/guide/%s" .) "alt" $section.alt "width" 1600) }}
+          {{ partial "ai-markdone/signal-image.html" (dict "path" (printf "ai-markdone/images/guide/%s" .image) "alt" $section.alt "width" 1600) }}
         </figure>
+      {{ else if .formats }}
+        <dl class="amd-annotation-example">
+          {{ range .formats }}
+            <div class="amd-format-row">
+              <dt><code>{{ index . 0 }}</code></dt>
+              <dd>{{ index . 1 }}</dd>
+            </div>
+          {{ end }}
+        </dl>
       {{ else }}
         <aside
           class="amd-annotation-example"
@@ -99,15 +116,13 @@
 {{ end }}
 <section class="amd-more-features amd-container">
   <h2>{{ $copy.moreTitle }}</h2>
-  <div class="amd-more-grid">
+  <div class="amd-more-grid card-grid">
     {{ range $copy.more }}
       <article>
-        <h3>
-          <a href="{{ printf "%s%s/" $manual .slug | relURL }}"
-            >{{ .title }}{{ partial "ai-markdone/icon.html" (dict "name" "arrow-up-right") }}</a
-          >
-        </h3>
-        <p>{{ .body }}</p>
+        <a class="index-card" href="{{ printf "%s%s/" $manual .slug | relURL }}">
+          <h3>{{ .title }}{{ partial "ai-markdone/icon.html" (dict "name" "arrow-right") }}</h3>
+          <p>{{ .body }}</p>
+        </a>
       </article>
     {{ end }}
   </div>

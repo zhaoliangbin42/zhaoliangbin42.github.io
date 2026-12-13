@@ -7,6 +7,7 @@ image: "index.assets/banner.png"
 categories: ["Reflections"]
 author: "Liangbin"
 tags: ["Reflections"]
+reading_summary: "关注了一百多个公众号，怎么越是想看的那几个，越难在微信里翻到了？"
 summary: "内容还是流量？脚踏实地还是投机取巧？"
 math: false
 draft: false

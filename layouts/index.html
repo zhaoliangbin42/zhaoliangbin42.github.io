@@ -1,34 +1,169 @@
 {{ define "main" }}
 {{ $zh := eq .Language.Lang "zh" }}
 {{ $copy := index hugo.Data.signal.home .Language.Lang }}
-{{ $productURL := cond $zh "/ai-markdone/" "/ai-markdone/en/" }}
-<section class="hero" id="top" aria-label="{{ cond $zh "个人主页" "Introduction" }}">
-  <div class="hero-art-layer" aria-hidden="true"><img class="hero-art" src="/images/signal/signal-field.webp" alt="" width="1586" height="992" fetchpriority="high"><canvas class="hero-wave" data-testid="scroll-wave"></canvas></div>
-  <div class="hero-content">
-    <div class="hero-name-slot">
-      <h1 class="moving-name"><a href="#top" aria-label="Liangbin Zhao · {{ $copy.labels.backToTop }}"><span class="name-first">Liangbin</span> <span class="name-second">Zhao<span class="name-dot" aria-hidden="true">.</span></span></a></h1>
+{{ $notes := (where .Site.RegularPages "Section" "notes").ByDate.Reverse }}
+{{ $topics := dict "Communication" (cond $zh "研究笔记" "Research notes") "Tips" (cond $zh "工具与开发" "Tools & development") "Reflections" (cond $zh "日常随笔" "Reflections") }}
+<header class="home-intro">
+  {{ partial "signal/academic-figure.html" . }}
+  <div class="home-intro__inner">
+    <div class="home-byline">
+      <h1 lang="en">{{ $copy.name }} <small class="degree">PhD</small></h1>
+      <p class="home-bio">{{ range $copy.introLines }}<span>{{ . }}</span>{{ end }}</p>
+      <div class="home-destinations">
+        <a href="{{ "/cv/" | relLangURL }}">{{ cond $zh "个人简历" "View CV" }}{{ partial "signal/icon.html" "arrow-right" }}</a>
+        <a href="{{ "/writing/" | relLangURL }}">{{ cond $zh "博客" "Blog" }}{{ partial "signal/icon.html" "arrow-right" }}</a>
+      </div>
+      <div class="home-profiles">
+        <a href="https://scholar.google.com/citations?user=O3RdaQ8AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a href="https://github.com/zhaoliangbin42" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:zhaoliangbin@bit.edu.cn">Email</a>
+      </div>
     </div>
-    <p class="hero-intro"><span class="hero-slogan">{{ index $copy.introLines 0 }}</span><span class="hero-subline">{{ index $copy.introLines 1 }}</span></p>
-    <div class="hero-actions"><a class="button button-primary" href="{{ "/research/" | relLangURL }}">{{ $copy.labels.researchCta }}{{ partial "signal/icon.html" "arrow-up-right" }}</a><a class="text-link" href="{{ "/writing/" | relLangURL }}">{{ $copy.labels.writingCta }}{{ partial "signal/icon.html" "arrow-up-right" }}</a></div>
   </div>
-  <div class="hero-footer">
-    <div class="hero-projects"><span class="small-label">{{ $copy.labels.independentWork }}</span><div><a href="{{ $productURL }}">AI-MarkDone{{ partial "signal/icon.html" "arrow-up-right" }}</a><a href="https://mappamory.com" target="_blank" rel="noopener noreferrer">{{ cond $zh "好友迹" "Mappamory" }}{{ partial "signal/icon.html" "arrow-up-right" }}</a></div></div>
-    <div class="social-links"><a href="https://scholar.google.com/citations?user=O3RdaQ8AAAAJ" target="_blank" rel="noopener noreferrer">{{ partial "signal/icon.html" "scholar" }}Scholar</a><a href="https://github.com/zhaoliangbin42" target="_blank" rel="noopener noreferrer">{{ partial "signal/icon.html" "github" }}GitHub</a><a href="mailto:zhaoliangbin@bit.edu.cn">{{ partial "signal/icon.html" "mail" }}Email</a></div>
+</header>
+<div class="journal-home">
+
+  <section class="journal-section home-research" aria-labelledby="home-papers">
+    <div class="home-section-heading">
+      <h2 id="home-papers">{{ $copy.researchHeading }}</h2>
+      <a class="text-link" href="{{ "/research/" | relLangURL }}">{{ cond $zh "全部论文" "All publications" }}{{ partial "signal/icon.html" "arrow-right" }}</a>
+    </div>
+    <div class="selected-papers card-grid">
+      {{ range where hugo.Data.signal.research.papers "detail" true }}
+        {{ $url := printf "/research/%s/" .id | relLangURL }}
+        <article class="selected-paper index-card">
+          <div class="selected-paper__text">
+            <p class="selected-paper__source"><cite lang="en">{{ .venue }}</cite><time datetime="{{ .year }}">{{ .year }}</time></p>
+            <h3 lang="en"><a href="{{ $url }}">{{ .title }}</a></h3>
+            <p class="selected-paper__summary">{{ index .summary $.Language.Lang }}</p>
+          </div>
+          {{ $paper := . }}
+          {{ with $.Site.GetPage .materialsPath }}{{ with .Resources.GetMatch $paper.figure }}
+            <figure class="selected-paper__figure">
+              <img src="{{ .RelPermalink }}" alt="{{ index $paper.figureCaption $.Language.Lang }}" loading="lazy" decoding="async">
+              <figcaption>{{ index $paper.figureCaption $.Language.Lang }}</figcaption>
+            </figure>
+          {{ end }}{{ end }}
+          <div class="paper-links">
+            <a href="{{ .paperUrl }}" target="_blank" rel="noopener noreferrer">{{ $copy.labels.paper }}{{ partial "signal/icon.html" "arrow-up-right" }}</a>
+            <a href="{{ $url }}">{{ cond $zh "仿真与代码" "Implementation" }}{{ partial "signal/icon.html" "arrow-right" }}</a>
+          </div>
+        </article>
+      {{ end }}
+    </div>
+  </section>
+
+  {{ $recent := first 4 $notes }}
+  {{ $older := complement $recent $notes }}
+  {{ $picks := slice }}
+  {{ range hugo.Data.signal.home.featuredNoteKeys }}
+    {{ range where $older "TranslationKey" . }}
+      {{ $picks = $picks | append . }}
+    {{ end }}
+  {{ end }}
+  <section class="journal-section home-writing" aria-labelledby="home-writing">
+    <div class="home-section-heading">
+      <h2 id="home-writing">{{ $copy.writingHeading }}</h2>
+      <a class="text-link" href="{{ "/writing/" | relLangURL }}">{{ cond $zh "全部文章" "All posts" }}{{ partial "signal/icon.html" "arrow-right" }}</a>
+    </div>
+    <div class="home-columns">
+      <section class="home-latest index-card" aria-labelledby="home-latest">
+        <h3 id="home-latest">{{ cond $zh "最近写的" "Latest posts" }}</h3>
+        <ul class="journal-posts">
+          {{ range $recent }}
+            <li>
+              <a href="{{ .RelPermalink }}">
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ cond $zh (.Date.Format "2006.01.02") (.Date.Format "2 Jan 2006") }}</time>
+                <span>{{ .Title }}</span>
+                {{ partial "signal/icon.html" "arrow-right" }}
+              </a>
+            </li>
+          {{ end }}
+        </ul>
+      </section>
+      {{ range first 1 $picks }}
+        <a class="index-card home-note" href="{{ .RelPermalink }}">
+          <div>
+            <p class="home-note-meta">
+              <span>{{ index $topics (index (.Params.categories | default (slice "Tips")) 0) }}</span>
+              <time datetime="{{ .Date.Format "2006-01-02" }}">{{ cond $zh (.Date.Format "2006.01.02") (.Date.Format "2 Jan 2006") }}</time>
+            </p>
+            <h3>{{ .Title }}</h3>
+            <p class="home-note-summary">{{ .Params.reading_summary | default .Params.summary }}</p>
+          </div>
+          {{ $page := . }}
+          {{ with .Params.archive_image }}{{ with $page.Resources.GetMatch . }}
+            <img class="notebook-plate" src="{{ .RelPermalink }}" alt="" loading="lazy" decoding="async">
+          {{ end }}{{ end }}
+        </a>
+      {{ end }}
+    </div>
+  </section>
+  <section class="journal-section home-software-section" aria-labelledby="home-software">
+    <div class="home-section-heading">
+      <h2 id="home-software">{{ $copy.projectsHeading }}</h2>
+      <a class="text-link" href="{{ "/projects/" | relLangURL }}">{{ cond $zh "全部项目" "All projects" }}{{ partial "signal/icon.html" "arrow-right" }}</a>
+    </div>
+    {{ $projects := .Site.GetPage "/projects" }}
+    <div class="journal-projects card-grid">
+      {{ range $copy.projects }}
+        {{ $entry := . }}
+        {{ $product := index (where $projects.Params.products "id" $entry.id) 0 }}
+        <article>
+          <a class="index-card home-project" href="{{ $product.href | relURL }}"{{ if $product.external }} target="_blank" rel="noopener noreferrer"{{ end }} aria-labelledby="project-{{ .id }}">
+            <div class="home-project__copy">
+              <div class="home-project__platform">
+                <img class="project-mark" src="{{ printf "images/signal/%s-icon.png" .id | relURL }}" alt="" loading="lazy" decoding="async">
+                <span>{{ .platform }}</span>
+              </div>
+              <h3 id="project-{{ .id }}">{{ .name }}</h3>
+              <p>{{ .summary }}</p>
+            </div>
+            {{ with $product }}
+              {{ with .imageAsset }}
+                {{ with resources.Get . }}
+                  {{ $preview := .Resize "960x webp" }}
+                  <div class="home-project__image home-project__image--editor"><img src="{{ $preview.RelPermalink }}" alt="" width="{{ $preview.Width }}" height="{{ $preview.Height }}" loading="lazy" decoding="async"></div>
+                {{ end }}
+              {{ else }}
+                {{ if .image }}<div class="home-project__image"><img src="{{ .image | relURL }}" alt="" width="{{ .width }}" height="{{ .height }}" loading="lazy" decoding="async"></div>{{ end }}
+              {{ end }}
+            {{ end }}
+            <span class="home-project__arrow" aria-hidden="true">{{ partial "signal/icon.html" (cond $product.external "arrow-up-right" "arrow-right") }}</span>
+          </a>
+        </article>
+      {{ end }}
+    </div>
+  </section>
+  <div class="home-dossier">
+    <section class="index-card dossier-card" aria-labelledby="home-interests">
+      <div class="home-section-heading"><h2 id="home-interests">{{ cond $zh "研究兴趣" "Research interests" }}</h2></div>
+      <dl class="home-interests">
+        {{ range $copy.researchTopics }}<div><dt>{{ .title }}</dt><dd>{{ .text }}</dd></div>{{ end }}
+      </dl>
+    </section>
+    {{ with .Site.GetPage "/cv" }}
+      <section class="index-card dossier-card" aria-labelledby="home-education">
+        <div class="home-section-heading"><h2 id="home-education">{{ cond $zh "教育经历" "Education" }}</h2></div>
+        <ol class="home-education">
+          {{ range .Params.education }}
+            <li><div><strong>{{ .credential }}</strong>{{ with .period }}<span>{{ . }}</span>{{ end }}</div><p>{{ .institution }}</p></li>
+          {{ end }}
+        </ol>
+        <div class="home-academic-links"><a class="text-link" href="{{ .RelPermalink }}">{{ cond $zh "完整简历" "Full CV" }}{{ partial "signal/icon.html" "arrow-right" }}</a><a class="text-link" href="https://orcid.org/0009-0002-2902-4543" target="_blank" rel="noopener noreferrer">ORCID{{ partial "signal/icon.html" "arrow-up-right" }}</a></div>
+      </section>
+    {{ end }}
   </div>
-</section>
-<section class="section research-section">
-  <div class="section-heading home-section-heading"><div><h2>{{ $copy.researchHeading }}</h2><p>{{ $copy.researchIntro }}</p></div><a class="text-link" href="{{ "/research/" | relLangURL }}">{{ cond $zh "全部研究" "All research" }}{{ partial "signal/icon.html" "arrow-up-right" }}</a></div>
-  <div class="research-grid">{{ range $i,$paper := first 2 hugo.Data.signal.research.papers }}
-    <article class="paper"><div class="paper-meta"><span>{{ .venue }}</span><span>{{ .year }}</span></div><h3><a href="{{ printf "/research/%s/" (index (slice "uplink-sensing" "passive-sensing") $i) | relLangURL }}">{{ .title }}</a></h3><p>{{ index .summary $.Language.Lang }}</p><div class="paper-links"><a href="{{ .paperUrl }}" target="_blank" rel="noopener noreferrer">{{ $copy.labels.paper }}{{ partial "signal/icon.html" "arrow-up-right" }}</a><a href="{{ .codeUrl }}" target="_blank" rel="noopener noreferrer">{{ $copy.labels.code }}{{ partial "signal/icon.html" "arrow-up-right" }}</a></div></article>
-  {{ end }}</div>
-</section>
-<section class="section writing-section">
-  <div class="section-heading home-section-heading"><div><h2>{{ $copy.writingHeading }}</h2><p>{{ $copy.writingIntro }}</p></div><a class="text-link" href="{{ "/writing/" | relLangURL }}">{{ cond $zh "全部文章" "All posts" }}{{ partial "signal/icon.html" "arrow-up-right" }}</a></div>
-  <div class="article-list">{{ range first 3 (where site.RegularPages "Section" "notes").ByDate.Reverse }}<a class="article" href="{{ .RelPermalink }}"><span class="article-category">{{ with .Params.categories }}{{ index . 0 }}{{ else }}{{ cond $zh "笔记" "Notes" }}{{ end }}</span><span class="article-title">{{ .Title }}</span><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>{{ partial "signal/icon.html" "arrow-up-right" }}</a>{{ end }}</div>
-</section>
-<section class="section projects-section">
-  <div class="section-heading home-section-heading"><div><h2>{{ $copy.projectsHeading }}</h2><p>{{ $copy.projectsIntro }}</p></div><a class="text-link" href="{{ "/projects/" | relLangURL }}">{{ cond $zh "所有作品" "All projects" }}{{ partial "signal/icon.html" "arrow-up-right" }}</a></div>
-  <div class="projects-grid">{{ range $copy.projects }}{{ $mappa := eq .id "mappamory" }}{{ $url := cond $mappa "https://mappamory.com" $productURL }}<article class="project"><a class="project-media project-promo-media" href="{{ $url }}"{{ if $mappa }} target="_blank" rel="noopener noreferrer"{{ end }}><img src="/images/signal/{{ .id }}-promo.webp" alt="{{ cond $mappa (cond $zh "好友迹的地图与人物界面" "Mappamory map and people views") (cond $zh "AI-MarkDone Reader 与工具面板" "AI-MarkDone Reader and tools") }}" loading="lazy" width="1600" height="1000"></a><div class="project-meta"><span>{{ .platform }}</span><span>{{ $copy.labels.independentWork }}</span></div><h3><a href="{{ $url }}"{{ if $mappa }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }}</a></h3><p>{{ .summary }}</p><a class="text-link" href="{{ $url }}"{{ if $mappa }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ if $mappa }}{{ cond $zh "访问好友迹官网" "Visit Mappamory" }}{{ else }}{{ cond $zh "认识这个作品" "Explore the project" }}{{ end }}{{ partial "signal/icon.html" "arrow-up-right" }}</a></article>{{ end }}</div>
-</section>
-<section class="section about-section"><h2>{{ $copy.aboutHeading }}</h2><div>{{ range split $copy.about "\n\n" }}<p>{{ . }}</p>{{ end }}<a class="text-link" href="{{ "/about/" | relLangURL }}">{{ cond $zh "关于我" "A little about me" }}{{ partial "signal/icon.html" "arrow-up-right" }}</a></div></section>
+
+  <section class="journal-section home-friends" aria-labelledby="home-friends">
+    <header class="home-section-heading">
+      <h2 id="home-friends">{{ $copy.aboutHeading }}</h2>
+    </header>
+    <div class="home-letter">
+      {{ range split $copy.about "\n\n" }}<p>{{ . }}</p>{{ end }}
+      <p><strong>{{ $copy.greeting }}</strong></p>
+      <a class="text-link" href="{{ "/about/" | relLangURL }}">{{ cond $zh "关于我" "About me" }}{{ partial "signal/icon.html" "arrow-right" }}</a>
+    </div>
+  </section>
+</div>
 {{ end }}

@@ -1,0 +1,17 @@
+{{- $en := eq .Language.Lang "en" -}}
+<figure class="academic-figure" data-wave>
+  <div class="wave-field" aria-hidden="true">
+    {{ with resources.Get "brand/particles.webp" }}
+      <img src="{{ (. | fingerprint).RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}">
+    {{ end }}
+    <canvas></canvas>
+  </div>
+  <button class="academic-figure__motion" type="button" hidden
+    data-pause="{{ if $en }}Pause wave{{ else }}暂停波形{{ end }}"
+    data-play="{{ if $en }}Play wave{{ else }}播放波形{{ end }}">
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+      <path data-icon="play" d="m8 5 11 7-11 7z"/>
+      <path data-icon="pause" d="M7 5h3v14H7zm7 0h3v14h-3z"/>
+    </svg>
+  </button>
+</figure>

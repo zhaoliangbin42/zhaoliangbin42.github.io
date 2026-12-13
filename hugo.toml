@@ -25,7 +25,7 @@ path = "page"
 enable = false
 
 [outputs]
-home = ["HTML", "RSS"]
+home = ["HTML", "RSS", "JSON"]
 section = ["HTML", "RSS"]
 
 [imaging]

@@ -7,6 +7,7 @@ image: "index.assets/banner.png"
 categories: ["Tips"]
 author: "Liangbin"
 tags: ["Ubuntu"]
+reading_summary: "我用 VS Code 直接改服务器上的代码。仿真还没跑完就得合上电脑，怎么办？用 Byobu。"
 summary: "科研党怎么样才能比较顺手地使用远程Ubuntu服务器跑程序？"
 math: false
 draft: false

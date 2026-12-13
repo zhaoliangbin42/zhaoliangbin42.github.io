@@ -1,69 +1,23 @@
 (() => {
-  const normalize = (text) => text.normalize("NFKC").toLocaleLowerCase();
-
-  document.querySelectorAll("[data-wp-archive]").forEach((archive) => {
-    const search = archive.querySelector("[data-wp-search]");
-    const clear = archive.querySelector("[data-wp-clear]");
-    const count = archive.querySelector("[data-wp-count]");
-    const empty = archive.querySelector("[data-wp-empty]");
-    const buttons = [...archive.querySelectorAll("[data-wp-topic]")];
-    const cards = [...archive.querySelectorAll("[data-wp-card]")].map(
-      (element) => ({
-        element,
-        search: normalize(element.dataset.search),
-        topic: element.dataset.topic,
-      }),
-    );
-    let topic = "all";
-    const filter = () => {
-      const needle = normalize(search.value.trim());
-      let matches = 0;
-      cards.forEach((card) => {
-        const visible =
-          (topic === "all" || topic === card.topic) &&
-          (!needle || card.search.includes(needle));
-        card.element.hidden = !visible;
-        if (visible) matches += 1;
-      });
-      buttons.forEach((button) =>
-        button.setAttribute(
-          "aria-pressed",
-          String(button.dataset.wpTopic === topic),
-        ),
-      );
-      clear.hidden = !search.value;
-      count.textContent = `${matches} ${matches === 1 && archive.dataset.countLabel === "articles" ? "article" : archive.dataset.countLabel}`;
-      empty.hidden = matches > 0;
-    };
-    buttons.forEach((button) =>
-      button.addEventListener("click", () => {
-        topic = button.dataset.wpTopic;
-        filter();
-      }),
-    );
-    search.addEventListener("input", filter);
-    clear.addEventListener("click", () => {
-      search.value = "";
-      filter();
-      search.focus();
-    });
-    archive.querySelector("[data-wp-reset]").addEventListener("click", () => {
-      search.value = "";
-      topic = "all";
-      filter();
-      search.focus();
-    });
-  });
-
   document.querySelectorAll("[data-wp-reading]").forEach((page) => {
     const body = page.querySelector(".wp-prose");
     const progress = page.querySelector(".wp-reading-progress");
     const progressFill = progress.querySelector("span");
-    const headings = [
-      body,
-      ...body.querySelectorAll("h2[id],h3[id],h4[id],h5[id],h6[id]"),
-    ];
-    const tocLinks = [...page.querySelectorAll('[data-wp-toc] a[href^="#"]')];
+    const tocLinks = [...page.querySelectorAll('[data-wp-toc] a[href^="#"]')].map((link) => {
+      let id = link.hash.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch {
+        // Keep the literal target for a fragment containing an unescaped percent sign.
+      }
+      return { link, id };
+    });
+    const sections = new Set(tocLinks.map(({ id }) => id));
+    const headings = [body, ...body.querySelectorAll("h2[id],h3[id],h4[id],h5[id],h6[id]")].filter(
+      (heading) => sections.has(heading.id),
+    );
+    const mobileToc = page.querySelector("[data-wp-mobile-toc]");
+    const position = mobileToc?.querySelector(".wp-toc-position");
     let frame = 0;
     let observer;
     let active = "";
@@ -71,20 +25,17 @@
     const update = () => {
       const line = window.innerHeight * 0.35;
       let next = body.id;
-      headings.forEach((heading) => {
-        if (heading.getBoundingClientRect().top <= line) next = heading.id;
-      });
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top > line) break;
+        next = heading.id;
+      }
       if (next !== active) {
         active = next;
-        tocLinks.forEach((link) => {
-          let id;
-          try {
-            id = decodeURIComponent(link.hash.slice(1));
-          } catch {
-            id = link.hash.slice(1);
-          }
-          if (id === active) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
+        tocLinks.forEach(({ link, id }) => {
+          if (id === active) {
+            link.setAttribute("aria-current", "location");
+            if (position) position.textContent = id === body.id ? "" : link.textContent;
+          } else link.removeAttribute("aria-current");
         });
       }
       const rect = body.getBoundingClientRect();
@@ -114,13 +65,18 @@
       }
       schedule();
     };
-    tocLinks.forEach((link) =>
+    tocLinks.forEach(({ link }) =>
       link.addEventListener("click", () => {
-        const mobile = page.querySelector("[data-wp-mobile-toc]");
-        if (mobile) mobile.open = false;
+        if (mobileToc) mobileToc.open = false;
         schedule();
       }),
     );
+    mobileToc?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mobileToc.open) {
+        mobileToc.open = false;
+        mobileToc.querySelector("summary").focus();
+      }
+    });
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", observe);
     window.addEventListener("hashchange", schedule);
@@ -136,6 +92,8 @@
       toolbar.className = "wp-code-toolbar";
       const label = document.createElement("span");
       const code = pre.querySelector("code");
+      const single = !(code || pre).textContent.trimEnd().includes("\n");
+      if (single) block.classList.add("wp-code-single");
       pre.tabIndex = 0;
       label.textContent =
         code?.dataset.lang ||
@@ -162,7 +120,8 @@
       });
       toolbar.append(label, button);
       pre.before(block);
-      block.append(toolbar, pre);
+      if (single) block.append(pre, toolbar);
+      else block.append(toolbar, pre);
     });
 
     body.querySelectorAll("table").forEach((table) => {
@@ -214,26 +173,37 @@
   });
 })();
 
-// Long inline math becomes scrollable; ordinary formulas retain their baseline and spacing.
+// MathJax measures numbered displays and sets their minimum width. Keep that
+// geometry intact and scroll the surrounding block when a formula is too wide.
 (() => {
   const prose = document.querySelector(".wp-prose");
   if (!prose) return;
   let frame = 0;
   const fit = () => {
     frame = 0;
-    const math = [
-      ...prose.querySelectorAll('mjx-container:not([display="true"])'),
-    ];
-    math.forEach((el) => el.classList.remove("wp-inline-math-scroll"));
-    const width = prose.clientWidth;
-    const wide = math.filter((el) => el.getBoundingClientRect().width > width);
-    wide.forEach((el) => el.classList.add("wp-inline-math-scroll"));
+    for (const display of prose.querySelectorAll('mjx-container[display="true"]')) {
+      let line = display.parentElement;
+      if (!line.classList.contains("wp-equation-scroll")) {
+        line = document.createElement("div");
+        line.className = "wp-equation-scroll";
+        display.before(line);
+        line.append(display);
+      }
+      if (line.scrollWidth > line.clientWidth + 1) line.tabIndex = 0;
+      else line.removeAttribute("tabindex");
+    }
+    const inline = [...prose.querySelectorAll('mjx-container:not([display="true"])')];
+    inline.forEach((el) => el.classList.remove("wp-inline-math-scroll"));
+    const long = inline.filter((el) => {
+      const measure = el.closest("p, li, dd, blockquote, td, th") || prose;
+      return el.getBoundingClientRect().width > measure.clientWidth;
+    });
+    long.forEach((el) => el.classList.add("wp-inline-math-scroll"));
   };
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(fit);
   };
   window.addEventListener("math-ready", schedule);
-  const resize = new ResizeObserver(schedule);
-  resize.observe(prose);
+  new ResizeObserver(schedule).observe(prose);
   document.fonts.ready.then(schedule);
 })();

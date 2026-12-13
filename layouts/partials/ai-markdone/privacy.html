@@ -21,7 +21,7 @@
       </div>
     </div>
     <div
-      class="amd-privacy-summary"
+      class="amd-privacy-summary index-card"
       aria-label="{{ if $isEN }}
         Privacy summary
       {{ else }}
@@ -53,7 +53,9 @@
       {{ end }}
     </aside>
     <article class="amd-privacy-policy">
-      {{ $content := replace .Content "<table>" `<div class="amd-privacy-table-wrap"><table class="amd-privacy-table">` }}
+      {{ $tableLabel := cond $isEN "Scrollable privacy table" "可横向滚动的隐私表格" }}
+      {{ $table := printf `<div class="amd-privacy-table-wrap" role="region" tabindex="0" aria-label="%s"><table class="amd-privacy-table">` $tableLabel }}
+      {{ $content := replace .Content "<table>" $table }}
       {{ replace $content "</table>" "</table></div>" | safeHTML }}
     </article>
   </div>

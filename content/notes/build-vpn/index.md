@@ -7,6 +7,7 @@ image: "index.assets/banner.png"
 categories: ["Tips"]
 author: "Liangbin"
 tags: ["Software"]
+reading_summary: "在国外上学，连学校网站上的一条通知都要等半天才刷出来。文里记了当时找到的两种办法。"
 summary: "推荐一个软件，帮助你在海外高校网络中提高连接国内网站的速度。"
 math: true
 draft: false

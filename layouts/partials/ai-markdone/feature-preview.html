@@ -1,0 +1,18 @@
+{{- $en := eq (.Params.amd_lang | default "zh") "en" -}}
+{{- $views := slice
+  (dict "id" "pdf-editor" "name" (cond $en "PDF draft" "PDF 草稿") "alt" (cond $en "An FFT explanation in Markdown beside its formatted PDF preview." "左侧编辑 FFT 的 Markdown 和公式，右侧预览 PDF 排版。"))
+  (dict "id" "directory" "name" (cond $en "Directory" "消息目录") "alt" (cond $en "A group of seven questions and a preview of the fourth answer." "同一天的七个问题，以及第四轮的回答预览。"))
+  (dict "id" "library" "name" (cond $en "Library" "资料库") "alt" (cond $en "FFT bookmarks saved in Library." "资料库中保存的 FFT 书签。"))
+-}}
+<div class="amd-preview" data-guide-preview>
+  {{ range $i, $view := $views }}
+    <div class="amd-preview-pane" id="preview-{{ .id }}"{{ if $i }} hidden{{ end }}>
+      {{ partial "ai-markdone/signal-image.html" (dict "path" (printf "ai-markdone/images/guide/%s.png" .id) "alt" .alt "sizes" "(min-width: 980px) 540px, (min-width: 720px) 660px, 92vw" "loading" (cond (eq $i 0) "eager" "lazy")) }}
+    </div>
+  {{ end }}
+  <div class="amd-preview-controls" role="group" aria-label="{{ cond $en "Feature previews" "功能预览" }}" hidden>
+    {{ range $i, $view := $views }}
+      <button type="button" aria-controls="preview-{{ .id }}" aria-pressed="{{ eq $i 0 }}">{{ .name }}</button>
+    {{ end }}
+  </div>
+</div>

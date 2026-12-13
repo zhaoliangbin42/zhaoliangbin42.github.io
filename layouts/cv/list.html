@@ -1,0 +1,57 @@
+{{ define "main" }}
+  {{ $en := eq .Language.Lang "en" }}
+  {{ $home := index hugo.Data.signal.home .Language.Lang }}
+  <article class="academic-cv">
+    <header class="cv-heading">
+      <p class="cv-document-title">{{ .Title }}</p>
+      <h1>{{ $home.name }}<span class="cv-degree">, PhD</span></h1>
+      <div class="cv-introduction">{{ .Content }}</div>
+      <ul class="cv-contact" aria-label="{{ cond $en "Contact and profiles" "联系方式与学术档案" }}">
+        <li><a href="mailto:zhaoliangbin@bit.edu.cn">zhaoliangbin@bit.edu.cn</a></li>
+        <li><a href="https://orcid.org/0009-0002-2902-4543">ORCID</a></li>
+        <li><a href="https://scholar.google.com/citations?user=O3RdaQ8AAAAJ">Google Scholar</a></li>
+        <li><a href="https://github.com/zhaoliangbin42">GitHub</a></li>
+      </ul>
+      <button class="cv-print" type="button" onclick="window.print()">{{ cond $en "Print / Save PDF" "打印 / 保存 PDF" }}</button>
+    </header>
+
+    <section class="cv-section index-card" aria-labelledby="education">
+      <h2 id="education">{{ cond $en "Education" "教育经历" }}</h2>
+      <ul class="cv-entries">
+        {{ range .Params.education }}
+          <li>
+            <div class="cv-entry-heading"><strong>{{ .credential }}</strong>{{ with .period }}<span class="cv-date">{{ . }}</span>{{ end }}</div>
+            <p>{{ .institution }}</p>
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+
+    <section class="cv-section index-card" aria-labelledby="publications">
+      <h2 id="publications">{{ cond $en "Publications" "发表论文" }}</h2>
+      <ol class="cv-entries">
+        {{ range hugo.Data.signal.research.papers }}
+          <li>
+            <div class="cv-entry-heading"><a href="{{ .paperUrl }}">{{ .title }}</a><span class="cv-date">{{ .year }}</span></div>
+            <p class="cv-authors">{{ .authors }}</p>
+            <p><cite>{{ .venue }}</cite>{{ with .publication }} · {{ . }}{{ end }}</p>
+          </li>
+        {{ end }}
+      </ol>
+    </section>
+
+    <section class="cv-section index-card" aria-labelledby="software">
+      <h2 id="software">{{ cond $en "Software" "软件作品" }}</h2>
+      <ul class="cv-entries">
+        {{ $projects := .Site.GetPage "/projects" }}
+        {{ range $home.projects }}
+          {{ $product := index (where $projects.Params.products "id" .id) 0 }}
+          <li>
+            <div class="cv-entry-heading"><a href="{{ $product.href | relURL }}"{{ if $product.external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .name }}</a></div>
+            <p>{{ .summary }}</p>
+          </li>
+        {{ end }}
+      </ul>
+    </section>
+  </article>
+{{ end }}

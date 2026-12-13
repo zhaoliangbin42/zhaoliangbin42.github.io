@@ -4,9 +4,11 @@ meta_title: "信道均衡算法"
 description: ""
 date: 2023-10-06
 image: "index.assets/banner.png"
+archive_image: "index.assets/cleanshot-on-pdf-expert-in-20220408-at-144140.png"
 categories: ["Communication"]
 author: "Liangbin"
 tags: ["Signal Processing"]
+reading_summary: "从 PAM 的 Sato 算法讲到 QAM 的恒模和多模算法，对照星座图看它们各自在纠正什么误差。"
 summary: "介绍了通信系统中经典的自适应信道均衡算法，包括Sato算法、CMA恒模算法、MMA多模算法、DD算法、MCMA改进恒模算法及CADAMA等算法原理。"
 math: true
 draft: false

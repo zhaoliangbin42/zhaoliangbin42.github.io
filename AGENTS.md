@@ -8,7 +8,7 @@ This repository contains one Hugo site with multiple sections that are built and
 ## Design Sources
 
 - Read the root `DESIGN.md` first for all visual and layout work.
-- AI-MarkDone pages must use the same system-level design language as the blog: the approved warm-paper / ink / copper Signal identity, shared typography, shared spacing, and the root token system.
+- AI-MarkDone pages must use the same system-level design language as the blog: the shared palette defined in the root DESIGN.md, shared typography, shared spacing, and the root token system.
 - AI-MarkDone is an independent product site under `/ai-markdone/`. It should use a product-specific header, footer, and navigation, with one clear “返回博客 / Back to blog” entry.
 - Do not create section-specific `DESIGN.md` files unless the user explicitly asks for a separate design system.
 - Keep the shared head, SEO, theme, scripts, and Hugo build model when practical. Do not render the blog header, blog footer, or blog search modal inside the AI-MarkDone product site unless the user explicitly asks to bring them back.

@@ -4,9 +4,11 @@ meta_title: "My Color Schemes"
 description: "Some color schemes I use as an engineering student."
 date: 2025-05-20
 image: "index.assets/banner.png"
+archive_image: "index.assets/CleanShot_on_Dia_in_2025_06_24_at_17_25_42.png"
 categories: ["Tips"]
 author: "Liangbin"
 tags: ["Resource"]
+reading_summary: "After one too many color palettes, I borrowed the Nord theme from VS Code for my conference slides."
 summary: "Some color schemes I use as an engineering student."
 math: true
 draft: false

@@ -1,0 +1,12 @@
+{{- /* Render the same chapter inventory as the manual rail and next links. */ -}}
+{{- $lang := .Page.Params.amd_lang | default "zh" -}}
+{{- range hugo.Data.ai_markdone.manual_nav.groups -}}
+  {{- $anchor := index . (printf "%sAnchor" $lang) -}}
+  {{- printf "### %s" (index . $lang) -}}
+  {{- with $anchor }}{{ printf " {#%s}" . }}{{ end -}}
+  {{- printf "\n\n" -}}
+  {{- range .items -}}
+    {{- printf "- [%s](%s)\n" (index . $lang) (index . (printf "%sURL" $lang) | relURL) -}}
+  {{- end -}}
+  {{- printf "\n" -}}
+{{- end -}}

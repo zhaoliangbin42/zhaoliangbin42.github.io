@@ -1,6 +1,9 @@
 {{ $files := slice "js/signal.js" }}
-{{ if .IsHome }}{{ $files = $files | append "js/signal-wave.js" }}{{ end }}
-{{ if ne .Type "ai-markdone" }}{{ $files = $files | append "js/signal-pages.js" "js/signal-reading.js" }}{{ end }}
+{{ if ne .Type "ai-markdone" }}{{ $files = $files | append "js/signal-search.js" "js/signal-pages.js" "js/signal-reading.js" }}{{ end }}
+{{ if .IsHome }}
+  {{ $wave := resources.Get "js/academic-figure.js" | js.Build (dict "minify" true "target" "es2019") | fingerprint }}
+  <script src="{{ $wave.RelPermalink }}" integrity="{{ $wave.Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{ end }}
 {{ range $files }}{{ with resources.Get . }}{{ $js := . | minify | fingerprint }}<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>{{ end }}{{ end }}
 {{ if or .Params.math .Params.enableMathJax }}
 <script>

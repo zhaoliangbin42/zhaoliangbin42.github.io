@@ -1,5 +1,5 @@
 ---
-description: "Use LaTeX suggestions, caret-based formula previews, formula exports, and newline, bold, and list assistance in ChatGPT input."
+description: "Preview LaTeX, complete commands and save a formula from a draft. Adjust line breaks, lists and saved prompts."
 title: "Write formulas in the input box"
 
 type: "ai-markdone"
@@ -9,66 +9,58 @@ manual_feature: "composer"
 translation_url: "/ai-markdone/manual/composer/"
 ---
 
-Write Markdown and LaTeX directly in ChatGPT's existing input box. AI-MarkDone can suggest commands and preview formulas while you type, so you do not have to send a formula to ChatGPT just to check its appearance.
-
-## Enable input enhancement
-
-1. Open the AI-MarkDone management panel and go to **Settings → Writing & prompts → Input enhancement**.
-2. Turn on **Enable input enhancement**.
-3. Enable **Suggest formula commands while typing** and **Preview the formula at the cursor** as needed.
-4. Return to the ChatGPT input box and start editing.
-
-The **Input enhancement** action in the lower-right page drawer also opens these options. If that entry is hidden, use Settings. Hiding the entry and turning off input enhancement are separate actions.
-
-## Enter and preview a formula
-
-Try a simple inline formula:
+Want to check the numerator and denominator before you send a question? Type the line below into the ChatGPT composer and put the text cursor between the dollar signs. The preview opens while the message is still a draft.
 
 ```latex
-$E=mc^2$
+$\frac{f_s}{N}$
 ```
 
-Or use a display formula:
+## Write and preview an equation
+
+Use `$...$` for inline math and `$$...$$` for a display formula. Here’s a discrete Fourier transform to try:
 
 ```latex
 $$
-\frac{a+b}{c}
+X[k] = \sum_{n=0}^{N-1} x[n]e^{-j2\pi kn/N}
 $$
 ```
 
-Place the text cursor inside the formula, or move into it with the keyboard. The preview updates as you edit. A cursor at the closing delimiter can also trigger it. **Moving the mouse over the text without moving the caret does not open an input formula preview.**
+Click inside the formula or move into it with the arrow keys. The preview follows the text cursor. If you’re hovering, selecting text or composing a word with an input method, finish typing and click where you want to edit.
 
-You can preview a formula while it is being written, before finishing the message. Unclosed brackets, missing arguments, or unsupported commands may temporarily prevent rendering; complete the expression and check again. Empty formulas and formulas exceeding approximately 4,000 source characters do not show this preview. A text selection is not treated as the formula at a collapsed cursor.
+Input enhancement is on by default. Check **Enable input enhancement**, **Suggest formula commands while typing** and **Preview the formula at the cursor** under **Settings → Writing & prompts**. You can also open Input enhancement from the toolbar at the bottom right.
 
-## Insert a LaTeX command
+## Complete a command
 
-1. Inside `$...$` or `$$...$$`, type a backslash and a command prefix, such as `\fra`.
-2. Choose a suggestion with **Up / Down**, or click it.
-3. Press **Tab** or unmodified **Enter** to insert the selected snippet.
-4. If the snippet contains fields to fill in, use **Tab** to move forward and **Shift + Tab** to move back.
-5. Press **Esc** to dismiss the suggestions. Further editing can trigger them again.
+Inside a formula, type `\fra`. Use `↑` and `↓` to choose `\frac`, then press `Tab` or `Enter`, or click the suggestion. If the command inserts placeholders, use `Tab` and `Shift Tab` to move between them. Press `Esc` to close suggestions.
 
-While suggestions are open, ordinary Enter accepts the formula snippet rather than sending the message. Outside formulas, `\trigger` may open your saved prompts instead. Prompt autocomplete and LaTeX completion are separate features.
+While the list is open, Enter accepts the current suggestion. Fill in the placeholders before sending your question.
 
-## Copy or save from the preview
+{{< amd-manual-media >}}
 
-Once rendering finishes, use **Copy PNG / SVG / MathML** or **Save PNG / SVG**. These actions process only the current formula and do not send the message in your input box.
+## Save a formula from a draft
 
-All five input-preview actions are enabled by default, with settings separate from the hover actions on reply formulas. Adjust them under the input-formula preview options in **Settings → Buttons**. The text size for a single-formula image is under **Settings → Copy & export**.
+Wait for the preview to finish updating. Choose **Copy PNG** to paste into a document or **Save PNG** to download a file. The previous preview’s export buttons pause while you edit.
 
-After an edit, export actions for the previous preview are temporarily unavailable. Wait for the new preview before exporting. SVG clipboard support and MathML pasting depend on the browser and destination application; saving SVG or PNG provides a file-based alternative. See [Formula copy and export](/ai-markdone/en/manual/formulas/).
+For SVG and MathML, go to **Settings → Buttons & shortcuts → Buttons → Formula buttons** and select the typing-preview context. Enable Copy SVG, Save SVG or Copy MathML there. Reply formulas have separate controls. See [Formula tools](../formulas/) for image size and clipboard support.
 
-## Newlines, bold, and lists
+## No preview?
 
-These input-enhancement options can also be controlled separately:
+- If the renderer can’t connect, choose **Retry** to preview the same formula again. You can also move the cursor away and back.
+- If the formula won’t render, check the braces and command arguments. Try `$x^2$` first.
+- Empty formulas and formulas over 4,000 source characters are skipped. Break a long derivation into smaller steps.
 
-| Action | Condition and result |
+## Line breaks, bold and lists
+
+| Key | With the corresponding feature enabled |
 |---|---|
-| Enter inserts a new line | When enabled, ordinary Enter adds a newline. Send with the button or Cmd/Ctrl + Enter. |
-| Cmd/Ctrl + B | With the bold shortcut enabled, adds or removes visible `**` markers around the selection. |
-| Enter in a list | With list assistance enabled, continues a numbered or bulleted list. An empty item can end the list. |
-| Backspace at a list boundary | Removes or outdents the marker according to the cursor position; another deletion can join the preceding line. |
-| Shift + Enter | Preserves ChatGPT's original behavior. |
-| Cmd/Ctrl + Enter | Sends the current message when input enhancement is enabled. Check the draft first. |
+| `Enter` | Enter inserts a new line is off by default. Turn it on to start a new line with Enter. Send with the button or `⌘ Enter` / `Ctrl Enter`. |
+| `Shift Enter` | Keeps ChatGPT’s usual line break. |
+| `⌘ B` / `Ctrl B` | Adds or removes `**` around selected text. The Markdown markers remain visible as you edit. |
+| `Enter` in a list | Continues numbering or bullets. An empty item can end the list. |
+| `Backspace` at the start of an item | Removes the marker or reduces the indent, depending on cursor position. |
 
-List assistance handles splitting, continuation, and renumbering. Markdown markers remain visible: the input box does not become a visual rich-text editor. When using an input method, finish composing the current word before using formula suggestions or these shortcuts.
+## Use a saved prompt outside a formula
+
+If you often ask “Check each step in my derivation,” save that instruction under **Settings → Writing & prompts → Manage saved prompts** and assign a trigger. Outside a formula in ChatGPT or Reader, type `\` followed by the trigger and choose the prompt. You can also select **Insert** in the prompt manager.
+
+Forgot the trigger? Press `Control Shift P` on Mac or `Alt Shift P` on Windows or Linux. Search by title or trigger, then press `Enter` or `Tab` to insert. `Esc` closes the list. This shortcut works even when automatic suggestions are off. Change it in [Settings](../settings/).

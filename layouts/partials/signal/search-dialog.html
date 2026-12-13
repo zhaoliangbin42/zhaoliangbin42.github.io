@@ -1,0 +1,21 @@
+{{- $en := eq .Language.Lang "en" -}}
+<dialog class="site-search" id="site-search" aria-label="{{ cond $en "Search this site" "全站搜索" }}"
+        data-index="{{ (.Site.Home.OutputFormats.Get "JSON").RelPermalink }}">
+  <form class="search-field" role="search">
+    {{ partial "signal/icon.html" "search" }}
+    <input type="search" autocomplete="off" autocapitalize="none" spellcheck="false"
+           aria-label="{{ cond $en "Search this site" "全站搜索" }}"
+           placeholder="{{ cond $en "Search posts, papers and projects" "搜索文章、论文、项目与手册" }}">
+    <button type="button" data-dismiss aria-label="{{ cond $en "Close search" "关闭搜索" }}">{{ cond $en "Close" "关闭" }}</button>
+  </form>
+  <div class="search-suggestions">
+    <p>{{ cond $en "Browse" "按栏目浏览" }}</p>
+    {{ range (index hugo.Data.signal.home .Language.Lang).nav }}
+      <a href="{{ printf "/%s/" .id | relLangURL }}">{{ .label }}{{ partial "signal/icon.html" "arrow-right" }}</a>
+    {{ end }}
+    <a href="{{ cond $en "/ai-markdone/en/manual/" "/ai-markdone/manual/" | relURL }}">{{ cond $en "AI-MarkDone manual" "AI-MarkDone 使用手册" }}{{ partial "signal/icon.html" "arrow-right" }}</a>
+  </div>
+  <p class="search-status" role="status" aria-atomic="true"></p>
+  <div class="search-hits"></div>
+  <button type="button" class="search-more" hidden>{{ cond $en "More results" "更多结果" }}</button>
+</dialog>

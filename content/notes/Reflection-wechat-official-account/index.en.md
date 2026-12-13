@@ -7,6 +7,7 @@ image: "index.assets/banner.png"
 categories: ["Reflections"]
 author: "Liangbin"
 tags: ["Reflections"]
+reading_summary: "I follow over a hundred WeChat accounts. Why is it so hard to find the few I actually want to read?"
 summary: "Content or traffic? Careful work or shortcuts?"
 math: false
 draft: false

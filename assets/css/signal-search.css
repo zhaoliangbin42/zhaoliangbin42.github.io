@@ -1,0 +1,610 @@
+/* Site finder and the compact, chronological blog index. */
+.site-search-open,
+.search-field,
+.archive-search,
+.archive-options,
+.archive-options label,
+.archive-controls,
+.archive-topics,
+.archive-status,
+.archive-pages {
+  display: flex;
+  align-items: center;
+}
+.site-search-open {
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  gap: 0.45rem;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+.site-search-open:hover,
+.archive-topics button:hover,
+.archive-pages a:hover {
+  background: var(--soft);
+}
+.site-search-open svg,
+.search-field svg,
+.archive-search svg {
+  width: 19px;
+  height: 19px;
+}
+.site-search-open span {
+  display: none;
+}
+@container personal-header (min-width: 58rem) {
+  .site-search-open {
+    padding-inline: 0.75rem;
+  }
+  .site-search-open span {
+    display: inline;
+  }
+}
+@container personal-header (max-width: 21rem) {
+  .language-switch a[aria-current] {
+    display: none;
+  }
+  .header-inner .header-brand {
+    font-size: 1rem;
+  }
+}
+@container personal-header (max-width: 17rem) {
+  .header-brand span {
+    display: none;
+  }
+}
+@container personal-header (max-width: 50rem) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu {
+    display: block;
+  }
+}
+html {
+  scrollbar-gutter: stable;
+}
+html:has(.site-search[open]) {
+  overflow: hidden;
+}
+.site-search {
+  position: fixed;
+  inset: min(11vh, 6.75rem) 0 auto;
+  box-sizing: border-box;
+  width: min(42rem, calc(100% - 24px));
+  max-width: none;
+  container: finder / inline-size;
+  max-height: 76vh;
+  max-height: 78dvh;
+  margin: 0 auto;
+  padding: 0 12px 12px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 0;
+  border-radius: var(--card-radius);
+  box-shadow: 0 16px 70px rgb(16 21 30 / 18%);
+  overscroll-behavior: contain;
+  scroll-padding-top: 5.5rem;
+  overflow-wrap: anywhere;
+}
+.site-search::backdrop {
+  background: rgb(20 22 27 / 30%);
+}
+.search-field {
+  gap: 10px;
+  padding: 10px 0 10px 10px;
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.search-field input,
+.archive-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  line-height: 1.4;
+  font: inherit;
+}
+.search-field input {
+  flex: 1 1 0;
+  width: 0;
+}
+.search-field input::placeholder,
+.archive-search input::placeholder {
+  color: var(--muted);
+}
+.search-field input:focus-visible,
+.archive-search input:focus-visible {
+  outline: 0;
+}
+.search-field:focus-within {
+  box-shadow: 0 2px var(--link);
+}
+.search-field button {
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  color: var(--link);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding-inline: 0.6rem;
+  white-space: nowrap;
+}
+.search-status:empty {
+  display: none;
+}
+.search-suggestions p,
+.search-status {
+  font-size: 0.875rem;
+  color: var(--muted);
+  padding: 1rem 0.75rem 0.5rem;
+}
+.search-suggestions a,
+.search-hit,
+.search-more {
+  display: block;
+  min-height: 44px;
+  padding: 0.8rem;
+  border-radius: 12px;
+  line-height: 1.4;
+}
+.search-suggestions a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.site-search a:hover,
+.site-search a:focus-visible {
+  background: var(--soft);
+}
+.search-hit span,
+.search-hit strong,
+.search-hit small {
+  display: block;
+}
+.search-hit span {
+  font-size: 0.8125rem;
+  color: var(--link);
+  margin-bottom: 0.25rem;
+}
+.search-hit strong {
+  font-size: 1.0625rem;
+  font-weight: 620;
+}
+.search-hit small {
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  margin-top: 0.35rem;
+  line-height: 1.55;
+}
+.search-more {
+  width: 100%;
+  color: var(--link);
+  font-weight: 600;
+}
+.search-hit mark,
+.archive-entry mark {
+  color: inherit;
+  background: #d5e5ff;
+  border-radius: 0.14em;
+}
+@container finder (max-width: 20rem) {
+  .search-field {
+    gap: 6px;
+    padding: 6px 0;
+  }
+  .search-field > svg {
+    display: none;
+  }
+  .search-field button {
+    padding-inline: 4px;
+  }
+  .search-suggestions a,
+  .search-hit,
+  .search-more,
+  .search-status,
+  .search-suggestions p {
+    padding-inline: 5px;
+  }
+}
+@container finder (max-width: 12rem) {
+  .search-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .search-field input {
+    width: 100%;
+  }
+  .search-field button {
+    justify-self: end;
+  }
+}
+@media (max-height: 36rem) {
+  .site-search {
+    top: 8px;
+    max-height: calc(100dvh - 16px);
+  }
+}
+
+/* A year shares one surface so that adjacent titles can be read at a glance. */
+.wp-archive {
+  overflow-wrap: anywhere;
+}
+.archive-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.archive-head h1 {
+  font: 680 clamp(2.3rem, 4.35vw, 3.75rem) / 1.1 var(--font-display);
+  letter-spacing: -0.035em;
+}
+.archive-head h1:lang(zh) {
+  letter-spacing: 0;
+}
+.archive-search {
+  gap: 0.65rem;
+  padding-inline: 1rem;
+  width: min(100%, 24rem);
+  min-height: 48px;
+  background: var(--soft);
+  color: var(--secondary);
+  border-radius: 14px;
+}
+.archive-search:focus-within {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+.archive-controls {
+  justify-content: space-between;
+  gap: 0.625rem 1rem;
+  flex-wrap: wrap;
+  margin-top: clamp(1rem, 2.4vw, 2rem);
+}
+.archive-topics,
+.archive-options {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.archive-topics button,
+.archive-options select,
+.archive-options label,
+.archive-status button {
+  min-height: 44px;
+  font: 500 0.9375rem/1.3 var(--font-body);
+  border-radius: 0.8rem;
+  color: var(--secondary);
+  border: 0;
+}
+.archive-topics button {
+  padding: 0.5rem 0.85rem;
+}
+@media (min-width: 48em) {
+  .archive-topics {
+    padding: 4px;
+    background: var(--soft);
+    border-radius: 16px;
+  }
+}
+.archive-topics button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--link);
+  font-weight: 650;
+}
+@media (min-width: 48em) {
+  .archive-topics button[aria-pressed="true"] {
+    color: var(--ink);
+    background: var(--paper);
+    box-shadow: 0 2px 7px rgb(30 30 35 / 11%);
+  }
+}
+.archive-options {
+  gap: 1.1rem;
+}
+.archive-options select {
+  max-width: 100%;
+  background-color: var(--soft);
+  padding: 0 0.75rem;
+  cursor: pointer;
+}
+.archive-options label {
+  gap: 0.48em;
+  cursor: pointer;
+}
+.archive-options input {
+  appearance: none;
+  width: 2.3em;
+  height: 1.35em;
+  margin: 0;
+  padding: 0.15em;
+  border-radius: 2em;
+  background: var(--muted);
+  cursor: pointer;
+  flex: none;
+}
+.archive-options input::before {
+  display: block;
+  content: "";
+  width: 1.05em;
+  height: 1.05em;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.15s ease;
+}
+.archive-options input:checked {
+  background: var(--link);
+}
+.archive-options input:checked::before {
+  transform: translateX(0.95em);
+}
+@media (forced-colors: active) {
+  .archive-options input {
+    appearance: auto;
+    width: 1.25em;
+  }
+  .archive-options input::before {
+    display: none;
+  }
+}
+.archive-status {
+  gap: 0.35rem 1rem;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  min-height: 44px;
+  margin-block: 0.5rem 0.625rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.archive-status button {
+  color: var(--link);
+  padding: 0.4rem 0;
+}
+.archive-year {
+  display: grid;
+  grid-template-columns: clamp(6rem, 10vw, 9rem) minmax(0, 1fr);
+  gap: 0.65rem 1rem;
+  align-items: start;
+}
+.archive-year + .archive-year {
+  margin-top: 1.8rem;
+}
+.archive-year h2 {
+  font: 620 clamp(1.375rem, 2vw, 1.875rem) / 1.25 var(--font-display);
+  position: sticky;
+  top: calc(var(--signal-header-height) + 1rem);
+  padding-top: 0.85rem;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.archive-volume.index-card {
+  padding: 0.45rem;
+  border-radius: 18px;
+}
+.archive-entry a {
+  display: grid;
+  grid-template-columns: 4.25rem minmax(0, 1fr) auto;
+  grid-template-areas: "date title topic" ". excerpt excerpt";
+  column-gap: clamp(0.625rem, 1.5vw, 1.4rem);
+  min-height: 50px;
+  padding: 0.825rem 1.125rem;
+  align-items: baseline;
+  border-radius: 12px;
+}
+.archive-entry h3 {
+  grid-area: title;
+  font: 570 1.0625rem/1.48 var(--font-body);
+  text-wrap: pretty;
+}
+.archive-entry time,
+.archive-topic {
+  color: var(--muted);
+  font-size: 0.84375rem;
+  line-height: 1.5;
+}
+.archive-entry time {
+  grid-area: date;
+  font-variant-numeric: tabular-nums;
+}
+.archive-topic {
+  grid-area: topic;
+}
+.archive-entry p {
+  grid-area: excerpt;
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+.wp-archive:not([data-expanded]) [data-original] .archive-entry p,
+.wp-archive:not([data-expanded])
+  [data-filtered]
+  .archive-entry
+  p:not(.hit-context) {
+  display: none;
+}
+.archive-year:lang(en) { --date-column: 8.7rem; }
+.wp-archive[data-expanded] .archive-entry a {
+  grid-template-columns: var(--date-column, 6rem) minmax(0, 1fr);
+  grid-template-areas: "date title" "topic excerpt";
+  padding-block: 1rem;
+  row-gap: .25rem;
+}
+.wp-archive[data-expanded] .archive-entry a:has(.archive-thumbnail) {
+  grid-template-columns: var(--date-column, 6rem) minmax(0, 1fr) 7.5rem;
+  grid-template-areas: "date title art" "topic excerpt art";
+}
+.wp-archive[data-expanded] .archive-entry h3 {
+  font-size: 1.15rem;
+  line-height: 1.4;
+  font-weight: 630;
+}
+.wp-archive[data-expanded] .archive-topic {
+  align-self: start;
+  color: var(--link);
+  font-size: .8125rem;
+  line-height: 1.45;
+}
+.wp-archive[data-expanded] .archive-entry p {
+  margin-top: 0;
+  text-wrap: pretty;
+  max-width: 70ch;
+}
+.wp-archive[data-expanded] .archive-entry p:not(.hit-context) {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.archive-thumbnail {
+  grid-area: art;
+  align-self: center;
+  justify-self: end;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 4.5rem;
+  object-fit: contain;
+  border-radius: 7px;
+}
+.wp-archive:not([data-expanded]) .archive-thumbnail { display: none; }
+.archive-entry a:hover,
+.archive-entry a:focus-visible {
+  background: var(--soft);
+}
+.archive-entry a:hover h3,
+.archive-entry a:focus-visible h3 {
+  color: var(--link);
+}
+.archive-pages {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+  font-size: 0.9375rem;
+}
+.archive-pages :is(button, a, span) {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 0.625rem;
+}
+.archive-pages :is(button, a) {
+  color: var(--link);
+  border-radius: 12px;
+  font-weight: 600;
+  background: var(--soft);
+}
+@media (max-width: 46rem) {
+  .archive-head {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .archive-search {
+    width: 100%;
+  }
+  .archive-year {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .archive-year h2 {
+    position: static;
+    padding: 0;
+  }
+  .archive-controls {
+    gap: 0.25rem;
+  }
+  .archive-topics button {
+    font-size: 0.875rem;
+    padding-inline: 0.625rem;
+  }
+  .archive-options {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .archive-options select,
+  .archive-options label {
+    font-size: 0.875rem;
+  }
+  .archive-status {
+    margin-block: 0.2rem 0.5rem;
+    min-height: 35px;
+  }
+  .archive-entry a {
+    padding-inline: 0.75rem;
+  }
+}
+@media (max-width: 60rem) {
+  .wp-archive[data-expanded] .archive-entry a,
+  .wp-archive[data-expanded] .archive-entry a:has(.archive-thumbnail) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title date" "excerpt excerpt";
+  }
+  .wp-archive[data-expanded] .archive-entry a:has(.archive-thumbnail) {
+    grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 14vw, 7rem);
+    grid-template-areas: "title date" "excerpt art";
+  }
+  .wp-archive[data-expanded] .archive-entry time { justify-self: end; }
+  .wp-archive[data-expanded] .archive-topic { display: none; }
+  .wp-archive[data-expanded] .archive-entry h3 { font-size: 1.0625rem; }
+}
+@media (max-width: 36rem) {
+  .archive-entry a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title date" "excerpt excerpt";
+    padding-block: 0.8rem;
+  }
+  .archive-topic {
+    display: none;
+  }
+  .archive-entry h3 {
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+  .wp-archive[data-expanded] .archive-entry a { padding-block: .75rem; }
+  .wp-archive[data-expanded] .archive-entry p { font-size: .90625rem; line-height: 1.5; }
+  .wp-archive[data-expanded] .archive-entry p:not(.hit-context) { -webkit-line-clamp: 3; }
+  .archive-entry time {
+    font-size: 0.8125rem;
+  }
+  .archive-year + .archive-year {
+    margin-top: 1.2rem;
+  }
+}
+@media (max-width: 22.5rem) {
+  .wp-archive[data-expanded] .archive-entry a:has(.archive-thumbnail) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "title date" "excerpt excerpt";
+  }
+  .archive-thumbnail { display: none; }
+  .archive-topics button {
+    padding-inline: 0.45rem;
+    font-size: 0.8125rem;
+  }
+}
+@media (forced-colors: active) {
+  .archive-topics button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+  .site-search {
+    border: 1px solid CanvasText;
+  }
+}
+@media print {
+  .archive-controls,
+  .archive-search,
+  .archive-status button,
+  .site-search,
+  .site-search-open {
+    display: none !important;
+  }
+}

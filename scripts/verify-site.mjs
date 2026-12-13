@@ -172,6 +172,7 @@ const core = [
   "projects",
   "about",
   "contact",
+  "cv",
   "codes",
 ];
 for (const route of core) {
@@ -257,12 +258,48 @@ check(
 );
 const about = readRoute("about");
 check(!about.includes("导师"), "About contains advisor details");
-const script = fs.readFileSync("assets/js/signal-wave.js", "utf8");
-check(
-  script.includes("window.scrollY * 0.018") &&
-    !/performance\.now|setInterval/.test(script),
-  "Hero wave must depend on scroll, not time",
-);
+for (const lang of ["", "en/"]) {
+  const home = readRoute(lang);
+  const figures = [...home.matchAll(/<figure class=["']?selected-paper__figure["']?>([\s\S]*?)<\/figure>/g)];
+  check(
+    figures.length > 0 && figures.every(([, html]) => html.includes("<img") && !/<(?:a|button)\b/.test(html)),
+    `${lang || "/"}: homepage paper figures should be static`,
+  );
+  check(
+    !/signal-wave|hero-name-slot/.test(home) &&
+      home.includes(`/${lang}writing/`),
+    `${lang || "/"}: homepage must provide a static masthead and a blog entry`,
+  );
+}
+// Search must cover the whole archive, not just the first rendered page.
+for (const lang of ["", "en/"]) {
+  const searchFile = path.join(output, lang, "index.json");
+  if (!fs.existsSync(searchFile)) {
+    failures.push("Missing search index: " + searchFile);
+    continue;
+  }
+  const docs = JSON.parse(fs.readFileSync(searchFile, "utf8"));
+  const urls = new Set(docs.map((doc) => doc.url));
+  check(urls.size === docs.length, "Duplicate search results: " + lang);
+  for (const doc of docs) {
+    if (doc.url.startsWith("https://")) continue;
+    const target = path.join(output, doc.url, "index.html");
+    check(
+      fs.existsSync(target) && pageInfo(target).lang === (lang ? "en" : "zh-CN"),
+      "Search result missing or in the wrong language: " + doc.url,
+    );
+  }
+  const posts = docs.filter((doc) => doc.kind === "post");
+  check(posts.length === articles, "Incomplete blog index: " + lang);
+  check(
+    posts.every((doc) => doc.url.startsWith("/" + lang + "notes/") && doc.date && doc.topic && doc.text),
+    "Incomplete post data: " + lang,
+  );
+  const cv = docs.find((doc) => doc.url === "/" + lang + "cv/");
+  check(cv?.keys.includes("ORCID") && urls.has("/" + lang + "codes/"), "Missing academic search entries: " + lang);
+  const dialog = readRoute(lang).match(/<dialog\b[^>]*>/)?.[0] || "";
+  check(getAttr(dialog, "data-index") === "/" + lang + "index.json", "Search UI references a wrong index: " + lang);
+}
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);

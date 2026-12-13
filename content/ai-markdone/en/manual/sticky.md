@@ -8,29 +8,24 @@ manual_feature: "sticky"
 translation_url: "/ai-markdone/manual/sticky/"
 ---
 
-The Excerpt tray is a temporary comparison area inside Reader. Keep an earlier assumption, formula, or conclusion beside the text while reading later sections, without scrolling back to find it. The feature previously called Sticky now appears as **Excerpt tray** in the interface.
+One reply lists the parameters. The next gives the results. Keep the parameters beside the text and turn the page to compare them.
 
-## Keep a passage
+## Keep a few lines in view
 
-1. Open [Reader](/ai-markdone/en/manual/reader/) from a ChatGPT answer's toolbar.
-2. Select the content you want to keep.
-3. Choose **Keep excerpt** from the selection buttons.
-4. The tray opens automatically and adds the passage after existing excerpts.
+1. Open [Reader](../reader/) from a conversation and select the passage or formula you need.
+2. Choose **Keep excerpt**. The tray opens and the new passage appears after the others.
+3. Switch replies and add more excerpts as you go.
 
-Continue adding passages as needed. Excerpts remain when you move to the previous or next answer, so you can compare proposals or steps from multiple answers.
+Drag an excerpt by its handle to reorder it. Drag the divider to change the tray’s width. **Remove excerpt** takes the passage out of the tray and leaves the original intact.
 
-## Arrange or collapse the tray
+## Can I bring the tray back?
 
-Use an excerpt's drag handle to reorder it, or **Remove excerpt** to remove it. Drag the divider between the tray and the answer to adjust the tray's width.
+Use **Hide excerpt tray** at the bottom, then **Show excerpt tray** to reopen it. Hiding the tray or changing replies keeps your excerpts. They may still be there if you close Reader and open it again on the same page. A page reload or closing the tab clears them.
 
-The collapse control at the bottom of Reader hides the tray without deleting excerpts. Expand it again to continue reading them.
+For later use, [copy the passage](../partial-copy/), [highlight the original](../highlights/) or [bookmark the exchange](../bookmarks/) first.
 
-## How long excerpts remain
+## Why is Keep excerpt missing?
 
-Excerpts remain in the current page's Reader session. Closing and reopening Reader on that same page can retain them. Do not rely on the tray to recover content after refreshing the page, closing the tab, or recreating Reader.
+Opening a bookmark in Library shows a preview of the saved reply. Open the source conversation and choose Reader below the live reply to use the tray.
 
-The tray does not automatically add excerpts to Library or create bookmarks. For longer-term use, [highlight](/ai-markdone/en/manual/highlights/) the source text or save the full answer as a [bookmark](/ai-markdone/en/manual/bookmarks/). To take a passage to another editor, use [Partial copy](/ai-markdone/en/manual/partial-copy/).
-
-## Why the tray is sometimes unavailable
-
-The tray belongs to Reader opened from a conversation. It is not available when you open a bookmark preview from Library. Both views display content, but their available actions differ.
+The **Sticky highlights panel** at the bottom right of ChatGPT lists saved highlights in the current conversation. See [Highlights](../highlights/) to find those marks.

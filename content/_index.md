@@ -1,5 +1,5 @@
 ---
 title: "Liangbin Zhao"
-description: "研究通信与感知，也写作、做软件。研究、技术笔记与独立作品。"
+description: "目前主要研究方向为无线通信（wireless communication）、信号处理（signal processing）以及通信感知一体化（integrated sensing and communication, ISAC）。"
 translationKey: home
 ---

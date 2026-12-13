@@ -1,6 +1,6 @@
 ---
-title: "研究"
-description: "我研究无线通信与信号处理，关注如何让通信系统同时感知周围的世界。"
+title: "发表论文"
+description: "目前主要研究方向为无线通信（wireless communication）、信号处理（signal processing）以及通信感知一体化（integrated sensing and communication, ISAC）。"
 translationKey: "research"
 draft: false
 ---

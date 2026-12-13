@@ -41,6 +41,23 @@ resources/_gen*/
 !content/codes/**/index.assets/*.webp
 !content/codes/**/index.assets/*.svg
 !assets/images/favicon.png
+!assets/brand/phase-plates.webp
+!assets/brand/phase-plates-detail.webp
+!assets/brand/lz-monogram.svg
+!assets/brand/lz-touch.png
+!assets/brand/zhao-seal.svg
+!assets/brand/zhao-touch.png
+!assets/brand/lbz-cube.svg
+!assets/brand/lbz-touch.png
+!assets/brand/z-folio.svg
+!assets/brand/z-folio-touch.png
+!assets/brand/particles.webp
+!assets/brand/z-signal.svg
+!assets/brand/z-signal-tab.svg
+!assets/brand/z-signal-touch.png
+!assets/brand/optical-cover.webp
+!assets/brand/wave-packet.svg
+!assets/brand/wave-packet-share.png
 
 # Build statistics and lock files are runtime state, not publication source.
 hugo_stats.json

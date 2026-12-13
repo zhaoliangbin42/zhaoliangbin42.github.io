@@ -4,9 +4,12 @@ meta_title: "Timing Synchronization Algorithms"
 description: "Frequency-domain matched filtering with O&M timing synchronization, followed by the properties, error formula, and frequency-offset behavior of the Gardner detector."
 date: 2022-08-03
 image: "index.assets/banner.png"
+archive_image: "index.assets/raised-cosine.svg"
+archive_image_alt: "Raised-cosine pulses at roll-off factors 0, 0.5 and 1, showing their different sidelobes around the sampling instant."
 categories: ["Communication"]
 author: "Liangbin"
 tags: ["Signal Processing"]
+reading_summary: "After deriving the O&M timing estimate, I vary the roll-off factor to see how it affects self-noise in the Gardner detector."
 summary: "Frequency-domain matched filtering with O&M timing synchronization, followed by the properties, error formula, and frequency-offset behavior of the Gardner detector."
 math: true
 draft: false

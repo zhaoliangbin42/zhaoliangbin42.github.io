@@ -11,38 +11,26 @@ next_url: "/ai-markdone/manual/reader/"
 next_label: "下一步：Reader"
 ---
 
-AI-MarkDone 提供 Chrome 和 Firefox 桌面浏览器扩展。安装后在 ChatGPT 页面使用，不需要另注册一个 AI-MarkDone 账号。
+从桌面浏览器安装 AI-MarkDone，打开一段 ChatGPT 对话，就可以试着复制第一条回答。日常使用只需登录 ChatGPT。
 
-## 从官方商店安装
+## 安装扩展
 
-- [Chrome Web Store：AI-MarkDone](https://chromewebstore.google.com/detail/ai-markdone/bmdhdihdbhjbkfaaainidcjbgidkbeoh)
-- [Firefox Add-ons：AI-MarkDone](https://addons.mozilla.org/en-US/firefox/addon/ai-markdone/)
+- [在 Chrome Web Store 安装](https://chromewebstore.google.com/detail/ai-markdone/bmdhdihdbhjbkfaaainidcjbgidkbeoh)（Chrome 111 或更高版本）
+- [在 Firefox Add-ons 安装](https://addons.mozilla.org/en-US/firefox/addon/ai-markdone/)（Firefox 128 或更高版本）
 
-当前安装包声明的最低浏览器版本是 Chrome 111、Firefox 128。建议使用浏览器的当前稳定版。本站没有提供 Safari 或手机浏览器安装包。
+浏览器商店的更新可能不同步。如果找不到本手册中的「聚合」目录或 PDF「预览与编辑」，请先在扩展管理页查看版本和可用更新。
 
-## 第一次打开
+## 先复制一条回答
 
-1. 在对应商店添加扩展，确认安装提示。
-2. 打开并登录 ChatGPT，进入一条已有回复的对话。
-3. 如果这个标签页在安装前就已打开，刷新一次页面。
-4. 在回复下方查看 AI-MarkDone 工具栏。鼠标移到 **更多** 可展开未固定的动作，例如 **Reader**、**书签** 和 **导出**。
-5. 点击浏览器工具栏里的 AI-MarkDone 扩展图标，打开管理面板；在里面进入 **设置**。
+1. 打开 [ChatGPT](https://chatgpt.com/)。安装前就打开的页面需要刷新一次。
+2. 进入已有回答的对话，或问一句「什么是快速傅里叶变换？」。
+3. 等回答写完，将指针移到回复下方的**更多**，点**复制 Markdown**。
+4. 粘贴到笔记软件或文本编辑器里，看看标题、列表和公式是怎么写的。
 
-你也可以把扩展图标固定在浏览器工具栏，方便以后打开资料库和设置。新安装默认显示右侧消息目录，输入增强也可在设置中调整。
+在同一排按钮里，点[阅读器](../reader/)可以单独看长回答，点[书签](../bookmarks/)可以保存这一轮。要试着自己写公式，见[输入框公式](../composer/)。
 
-## 先试一个操作
+## 找到设置和资料库
 
-- 保存可编辑文字：点击回复的 **复制 Markdown**，再粘到编辑器。
-- 阅读长回复：打开 **Reader**。
-- 保存以后还要看的内容：添加书签。
-- 在输入框写公式：查看[输入公式与编辑助手](/ai-markdone/manual/composer/)。
+点击浏览器工具栏中的 AI-MarkDone 图标，或点击 ChatGPT 页面右下角的扩展图标。面板里有资料库、设置和功能全览。常用的话，可以把扩展图标固定在浏览器工具栏。
 
-## 更新后或没有看到按钮
-
-1. 确认扩展在当前浏览器配置文件中已启用，并允许访问 ChatGPT。
-2. 刷新 ChatGPT；更新扩展时已打开的页面可能仍使用旧脚本。
-3. 等回复生成完成。没有普通回复、正在加载或尚未生成完的消息，不一定有完整动作。
-4. 到 **设置 → 按钮** 检查动作是否被隐藏，或是否收在 **更多** 中。
-5. 若仍不显示，记录浏览器和扩展版本，按[问题排查](/ai-markdone/manual/troubleshooting/)反馈。
-
-通常无需退出或重新登录 ChatGPT。不要先卸载来排查按钮：卸载可能清除本地资料库，先做好[备份](/ai-markdone/manual/privacy-storage/)。
+若回复下方看不到按钮，先确认扩展已启用且能访问 ChatGPT。刷新页面，等回复显示完整，再看 **设置 → 按钮与快捷键 → 按钮 → 消息按钮**。详见[问题排查](../troubleshooting/)。若要重新安装，记得先[备份资料库](../privacy-storage/)。

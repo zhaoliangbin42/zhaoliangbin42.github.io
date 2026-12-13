@@ -1,6 +1,6 @@
 ---
-title: "AI-MarkDone - ChatGPT Reader、Markdown 复制、LaTeX、书签与导出"
-description: "在 ChatGPT 中阅读长回答、复制 Markdown、输入和导出公式、添加高亮与注释，并通过资料库整理书签。"
+title: "AI-MarkDone · 给 ChatGPT 回答做批注，导出笔记"
+description: "在 ChatGPT 里查找一段原文，给推导步骤写批注，复制 Markdown 或 LaTeX，也可以把几轮问答整理成 PDF 讲义。"
 type: "ai-markdone"
 amd_lang: "zh"
 page_kind: "home"

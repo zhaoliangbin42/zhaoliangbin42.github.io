@@ -1,5 +1,4 @@
 # Parameters consumed by the native site templates.
-favicon = "images/favicon.png"
 
 # Existing discussion mapping and repository remain unchanged.
 [giscus]

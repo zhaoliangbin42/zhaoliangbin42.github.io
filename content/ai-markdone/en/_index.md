@@ -1,6 +1,6 @@
 ---
-title: "AI-MarkDone - ChatGPT Reader, Markdown Copy, LaTeX, Bookmarks, Export"
-description: "Read long ChatGPT answers, copy Markdown, write and export formulas, add highlights and annotations, and organize bookmarks in Library."
+title: "AI-MarkDone · Annotate ChatGPT replies and export your notes"
+description: "Find a passage in a long ChatGPT conversation, annotate the steps in a derivation, copy Markdown or LaTeX, and edit a PDF handout before printing."
 type: "ai-markdone"
 amd_lang: "en"
 page_kind: "home"

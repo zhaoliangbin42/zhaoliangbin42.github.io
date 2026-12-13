@@ -1,23 +1,35 @@
 {{ define "main" }}
-  {{- $arrow := `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>` | safeHTML -}}
-  {{- $right := `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>` | safeHTML -}}
+  {{ $en := eq .Language.Lang "en" }}
   <div class="rp-page rp-about-page">
-    <section class="rp-about-intro" aria-labelledby="rp-about-title">
-      <span class="rp-eyebrow">ABOUT</span>
-      <h1 id="rp-about-title">{{ range .Params.heading }}<span>{{ . }}</span>{{ end }}</h1>
-      <div class="rp-about-description"><p class="rp-about-lead">{{ .Params.lead }}</p><p>{{ .Params.paragraph }}</p></div>
-      <figure class="rp-quote"><blockquote lang="{{ .Language.Locale }}">{{ .Params.quote }}</blockquote></figure>
-    </section>
+    <header class="academic-index-head rp-bio">
+      <div>
+        <h1>Liangbin Zhao<span class="rp-degree" lang="en">, PhD</span></h1>
+        <p class="rp-lede">{{ .Params.lead }}</p>
+        <p>{{ .Params.paragraph }}</p>
+        <a class="rp-link" href="{{ "/cv/" | relLangURL }}">{{ cond $en "Curriculum vitae" "个人简历" }} <span aria-hidden="true">→</span></a>
+      </div>
+      <img class="rp-bio-illustration" src="{{ "images/signal/author-at-work.webp" | relURL }}" alt="{{ cond $en "An illustration of Liangbin at the lab bench" "Liangbin 在实验台前的插画" }}" width="700" height="394" decoding="async">
+    </header>
+    <blockquote class="rp-quote">{{ .Params.quote }}</blockquote>
     <section class="rp-about-threads" aria-labelledby="rp-threads-title">
       <h2 id="rp-threads-title">{{ .Params.threads }}</h2>
-      <div class="rp-interest-list">{{ range $index, $interest := .Params.interests }}
-        <article class="rp-interest"><div class="rp-interest-label"><span>{{ printf "%02d" (add $index 1) }}</span><span>{{ $interest.label }}</span></div><div><h3>{{ $interest.title }}</h3><p>{{ $interest.text }}</p><a href="{{ $interest.to | relLangURL }}" class="rp-link">{{ $interest.action }}{{ $right }}</a></div></article>
-      {{ end }}</div>
+      <div class="card-grid">
+      {{ range .Params.interests }}
+        <article class="rp-interest index-card">
+          <h3>{{ .title }}</h3>
+          <div><p>{{ .text }}</p><a href="{{ .to | relLangURL }}" class="rp-link">{{ .action }} <span aria-hidden="true">→</span></a></div>
+        </article>
+      {{ end }}
+      </div>
     </section>
     <section class="rp-contact" aria-labelledby="rp-contact-title">
-      <span class="rp-eyebrow">SAY HELLO</span><h2 id="rp-contact-title">{{ .Params.contact_title }}</h2>{{ with .Params.contact_text }}<p>{{ . }}</p>{{ end }}
-      <a href="mailto:zhaoliangbin@bit.edu.cn" class="rp-email">zhaoliangbin@bit.edu.cn<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
-      <div class="rp-elsewhere"><span>{{ .Params.elsewhere }}</span><a href="https://scholar.google.com/citations?user=O3RdaQ8AAAAJ" class="rp-link" target="_blank" rel="noopener noreferrer">Google Scholar{{ $arrow }}</a><a href="https://github.com/zhaoliangbin42" class="rp-link" target="_blank" rel="noopener noreferrer">GitHub{{ $arrow }}</a><a href="https://orcid.org/0009-0002-2902-4543" class="rp-link" target="_blank" rel="noopener noreferrer">ORCID{{ $arrow }}</a></div>
+      <h2 id="rp-contact-title">{{ .Params.contact_title }}</h2>
+      <div class="rp-profile-links">
+        <a href="mailto:zhaoliangbin@bit.edu.cn" class="rp-link">zhaoliangbin@bit.edu.cn {{ partial "signal/icon.html" "mail" }}</a>
+        <a href="https://scholar.google.com/citations?user=O3RdaQ8AAAAJ" target="_blank" rel="noopener noreferrer" class="rp-link">Google Scholar{{ partial "signal/icon.html" "arrow-up-right" }}</a>
+        <a href="https://orcid.org/0009-0002-2902-4543" target="_blank" rel="noopener noreferrer" class="rp-link">ORCID{{ partial "signal/icon.html" "arrow-up-right" }}</a>
+        <a href="https://github.com/zhaoliangbin42" target="_blank" rel="noopener noreferrer" class="rp-link">GitHub{{ partial "signal/icon.html" "arrow-up-right" }}</a>
+      </div>
     </section>
   </div>
 {{ end }}

@@ -7,6 +7,7 @@ image: "index.assets/banner.png"
 categories: ["Communication"]
 author: "Liangbin"
 tags: ["Signal Processing"]
+reading_summary: "从接收信号推到对数似然比（LLR），再看看换一种信噪比定义，式子里的系数怎么变。"
 summary: "本文介绍了BI-AWGN信道中接收概率的初始化方法，详细推导了对数似然比(LLR)的计算过程和在不同信噪比表示形式下的数学表达式。"
 math: true
 draft: false

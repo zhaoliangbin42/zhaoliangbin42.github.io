@@ -20,12 +20,10 @@ const productionNotes =
 const staleClaims =
   /旧右侧目录栏已经退休|right-side directory rail is retired|把边界说清楚|效率成倍提升|让你进入心流|AI-MarkDone 不是一个玩具/;
 const guideImages = new Set(
-  ["reader", "library", "composer", "export", "settings"].map(
-    (name) => `${name}.png`,
-  ),
+  ["reader", "library", "composer", "settings", "directory", "pdf-editor"].map((name) => `${name}.png`),
 );
 const localizedGuideImage =
-  /(?:reader|library|composer|export|settings)-(?:zh|en)(?:[._-]|$)/;
+  /(?:reader|library|composer|export|settings|directory|pdf-editor)-(?:zh|en)(?:[._-]|$)/;
 const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
 for (const image of guideImages) {
   const file = path.join("assets/ai-markdone/images/guide", image);
@@ -44,10 +42,24 @@ const chapters = [
     /id = "([^"]+)"\n  zh = "([^"]+)"\n  en = "([^"]+)"\n  zhURL = "([^"]+)"\n  enURL = "([^"]+)"/g,
   ),
 ].map(([, id, zh, en, zhURL, enURL]) => ({ id, zh, en, zhURL, enURL }));
-assert(
-  chapters.length >= 15,
-  "Manual navigation must cover current product features",
-);
+for (const [dir, key] of [
+  ["content/ai-markdone/manual", "zhURL"],
+  ["content/ai-markdone/en/manual", "enURL"],
+]) {
+  const routes = new Set(chapters.map((chapter) => chapter[key]));
+  for (const page of fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith(".md"))) {
+    const route =
+      "/" +
+      path.posix.join(dir.slice("content/".length), page.slice(0, -3)) +
+      "/";
+    assert(
+      routes.has(route),
+      `Published manual chapter missing from navigation: ${route}`,
+    );
+  }
+}
 assert(
   new Set(chapters.map((x) => x.id)).size === chapters.length,
   "Duplicate manual navigation item",
@@ -192,6 +204,14 @@ for (const prefix of ["ai-markdone/", "ai-markdone/en/"]) {
       manual.includes("manual/troubleshooting/"),
     `${prefix}: manual overview is incomplete`,
   );
+  for (const image of ["pdf-editor", "directory", "library"]) {
+    assert(home.includes(`id=preview-${image}`) || home.includes(`id="preview-${image}"`),
+      `${prefix}: missing product preview ${image}`);
+  }
+  for (const [chapter, image] of [["message-navigation", "directory"], ["export", "pdf-editor"], ["bookmarks", "library"], ["settings", "settings"], ["reader", "reader"], ["composer", "composer"]]) {
+    const page = built(prefix + "manual/" + chapter + "/");
+    assert(page.includes("/guide/" + image + "."), `${prefix}: missing ${image} in ${chapter}`);
+  }
   for (const route of [
     prefix,
     prefix + "manual/",
@@ -258,5 +278,5 @@ const llms = read("static/llms.txt");
 for (const slug of ["highlights", "composer", "settings", "troubleshooting"])
   assert(llms.includes(`manual/${slug}/`), `llms.txt missing ${slug}`);
 console.log(
-  `AI-MarkDone site verification passed: ${chapters.length} paired manual chapters, distinct workflows, five shared English-interface PNGs, complete settings tables, and legacy redirects (${output}).`,
+  `AI-MarkDone site verification passed: ${chapters.length} paired manual chapters, distinct workflows, ${guideImages.size} shared English-interface PNGs, complete settings tables, and legacy redirects (${output}).`,
 );

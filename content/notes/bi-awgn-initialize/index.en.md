@@ -7,6 +7,7 @@ image: "index.assets/banner.png"
 categories: ["Communication"]
 author: "Liangbin"
 tags: ["Signal Processing"]
+reading_summary: "I derive the log-likelihood ratio and show how the coefficient changes with the definition of SNR."
 summary: "Initializing receive probabilities for the BI-AWGN channel, with a detailed derivation of log-likelihood ratios and their expressions under different signal-to-noise ratio conventions."
 math: true
 draft: false

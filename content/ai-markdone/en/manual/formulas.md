@@ -12,56 +12,38 @@ next_url: "/ai-markdone/en/manual/annotations/"
 next_label: "Next: annotations"
 ---
 
-Click a formula in a reply to copy its source. To put a formula in a presentation or document, use the copy and save actions above it. Formulas you have not sent yet can also be previewed and exported: see [Writing formulas in the input box](/ai-markdone/en/manual/composer/).
+To edit a formula, click it and paste the LaTeX. For slides, hover over the formula and choose **Copy PNG**. Enable **Save SVG** if you’ll be enlarging the image.
 
 ## Copy one formula
 
-1. Find a formula in a ChatGPT reply or Reader.
-2. Click it. By default, inline formulas use `$...$` and display formulas use `$$...$$`.
-3. Paste into an editor that supports LaTeX. If you only see source text, check whether formula rendering is enabled in that editor.
+Click a formula in ChatGPT or Reader. Inline math uses `$...$` by default and display math uses `$$...$$`. If nothing happens, check **Click a formula to copy its source** under **Settings → Copy & export**.
 
-If clicking does nothing, open **Settings → Copy & export** and enable **Click a formula to copy its source**. A formula that is only an image, or whose rendered content has no available source, cannot be guaranteed to produce editable LaTeX.
+A formula inside a picture may have no LaTeX source. Try PNG if you can see an equation but can’t copy the source. You can also export a formula [from a draft](../composer/) before sending it.
 
-## Choose the source format
+## Choose delimiters
 
-**Settings → Copy & export** has two independent options:
+In **Settings → Copy & export**, set one format for clicking a formula and another for copying or exporting Markdown. For example, you can copy raw LaTeX on click and keep dollar signs in your notes.
 
-- **Format when clicking one formula** affects direct clicks on formulas in replies.
-- **Formula format when copying Markdown** affects Markdown copy actions, including whole replies, and Markdown file exports. It does not change the appearance of formulas on the page.
-
-| Format | Inline formula | Display formula |
+| Format | Inline | Display |
 |---|---|---|
-| Markdown | `$x+y$` | `$$...$$` |
-| LaTeX delimiters | `\(x+y\)` | `\[...\]` |
-| Raw LaTeX | `x+y` | Formula source without a wrapper |
-| LaTeX equation | `\(x+y\)` | `\begin{equation}...\end{equation}` |
-| LaTeX equation* | `\(x+y\)` | `\begin{equation*}...\end{equation*}` |
+| Markdown | `$x+y$` | `$$x+y$$` |
+| LaTeX delimiters | `\(x+y\)` | `\[x+y\]` |
+| Raw LaTeX | `x+y` | `x+y` |
+| LaTeX equation | `\(x+y\)` | `\begin{equation}x+y\end{equation}` |
+| LaTeX equation* | `\(x+y\)` | `\begin{equation*}x+y\end{equation*}` |
 
-`equation` and `equation*` apply to display formulas; inline formulas still use `\(...\)`. Choose the format your destination application needs, then copy the same formula to check the result.
+Markdown tables use inline math. If your notes app displays the source instead of rendering it, check which delimiters it expects.
 
-## Copy or save a formula image
+## Export an image or MathML
 
-1. Open **Settings → Buttons → Formula buttons** and enable the reply-formula actions you need.
-2. Return to the reply and hover over the formula.
-3. Choose **Copy as PNG**, **Copy as SVG**, **Copy as MathML**, **Save as PNG**, or **Save as SVG**.
-4. After copying, paste into the destination application. After saving, open the downloaded file to check it.
+Open **Settings → Buttons & shortcuts → Buttons → Formula buttons**. You can choose different actions for formulas in replies and previews in the composer.
 
-These five reply-formula actions are off by default and can be enabled separately. Actions in the input formula preview have their own preferences and are not controlled by the reply-button switches.
+| Output | Default actions | When to use it |
+|---|---|---|
+| PNG | Copy and save are on | Paste into a chat, document or slide. |
+| SVG | Copy and save are off | Enlarge an equation while keeping the strokes sharp. |
+| MathML | Copy is off | Edit the formula in an app that accepts MathML. |
 
-| What you need | What to try |
-|---|---|
-| Editable formula source | Click to copy LaTeX |
-| A formula to display in a document, chat, or slide | PNG |
-| A vector image that can be enlarged | Save SVG |
-| A formula editor that accepts MathML | Copy MathML |
+**Copy & export** sets the text size for a single-formula image. It starts at 36 px and ranges from 16 to 72 px. Adjust the width of a [whole-reply image](../export/) separately.
 
-**Text size in a single-formula image** is under **Settings → Copy & export**. It defaults to 36px and can be set from 16 to 72px. It changes single-formula PNG/SVG output, not reply text or full-message PNG exports.
-
-## When pasting does not give the expected result
-
-- SVG clipboard support varies by browser and destination application. If copying is unavailable, use **Save as SVG** and insert the file in the destination application.
-- MathML may paste as a rich-text formula or as XML text. The result depends on the browser clipboard and the receiving editor; not every version of Word or PowerPoint converts it automatically.
-- SVG and MathML need available formula source. PNG may still work when only the rendered appearance is available, but that does not recover editable LaTeX.
-- A successful copy confirms that the clipboard was written. If you need an editable formula, check that it remains editable after pasting.
-
-To save an entire reply as a document or image, use [message export](/ai-markdone/en/manual/export/).
+SVG and MathML require formula source. If your browser can’t copy SVG, save the file and insert it. If MathML pastes as XML text, check whether the destination app accepts MathML.

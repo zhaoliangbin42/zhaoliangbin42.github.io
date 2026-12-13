@@ -13,10 +13,10 @@
       >
       <p>
         {{ if $isEN }}
-          A ChatGPT-only browser extension for reading, saving, copying,
-          annotating, and exporting long AI answers.
+          Find passages in ChatGPT conversations, keep notes on the text, and
+          export selected answers.
         {{ else }}
-          专注 ChatGPT 的浏览器扩展，用来阅读、保存、复制、注释和导出长回答。
+          在 ChatGPT 对话中查找原文、保存笔记，并导出选定的回答。
         {{ end }}
       </p>
       <span class="amd-footer-note"
@@ -76,5 +76,5 @@
   </div>
 </footer>
 {{ with resources.Get "ai-markdone/signal.js" }}
-  <script src="{{ .RelPermalink }}" defer></script>
+  <script src="{{ (. | fingerprint).RelPermalink }}" defer></script>
 {{ end }}

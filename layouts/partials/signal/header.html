@@ -1,24 +1,41 @@
 {{- $copy := index hugo.Data.signal.home .Language.Lang -}}
-<header class="site-header{{ if not .IsHome }} is-scrolled{{ end }}">
-  <div class="header-surface"></div>
+{{- $nav := slice -}}
+{{- range $copy.nav -}}
+  {{- $current := or (eq $.Section .id) (and (eq .id "writing") (eq $.Section "notes")) (and (eq .id "research") (eq $.Section "codes")) -}}
+  {{- $url := printf "/%s/" .id | relLangURL -}}
+  {{- $nav = $nav | append (dict "url" $url "label" .label "current" (cond $current (cond (eq $.RelPermalink $url) "page" "location") "")) -}}
+{{- end -}}
+<span class="masthead-origin" aria-hidden="true"></span>
+<header class="site-header">
   <div class="header-inner">
-    <span class="header-name-anchor">{{ if not .IsHome }}<a class="header-brand" href="{{ site.Home.RelPermalink }}">Liangbin Zhao</a>{{ end }}</span>
+    <a class="header-brand" lang="en" href="{{ site.Home.RelPermalink }}" aria-label="{{ cond (eq .Language.Lang "zh") "Liangbin Zhao 首页" "Liangbin Zhao home" }}">
+      {{ $mark := resources.Get "brand/z-signal.svg" | fingerprint }}
+      <img class="brand-mark" src="{{ $mark.RelPermalink }}" width="34" height="34" alt="">
+      <span>Liangbin Zhao</span>
+    </a>
     <nav class="desktop-nav" aria-label="{{ cond (eq .Language.Lang "zh") "主要导航" "Main navigation" }}">
-      {{ range $copy.nav }}{{ $path := printf "/%s/" .id }}<a href="{{ $path | relLangURL }}"{{ if or (eq $.Section .id) (and (eq .id "writing") (eq $.Section "notes")) (and (eq .id "research") (eq $.Section "codes")) }} aria-current="page"{{ end }}>{{ .label }}</a>{{ end }}
+      {{ range $nav }}<a href="{{ .url }}"{{ with .current }} aria-current="{{ . }}"{{ end }}>{{ .label }}</a>{{ end }}
     </nav>
     <div class="header-tools">
-      <div class="language-switch" aria-label="Language">
+      <button type="button" class="site-search-open" hidden aria-haspopup="dialog" aria-controls="site-search"
+              aria-label="{{ cond (eq .Language.Lang "zh") "全站搜索" "Search this site" }}" aria-keyshortcuts="Meta+k Control+k">
+        {{ partial "signal/icon.html" "search" }}
+        <span>{{ cond (eq .Language.Lang "zh") "搜索" "Search" }}</span>
+      </button>
+      <nav class="language-switch" aria-label="{{ cond (eq .Language.Lang "zh") "语言" "Language" }}">
         {{ $page := . }}{{ range slice "zh" "en" }}
           {{ $lang := . }}{{ $target := "" }}
           {{ range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = .RelPermalink }}{{ end }}{{ end }}
           {{ if $target }}<a href="{{ $target }}" lang="{{ $lang }}" hreflang="{{ $lang }}"{{ if eq $page.Language.Lang $lang }} aria-current="true"{{ end }}>{{ cond (eq $lang "zh") "中文" "EN" }}</a>{{ end }}
-          {{ if and (eq $lang "zh") (gt (len $page.AllTranslations) 1) }}<span aria-hidden="true">/</span>{{ end }}
         {{ end }}
-      </div>
-      <button class="menu-toggle" aria-label="{{ cond (eq .Language.Lang "zh") "打开导航" "Open navigation" }}" aria-expanded="false" aria-controls="mobile-nav"><span class="icon-menu">{{ partial "signal/icon.html" "menu" }}</span><span class="icon-close">{{ partial "signal/icon.html" "x" }}</span></button>
+      </nav>
+      <details class="mobile-menu">
+        <summary aria-label="{{ cond (eq .Language.Lang "zh") "导航菜单" "Navigation menu" }}"><span class="icon-menu">{{ partial "signal/icon.html" "menu" }}</span><span class="icon-close">{{ partial "signal/icon.html" "x" }}</span></summary>
+        <nav class="mobile-nav" aria-label="{{ cond (eq .Language.Lang "zh") "手机导航" "Mobile navigation" }}">
+          {{ range $nav }}<a href="{{ .url }}"{{ with .current }} aria-current="{{ . }}"{{ end }}>{{ .label }}{{ partial "signal/icon.html" "arrow-right" }}</a>{{ end }}
+        </nav>
+      </details>
     </div>
   </div>
-  <nav id="mobile-nav" class="mobile-nav" aria-label="{{ cond (eq .Language.Lang "zh") "手机导航" "Mobile navigation" }}" hidden>
-    {{ range $copy.nav }}<a href="{{ printf "/%s/" .id | relLangURL }}">{{ .label }}{{ partial "signal/icon.html" "arrow-up-right" }}</a>{{ end }}
-  </nav>
 </header>
+{{ partial "signal/search-dialog.html" . }}

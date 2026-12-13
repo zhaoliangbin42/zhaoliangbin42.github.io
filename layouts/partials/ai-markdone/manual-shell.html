@@ -91,22 +91,17 @@
     <article class="amd-docs-article">
       {{ if not .Params.hide_docs_title }}
         <header class="amd-docs-title">
-          <p class="amd-signal-eyebrow">
-            AI-MARKDONE /
-            {{ if $isWorkflow }}
-              {{ if $isEN }}WORKFLOWS{{ else }}工作流{{ end }}
-            {{ else }}
-              {{ if $isEN }}MANUAL{{ else }}使用手册{{ end }}
-            {{ end }}
-          </p>
+          {{ if not $isOverview }}
+            <p class="amd-signal-eyebrow">{{ if $isEN }}Manual{{ else }}使用手册{{ end }}</p>
+          {{ end }}
           <h1>{{ .Title }}</h1>
-          {{ with .Description }}<p>{{ . }}</p>{{ end }}
+          {{ if ne .Params.page_kind "manual" }}{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ end }}
         </header>
       {{ end }}
       {{ if eq .Params.manual_feature "install" }}
         {{ partial "ai-markdone/browser-downloads.html" (dict "isEN" $isEN "variant" "inline") }}
       {{ end }}
-      {{ if and (not $isWorkflow) (findRE "<li>" .TableOfContents) }}
+      {{ if and (not $isOverview) (findRE "<li>" .TableOfContents) }}
         <details class="amd-docs-toc">
           <summary>
             {{ if $isEN }}
@@ -118,10 +113,9 @@
           {{ .TableOfContents }}
         </details>
       {{ end }}
-      <div class="amd-docs-content content">
+      <div class="amd-docs-content content{{ if eq .Params.page_kind "manual" }} amd-manual-index{{ end }}">
         {{ partial "ai-markdone/document-content.html" . }}
       </div>
-      {{ partial "ai-markdone/manual-media.html" . }}
       {{ if and (not $isOverview) (not .Params.hide_docs_next) }}
         <nav
           class="amd-docs-next"
@@ -132,12 +126,12 @@
           {{ end }}"
         >
           {{ with $prev }}
-            <a href="{{ cond $isEN .enURL .zhURL | relURL }}"
+            <a class="index-card" href="{{ cond $isEN .enURL .zhURL | relURL }}"
               ><span>{{ if $isEN }}Previous{{ else }}上一步{{ end }}</span
               >{{ if $isEN }}{{ .en }}{{ else }}{{ .zh }}{{ end }}</a
             >
           {{ else }}
-            <a href="{{ $home | relURL }}"
+            <a class="index-card" href="{{ $home | relURL }}"
               ><span>AI-MarkDone</span>{{ if $isEN }}
                 Product home
               {{ else }}
@@ -145,17 +139,17 @@
               {{ end }}</a
             >
           {{ end }}
-          <a href="{{ $manual | relURL }}"
+          <a class="index-card" href="{{ $manual | relURL }}"
             ><span>{{ if $isEN }}Browse{{ else }}继续浏览{{ end }}</span
             >{{ if $isEN }}Manual overview{{ else }}手册总览{{ end }}</a
           >
           {{ with $next }}
-            <a href="{{ cond $isEN .enURL .zhURL | relURL }}"
+            <a class="index-card" href="{{ cond $isEN .enURL .zhURL | relURL }}"
               ><span>{{ if $isEN }}Next{{ else }}下一步{{ end }}</span
               >{{ if $isEN }}{{ .en }}{{ else }}{{ .zh }}{{ end }}</a
             >
           {{ else }}
-            <a
+            <a class="index-card"
               href="{{ cond $isEN "/ai-markdone/en/contact/" "/ai-markdone/contact/" | relURL }}"
               ><span>{{ if $isEN }}Need help?{{ else }}需要帮助？{{ end }}</span
               >{{ if $isEN }}Send feedback{{ else }}联系与反馈{{ end }}</a

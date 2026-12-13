@@ -1,0 +1,61 @@
+{{- /* Generated once per language. Only the search UI requests the text. */ -}}
+{{- $lang := .Language.Lang -}}
+{{- $docs := slice -}}
+{{- range (where .Site.RegularPages "Section" "notes").ByDate.Reverse -}}
+  {{- if and (not .Draft) (not .Params.noindex) -}}
+    {{- $summary := .Params.reading_summary | default .Params.summary | default (.Summary | plainify) -}}
+    {{- $alternate := "" -}}
+    {{- range .Translations }}{{ $alternate = printf "%s %s" $alternate .Title }}{{ end -}}
+    {{- $tags := delimit (.Params.tags | default slice) " " -}}
+    {{- $docs = $docs | append (dict "kind" "post" "topic" (index (.Params.categories | default (slice "Tips")) 0) "url" .RelPermalink "title" .Title
+      "thumbnail" (partial "signal/archive-thumbnail.html" .) "summary" $summary "keys" (printf "%s %s" $tags $alternate)
+      "date" (.Date.Format "2006-01-02") "text" (replaceRE "\\s+" " " .Plain)) -}}
+  {{- end -}}
+{{- end -}}
+{{- range hugo.Data.signal.research.papers -}}
+  {{- $url := .paperUrl -}}
+  {{- $body := "" -}}
+  {{- if .detail -}}
+    {{- $url = printf "/research/%s/" .id | relLangURL -}}
+    {{- with $.Site.GetPage .materialsPath }}{{ $body = replaceRE "\\s+" " " .Plain }}{{ end -}}
+  {{- end -}}
+  {{- $docs = $docs | append (dict "kind" "paper" "url" $url "title" .title "date" .year
+    "doi" (.doi | default (strings.TrimPrefix "https://doi.org/" .paperUrl))
+    "summary" (index .summary $lang) "keys" (printf "%s %s %s %s %s" .authors .venue .venueShort (.doi | default "") .paperUrl) "text" $body) -}}
+{{- end -}}
+{{- with .Site.GetPage "/projects" -}}
+  {{- range .Params.products -}}
+    {{- $docs = $docs | append (dict "kind" "project" "url" .href "title" .name "summary" .description "keys" (printf "%s %s %s" .id .tagline .platform)) -}}
+  {{- end -}}
+{{- end -}}
+{{- with .Site.GetPage "/codes" -}}
+  {{- $docs = $docs | append (dict "kind" "code" "url" .RelPermalink "title" .Title "summary" .Description
+    "keys" "MATLAB 研究代码 仿真代码 代码复现 Research code simulations") -}}
+{{- end -}}
+{{- with .Site.GetPage "/cv" -}}
+  {{- $profile := (index hugo.Data.signal.home $lang).name -}}
+  {{- $schools := slice -}}
+  {{- range .AllTranslations -}}
+    {{- range .Params.education -}}
+      {{- $schools = $schools | append (printf "%s %s %s" .credential .institution (.period | default "")) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $details := delimit $schools " · " -}}
+  {{- $keys := printf "%s CV PhD 博士 学术简历 教育经历 ORCID Google Scholar GitHub %s" $profile $details -}}
+  {{- $docs = $docs | append (dict "kind" "profile" "url" .RelPermalink "title" .Title
+    "summary" .Description "keys" $keys "text" (printf "%s · %s" .Plain $details)) -}}
+{{- end -}}
+{{- with .Site.GetPage "/about" -}}
+  {{- $bio := slice .Params.paragraph .Params.quote -}}
+  {{- range .Params.interests -}}{{ $bio = $bio | append .text }}{{- end -}}
+  {{- $docs = $docs | append (dict "kind" "profile" "url" .RelPermalink "title" .Title
+    "summary" .Params.lead "keys" "Liangbin Zhao About 联系 Contact" "text" (delimit $bio " ")) -}}
+{{- end -}}
+{{- /* The product stores both languages in the default Hugo site. */ -}}
+{{- range (where (index hugo.Sites 0).RegularPages "Section" "ai-markdone") -}}
+  {{- if and (eq .Params.amd_lang $lang) (not .Draft) (not .Params.noindex) -}}
+    {{- $docs = $docs | append (dict "kind" "guide" "url" .RelPermalink "title" .Title
+      "summary" .Description "keys" "AI-MarkDone ChatGPT" "text" (replaceRE "\\s+" " " .Plain)) -}}
+  {{- end -}}
+{{- end -}}
+{{- $docs | jsonify -}}

@@ -1,6 +1,6 @@
 ---
 title: "AI-MarkDone manual"
-description: "Find instructions, requirements, settings, and answers to common questions by feature."
+description: "Find the message directory, pick a copy or export format, and check which notes are saved when you close the tab."
 type: "ai-markdone"
 amd_lang: "en"
 page_kind: "manual"
@@ -10,47 +10,14 @@ aliases:
 translation_url: "/ai-markdone/manual/"
 ---
 
-This manual covers AI-MarkDone in ChatGPT. Start with [Installation](install/), or follow a [workflow](../workflow/) to complete a task from reading to saving.
+[Install the extension](install/) and refresh your ChatGPT tab. To try it with one answer, follow the [FFT example](../workflow/) from the first search to a PDF handout.
 
 ## Browse by feature
 
-### Getting started
+{{% amd-manual-index %}}
 
-- [Installation](install/)
+## Which notes survive a refresh? {#saved-and-temporary-content}
 
-### Reading and navigation
+[Message bookmarks](bookmarks/) keep a snapshot. [Highlights](highlights/) save automatically. Choose **Save annotation** to keep a [note](annotations/) in Library. If the extension can’t identify the original conversation and reply, the note may last only for this page session. Copy it before you leave if you see that message.
 
-- [Reader](reader/)
-- [Messages and reading position](message-navigation/)
-- [Excerpts](sticky/)
-
-### Copying and formulas
-
-- [Copy an answer](copy-markdown/)
-- [Copy a passage](partial-copy/)
-- [Formulas in answers](formulas/)
-- [Formulas in the composer](composer/)
-
-### Highlights and annotations
-
-- [Highlights](highlights/)
-- [Annotations](annotations/)
-
-### Library and backups
-
-- [Bookmarks and Library](bookmarks/)
-- [Local backup and restore](privacy-storage/)
-- [Google Drive backup](google-drive-backup/)
-
-### Settings and help
-
-- [Settings reference](settings/)
-- [Questions and troubleshooting](troubleshooting/)
-
-## Saved and temporary content
-
-Bookmarks and highlights are stored in your browser. The “Save new annotations for later” setting controls whether new annotations are kept permanently. With it off, submitted annotations remain only on the current page. Excerpts are temporary and disappear when you refresh. Back up important material; see [Local backup and restore](privacy-storage/) for the scope.
-
-## Settings and help
-
-The [settings reference](settings/) lists controls, defaults, and their effects. For missing buttons, formula previews, navigation, or export problems, see [Questions and troubleshooting](troubleshooting/).
+The [excerpt tray](sticky/) clears when you refresh the page. To keep a passage, highlight it or copy it to your notes before leaving.

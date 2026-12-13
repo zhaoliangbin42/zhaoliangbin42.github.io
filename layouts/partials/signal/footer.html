@@ -1,10 +1,10 @@
 {{ $zh := eq .Language.Lang "zh" }}
 <footer class="site-footer">
-  <span>{{ cond $zh "朋友，既然来了，有空常来。" "Now that you're here, my friend, come back when you have time." }}</span>
+  <span>{{ cond $zh "朋友，既然来了，有空常来。" "Thanks for stopping by. Come back anytime." }}</span>
   <div class="footer-routes">
     <a href="{{ "/about/" | relLangURL }}">{{ cond $zh "关于" "About" }}</a>
     <a href="{{ "/index.xml" | relLangURL }}">RSS</a>
     <a href="mailto:zhaoliangbin@bit.edu.cn">Email</a>
-    <button data-back-top aria-label="{{ cond $zh "返回顶部" "Back to top" }}">{{ partial "signal/icon.html" "arrow-up" }}</button>
+    <a href="#main-content" data-back-top aria-label="{{ cond $zh "返回顶部" "Back to top" }}">{{ partial "signal/icon.html" "arrow-up" }}</a>
   </div>
 </footer>

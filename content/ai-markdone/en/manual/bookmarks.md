@@ -1,6 +1,6 @@
 ---
 title: "Bookmarks and Library"
-description: "Save answer snapshots or page links, then search, preview, organize, and manage bookmarks, highlights, and annotations in Library."
+description: "Keep a copy of an answer or a link, search saved text, organize folders and select bookmarks across pages."
 type: "ai-markdone"
 amd_lang: "en"
 page_kind: "manual_feature"
@@ -8,53 +8,44 @@ manual_feature: "bookmarks"
 translation_url: "/ai-markdone/manual/bookmarks/"
 ---
 
-Library brings together bookmarks, highlights, and annotations. There are two kinds of bookmarks: message bookmarks save a snapshot of one answer and its corresponding question; page bookmarks save a page name and URL.
+Use a **page bookmark** to keep a link to the conversation. To keep the answer as it reads today, use a **message bookmark**. It saves the reply together with its question in this browser.
 
-## Save an answer
+## Save a question and reply
 
-1. Wait for ChatGPT to finish the answer and load it on the original page.
-2. Click the bookmark button in the AI-MarkDone toolbar below the answer, or at the top of Reader.
-3. Enter a useful title and choose a folder. You can also create a folder while saving.
-4. Confirm the save.
+1. Wait for the reply to finish. Select **Bookmark** below it or at the top of Reader.
+2. Give it a title you’ll remember. “Frequency spacing for a 256-point FFT” is easier to find than “Reply 4.”
+3. Select **Change folder** to choose a destination or create a folder, then save.
 
-A message bookmark stores the question and answer captured at that time, together with the source conversation and message position. Later changes to the conversation do not automatically update the saved snapshot. A saved answer shows its bookmarked state; using the corresponding remove-bookmark action deletes that bookmark.
+If the button is unavailable, return to the conversation and let both the question and answer load. If saving fails, leave the dialog open so you can check the title and folder and try again.
 
-If the bookmark button is unavailable, check that generation has finished and that the corresponding question and answer are loaded. Without reliable source information or content, the extension does not save the incomplete result as a normal message bookmark.
+Regenerating a ChatGPT reply leaves the saved copy intact. Use the bookmark button again to remove it.
 
-## Save a page link
+## Keep just the link
 
-Choose **Bookmark current page** in the page controls, enter a name and folder, and save. A page bookmark stores only the link. It does not store the conversation's text and cannot replace a message bookmark or conversation export.
+Open the toolbar at the bottom right of ChatGPT, choose **Bookmark current page**, enter a name and select a folder. A page bookmark stores a name and URL. You’ll need access to the original conversation to read it later.
 
-## Open Library
+## Find a bookmark and open its source
 
-On a ChatGPT page, click the AI-MarkDone icon in the browser toolbar to open the management panel, then select **Library** on the left. You can also open the panel from the AI-MarkDone entry at the lower right of the page and switch to Library.
+Select AI-MarkDone in your browser toolbar or at the bottom right of ChatGPT, then open **Library → Bookmarks**.
 
-Library has **Bookmarks**, **Annotations**, and **Highlights**. Choose a type before searching, opening details, or organizing folders.
+- Search by title, URL or words in the saved question or reply. Filter by bookmark type and sort by name or date.
+- Select a message bookmark’s title to read or copy the saved exchange in Reader. Open the original conversation to browse other replies or keep temporary excerpts.
+- A page bookmark opens the saved URL. If an older message bookmark has no position for the reply, opening its source may take you to the conversation without locating the passage.
 
-## Find and use bookmarks
+Library also groups [annotations](../annotations/) and [highlights](../highlights/) by conversation. They share folders with each other. Bookmarks have a separate folder tree.
 
-| Action | Result |
-| --- | --- |
-| Search | Search titles, URLs, and the question and answer text stored in message bookmarks. |
-| Filter by type | Show message bookmarks, page bookmarks, or all bookmarks. |
-| Sort | Order by name or date. |
-| Click a message bookmark title | Preview its saved content in Reader without first finding the original answer. |
-| Click a page bookmark title | Open the saved URL. |
-| Copy a message bookmark | Copy its stored text for reuse. |
-| Open the source conversation | Return to the saved ChatGPT conversation and find the message if the source is still accessible. |
+{{< amd-manual-media >}}
 
-A bookmark preview shows what was saved, not the whole conversation. Older summary records can show only the parts they actually stored. Bookmark previews do not include the conversation Reader's temporary Excerpt tray.
+## Organize several bookmarks
 
-## Folders and batch actions
+Bookmark folders can be up to four levels deep. Use the arrow keys to browse destinations. Folders that would put an item past the depth limit are disabled.
 
-Create, rename, or move bookmark folders, and move bookmarks between them. Batch selection can cover the current page or current filtered results. You can then move, delete, or export the selected bookmarks.
+There are 20 entries per page. **Select this page** affects the current page. **Select all bookmarks** and **Invert bookmarks** apply across all pages of the filtered results. Changing pages keeps the selection. Changing folders, bookmark types or search scope clears it.
 
-When deleting a folder, check the confirmation: it includes the contents of that folder. Annotation and highlight folders organize conversations separately from bookmark folders. Their folder assignments are shared between the annotation and highlight views.
+Empty a folder before deleting it individually. A bulk folder deletion includes the bookmarks and subfolders inside. Check the counts before confirming.
 
-In **Highlights**, inspect the selected source text, change its color, delete it, or recolor several records at once. In **Annotations**, inspect the quote and comment, copy, edit, or delete a note. See [Highlights](/ai-markdone/en/manual/highlights/) and [Annotations](/ai-markdone/en/manual/annotations/) for their specific rules.
+## Back up your collection
 
-## Storage and backups
+Use **Bookmarks → More** to import or export Library. Exporting a selection saves only the bookmarks you checked. Before switching browsers or computers, make a [full local backup](../privacy-storage/) or [back up to Google Drive](../google-drive-backup/).
 
-Library data stays in the current browser's extension storage. Moving to another browser or device, or uninstalling the extension, does not automatically transfer it.
-
-**Export selected** exports only the selected bookmarks. A full Library backup also includes other persisted records. Follow [Local backup and restore](/ai-markdone/en/manual/privacy-storage/) before changing environments, or configure [Google Drive backup](/ai-markdone/en/manual/google-drive-backup/) separately for cloud backup.
+If an older bookmark contains only the beginning and end of an answer, its backup contains the same excerpt. Open the original conversation to read the missing part.

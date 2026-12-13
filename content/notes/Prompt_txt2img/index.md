@@ -4,9 +4,11 @@ meta_title: "分享一些我用到的文生图Prompt资源"
 description: ""
 date: 2025-11-30
 image: "index.assets/banner.png"
+archive_image: "/images/signal/author-at-work.webp"
 categories: ["Tips"]
 author: "Liangbin"
 tags: ["Resources", "LLM", "Prompt"]
+reading_summary: "我用 Nano Banana Pro 重画了博客配图，附上实验室和悉尼歌剧院两张图的提示词。"
 summary: "年初刚开始写博客的时候，用的GPT5的文生图，那个时候生成出来的还比较单调，正好我博客也因为科研繁忙，搁置了好长一段时间。现在Gemini 3的Nano Banana Pro又上了一个台阶，恰逢我时间稍微宽松点，就想着将之前的图全部换掉，看看Nano Banana能不能胜任此次工作，顺便在这里记录一下我用到的Prompt。大家如果觉得图片好看，也可以试试我这里的Prompt。"
 math: false
 draft: false

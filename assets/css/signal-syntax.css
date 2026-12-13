@@ -1,12 +1,12 @@
-/* Generated using: hugo gen chromastyles --style=github */
+/* GitHub Chroma base, using the site palette for code on white. */
 
 /* Background */
 .bg {
-  background-color: #f7f7f7;
+  background-color: var(--soft);
 }
 /* PreWrapper */
 .chroma {
-  background-color: #f7f7f7;
+  background-color: var(--soft);
   -webkit-text-size-adjust: none;
 }
 /* Error */
@@ -36,7 +36,7 @@
 }
 /* LineHighlight */
 .chroma .hl {
-  background-color: #dedede;
+  background-color: var(--tint);
 }
 /* LineNumbersTable */
 .chroma .lnt {
@@ -45,7 +45,7 @@
   user-select: none;
   margin-right: 0.4em;
   padding: 0 0.4em 0 0.4em;
-  color: #7f7f7f;
+  color: var(--muted);
 }
 /* LineNumbers */
 .chroma .ln {
@@ -54,7 +54,7 @@
   user-select: none;
   margin-right: 0.4em;
   padding: 0 0.4em 0 0.4em;
-  color: #7f7f7f;
+  color: var(--muted);
 }
 /* Line */
 .chroma .line {
@@ -62,31 +62,31 @@
 }
 /* Keyword */
 .chroma .k {
-  color: #cf222e;
+  color: #884127;
 }
 /* KeywordConstant */
 .chroma .kc {
-  color: #cf222e;
+  color: #884127;
 }
 /* KeywordDeclaration */
 .chroma .kd {
-  color: #cf222e;
+  color: #884127;
 }
 /* KeywordNamespace */
 .chroma .kn {
-  color: #cf222e;
+  color: #884127;
 }
 /* KeywordPseudo */
 .chroma .kp {
-  color: #cf222e;
+  color: #884127;
 }
 /* KeywordReserved */
 .chroma .kr {
-  color: #cf222e;
+  color: #884127;
 }
 /* KeywordType */
 .chroma .kt {
-  color: #cf222e;
+  color: #884127;
 }
 /* NameAttribute */
 .chroma .na {
@@ -98,15 +98,15 @@
 }
 /* NameConstant */
 .chroma .no {
-  color: #0550ae;
+  color: #4f536c;
 }
 /* NameDecorator */
 .chroma .nd {
-  color: #0550ae;
+  color: #4f536c;
 }
 /* NameEntity */
 .chroma .ni {
-  color: #6639ba;
+  color: #634965;
 }
 /* NameLabel */
 .chroma .nl {
@@ -123,11 +123,11 @@
 }
 /* NameTag */
 .chroma .nt {
-  color: #0550ae;
+  color: #4f536c;
 }
 /* NameBuiltin */
 .chroma .nb {
-  color: #6639ba;
+  color: #634965;
 }
 /* NameBuiltinPseudo */
 .chroma .bp {
@@ -135,83 +135,83 @@
 }
 /* NameVariable */
 .chroma .nv {
-  color: #953800;
+  color: #864a27;
 }
 /* NameVariableClass */
 .chroma .vc {
-  color: #953800;
+  color: #864a27;
 }
 /* NameVariableGlobal */
 .chroma .vg {
-  color: #953800;
+  color: #864a27;
 }
 /* NameVariableInstance */
 .chroma .vi {
-  color: #953800;
+  color: #864a27;
 }
 /* NameVariableMagic */
 .chroma .vm {
-  color: #953800;
+  color: #864a27;
 }
 /* NameFunction */
 .chroma .nf {
-  color: #6639ba;
+  color: #634965;
 }
 /* NameFunctionMagic */
 .chroma .fm {
-  color: #6639ba;
+  color: #634965;
 }
 /* LiteralString */
 .chroma .s {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringAffix */
 .chroma .sa {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringBacktick */
 .chroma .sb {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringChar */
 .chroma .sc {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringDelimiter */
 .chroma .dl {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringDoc */
 .chroma .sd {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringDouble */
 .chroma .s2 {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringEscape */
 .chroma .se {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringHeredoc */
 .chroma .sh {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringInterpol */
 .chroma .si {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringOther */
 .chroma .sx {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringRegex */
 .chroma .sr {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringSingle */
 .chroma .s1 {
-  color: #0a3069;
+  color: #414657;
 }
 /* LiteralStringSymbol */
 .chroma .ss {
@@ -219,39 +219,39 @@
 }
 /* LiteralNumber */
 .chroma .m {
-  color: #0550ae;
+  color: #4f536c;
 }
 /* LiteralNumberBin */
 .chroma .mb {
-  color: #0550ae;
+  color: #4f536c;
 }
 /* LiteralNumberFloat */
 .chroma .mf {
-  color: #0550ae;
+  color: #4f536c;
 }
 /* LiteralNumberHex */
 .chroma .mh {
-  color: #0550ae;
+  color: #4f536c;
 }
 /* LiteralNumberInteger */
 .chroma .mi {
-  color: #0550ae;
+  color: #4f536c;
 }
 /* LiteralNumberIntegerLong */
 .chroma .il {
-  color: #0550ae;
+  color: #4f536c;
 }
 /* LiteralNumberOct */
 .chroma .mo {
-  color: #0550ae;
+  color: #4f536c;
 }
 /* Operator */
 .chroma .o {
-  color: #0550ae;
+  color: #4f536c;
 }
 /* OperatorWord */
 .chroma .ow {
-  color: #0550ae;
+  color: #4f536c;
 }
 /* Punctuation */
 .chroma .p {

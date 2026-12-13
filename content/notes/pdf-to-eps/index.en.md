@@ -7,6 +7,7 @@ image: "index.assets/banner.png"
 categories: ["Tips"]
 author: "Liangbin"
 tags: ["Software"]
+reading_summary: "A Ghostscript script for converting a folder of figures on a Mac, and when I’d go back to the plotting software."
 summary: "After an IEEE paper is accepted, the final submission may require figures in EPS format. If your original figures are PDFs, how can you convert them quickly?"
 math: true
 draft: false

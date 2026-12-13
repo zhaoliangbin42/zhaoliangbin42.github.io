@@ -1,6 +1,6 @@
 ---
 title: "Annotations"
-description: "Annotate selected text on the ChatGPT page or in Reader, choose how notes are saved, then copy or insert them into a follow-up prompt."
+description: "Write a note beside a passage, copy selected notes or insert all annotations from the current conversation into a follow-up."
 type: "ai-markdone"
 amd_lang: "en"
 page_kind: "manual_feature"
@@ -8,62 +8,35 @@ manual_feature: "annotations"
 translation_url: "/ai-markdone/manual/annotations/"
 ---
 
-An annotation pairs a passage with your comment. Select a step in a derivation and write “Explain why this step is valid,” or select a paragraph and write “Reduce this to two sentences.” Record several notes, then collect them into one follow-up.
+Suppose a derivation skips a step. Select the sentence beside the equation and write, “Why can we change the order of summation here?” Keep reading, then send your questions together.
 
-## Add and save an annotation
+## Write the first question
 
-1. Select text in an answer on the ChatGPT page or in [Reader](/ai-markdone/en/manual/reader/).
-2. Click the annotation button near the selection.
-3. In **Add annotation**, check the quoted text and enter your comment in the input field.
-4. Click **Save annotation**, or press `⌘Enter` / `Ctrl+Enter`.
+1. Select text in a ChatGPT reply or in [Reader](../reader/) and choose **Annotate**.
+2. Check the quoted passage and write your note below it. The quote is read-only. The note needs some text.
+3. Press `Enter` for a new line. Select **Save annotation**, or press `⌘ Enter` / `Ctrl Enter`. This saves the note. Send a follow-up separately when you’re ready.
 
-The quoted text identifies the passage your note refers to. You cannot edit that source text in the annotation window. The comment cannot be empty. Plain `Enter` adds a line break; saving an annotation does not send it to ChatGPT.
+When AI-MarkDone can identify the conversation and reply, the saved note appears in **Library → Annotations**. If a message says the note is only available on this page, copy the text somewhere safe and try saving again after the source reply loads.
 
-## What happens to unsaved text
+## Ask about a whole conversation
 
-Typing does not automatically create a recoverable draft. Dragging the window, minimizing and reopening it, or clicking outside it can retain the input in the current window. Closing the window or pressing `Esc` discards unsaved changes. Save before refreshing the page or changing the source content.
+Open **Annotations → Current conversation** beside the ChatGPT composer. Both bulk actions apply to **every annotation in this conversation, including any hidden by the current search**.
 
-If saving fails, the window retains your input so you can retry. Discarding edits and deleting an existing annotation are separate actions; read the confirmation before proceeding.
+- **Insert to input** appends the quotes and notes to your draft. Edit them and send when ready.
+- **Insert and delete** removes the annotations as soon as insertion succeeds. Abandoning the draft later won’t bring them back. Choose the first action if you want to keep your notes.
 
-## Choose whether new annotations survive a refresh
+For just one or two notes, use **Copy annotations** in Reader or copy individual notes from Library. The **All** view is for browsing and managing notes. Switch to Current conversation to insert them together. To insert a note from another conversation, open its source first.
 
-Open Reader's top-right **Settings**, find the annotations and prompts section, and turn on **Save new annotations for later** if needed. This setting is off by default.
+## Choose notes in Reader
 
-| Setting | Result after clicking Save annotation |
-| --- | --- |
-| Off | A new annotation lasts for the current page session and is lost after a refresh. |
-| On | A new annotation with an identifiable source conversation and message saves in the current browser and remains after a refresh. |
+Select **Copy annotations** at the top. Check the notes you want from the current reply, optionally add a saved prompt, then preview and copy. The selection stays checked so you can try another prompt. Bulk deletion requires a separate confirmation.
 
-If the confirmation says the annotation is kept only on the current page, it has not been saved persistently. Turning the setting on does not automatically convert all earlier temporary annotations into saved records. Previously persisted annotations remain available for viewing, editing, and deletion even if you turn the setting off later.
+To ask directly, open the composer at the bottom left, choose **Insert annotations**, add a prompt if you like, and review the draft before sending. You can change the quote template, note order and prompt position in [Reader settings](../settings/).
 
-Persisted annotations are available on the original page, in Reader, and in Library. Temporary annotations depend on the current page and the reading view where you created them; do not treat them as records available across tabs.
+## Edit, minimize and reopen
 
-## View, edit, or delete annotations
+- Select a marker in ChatGPT or open the annotation list in Reader. In Library you can inspect a quote, edit a note, copy it or delete it. Moving a conversation to another folder also moves its highlights.
+- Dragging, minimizing or clicking outside the window leaves your current text in place. The page remembers the annotation manager’s size and position.
+- If saving fails, the editor keeps your text for another try. Closing the window, pressing `Esc`, discarding edits or reloading loses unsaved changes.
 
-Use **Annotations** at the top of Reader to view notes, or open a note from its marker on the original page. When the current conversation has annotations, an **Annotations** entry also appears near the ChatGPT composer.
-
-For centralized management, open the AI-MarkDone panel and choose **Library → Annotations**. Select a note to inspect the quoted text, copy, edit, or delete it. Annotation and highlight folders group records by conversation; moving a conversation's marks changes its folder in both views.
-
-## Use annotations in a follow-up
-
-### Copy annotations from the current answer
-
-Click **Copy annotations** at the top of Reader, choose a prompt, and review the combined source text and comments before copying. This collects annotations for the answer currently open in Reader, not every annotation in the conversation.
-
-### Ask from Reader
-
-Open Reader's lower-left send box, choose **Insert annotations**, then select a prompt. Edit or add to the inserted text as needed. It reaches ChatGPT only after you click send.
-
-### Insert into the ChatGPT composer
-
-In the annotation manager on the original page, choose **Current conversation**, then **Insert to input**. The conversation's annotations are appended after any existing input. Nothing is sent automatically.
-
-**Insert and delete** deletes the relevant annotations after successfully inserting them. Deletion happens when insertion succeeds, before you send the message. If insertion fails, the annotations remain. Use this action only when you no longer need to keep those notes separately.
-
-The **All annotations** view does not offer bulk insertion into the current conversation. A single annotation in Library can be inserted into the current composer only when it belongs to the current conversation.
-
-## Adjust the output format
-
-Reader's annotations and prompts settings let you adjust the output template, order, and prompt placement. Use **Copy annotations** to preview the result and check that it includes the source text and comments you need before applying a batch of revisions.
-
-To mark text with a color without writing a comment, use [Highlights](/ai-markdone/en/manual/highlights/). Highlight saving is independent of the annotation saving setting.
+To mark a passage without writing a note, pick a [highlight color](../highlights/).

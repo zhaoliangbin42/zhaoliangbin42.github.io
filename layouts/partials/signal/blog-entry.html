@@ -1,0 +1,15 @@
+{{- $labels := .labels -}}
+{{- with .page -}}
+  {{- $topic := index (.Params.categories | default (slice "Tips")) 0 -}}
+  <article class="archive-entry">
+    <a href="{{ .RelPermalink }}">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ cond $.en (.Date.Format "Jan 2") (.Date.Format "01.02") }}</time>
+      <h3>{{ .Title }}</h3>
+      <span class="archive-topic">{{ index $labels $topic | default $topic }}</span>
+      <p>{{ .Params.reading_summary | default .Params.summary | default (.Summary | plainify) }}</p>
+      {{ with partial "signal/archive-thumbnail.html" . }}
+        <img class="archive-thumbnail" src="{{ . }}" width="120" height="72" loading="lazy" decoding="async" alt="">
+      {{ end }}
+    </a>
+  </article>
+{{- end -}}

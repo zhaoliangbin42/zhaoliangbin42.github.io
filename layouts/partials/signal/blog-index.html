@@ -1,0 +1,57 @@
+{{- $copy := .copy -}}
+{{- $notes := .notes -}}
+{{- $en := .en -}}
+{{- $pager := .page.Paginate $notes -}}
+{{- $years := $notes.GroupByDate "2006" -}}
+<div class="wp-page wp-archive" data-wp-archive data-expanded data-page-size="{{ $pager.PagerSize }}">
+  <header class="archive-head">
+    <h1>{{ $copy.title }}</h1>
+    <label class="archive-search" data-archive-controls hidden>
+      {{ partial "signal/icon.html" "search" }}
+      <input type="search" data-wp-search aria-label="{{ $copy.search }}" placeholder="{{ $copy.search }}" autocomplete="off">
+    </label>
+  </header>
+  <div class="archive-controls" data-archive-controls hidden>
+    <div class="archive-topics" role="group" aria-label="{{ $copy.topics }}">
+      <button type="button" data-wp-topic="all" aria-pressed="true">{{ cond $en "All" "全部" }}</button>
+      {{ range $category := slice "Communication" "Tips" "Reflections" }}
+        <button type="button" data-wp-topic="{{ $category }}" aria-pressed="false">{{ index $.labels $category }}</button>
+      {{ end }}
+    </div>
+    <div class="archive-options">
+      <select data-year aria-label="{{ cond $en "Filter by year" "按年份筛选" }}">
+        <option value="">{{ cond $en "All years" "全部年份" }}</option>
+        {{ range $years }}<option value="{{ .Key }}">{{ .Key }}</option>{{ end }}
+      </select>
+      <label><input type="checkbox" data-summaries checked>{{ cond $en "Summaries" "显示摘要" }}</label>
+    </div>
+  </div>
+  <div class="archive-status">
+    <p data-wp-count role="status" aria-atomic="true">{{ len $notes }} {{ $copy.count }}</p>
+    <button type="button" data-clear-filters hidden>{{ $copy.reset }}</button>
+  </div>
+  <div class="archive-feed" data-original>
+    {{ range $pager.Pages.GroupByDate "2006" }}
+      <section class="archive-year" id="year-{{ .Key }}">
+        <h2>{{ .Key }}</h2>
+        <div class="archive-volume index-card">
+          {{ range .Pages }}
+            {{ partial "signal/blog-entry.html" (dict "page" . "labels" $.labels "en" $en) }}
+          {{ end }}
+        </div>
+      </section>
+    {{ end }}
+    {{ if gt $pager.TotalPages 1 }}
+      <nav class="archive-pages" aria-label="{{ cond $en "Post pages" "文章分页" }}">
+        {{ with $pager.Prev }}<a rel="prev" href="{{ .URL }}">{{ cond $en "Previous" "上一页" }}</a>{{ end }}
+        <span>{{ $pager.PageNumber }} / {{ $pager.TotalPages }}</span>
+        {{ with $pager.Next }}<a rel="next" href="{{ .URL }}">{{ cond $en "Next" "下一页" }}</a>{{ end }}
+      </nav>
+    {{ end }}
+  </div>
+  <div class="archive-feed" data-filtered hidden></div>
+  <div class="wp-empty" data-wp-empty hidden>
+    <h2>{{ $copy.empty }}</h2><p>{{ $copy.emptyHint }}</p>
+    <button type="button" data-wp-reset>{{ $copy.reset }}</button>
+  </div>
+</div>

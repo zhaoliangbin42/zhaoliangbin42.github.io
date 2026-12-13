@@ -1,0 +1,16 @@
+{{- /* The archive and filtered results share the same optional thumbnail. */ -}}
+{{- $src := "" -}}
+{{- with .Params.archive_image -}}
+  {{- if hasPrefix . "/images/signal/" -}}
+    {{- $src = relURL . -}}
+  {{- else -}}
+    {{- with $.Resources.GetMatch . -}}
+      {{- if eq (path.Ext .Name) ".svg" -}}
+        {{- $src = .RelPermalink -}}
+      {{- else -}}
+        {{- $src = (.Fit "360x216 webp q85").RelPermalink -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $src -}}

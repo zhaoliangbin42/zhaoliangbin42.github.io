@@ -1,0 +1,240 @@
+.academic-cv {
+  width: min(calc(100% - 2 * var(--gutter)), 920px);
+  margin-inline: auto;
+  padding-block: calc(var(--signal-header-height) + clamp(32px, 5vw, 68px)) 72px;
+  overflow-wrap: anywhere;
+}
+.cv-heading {
+  max-width: 760px;
+}
+.cv-document-title,
+.cv-date {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.cv-heading h1 {
+  margin: 0.32em 0 0.45em;
+  font-family: var(--font-display);
+  font-weight: 670;
+  letter-spacing: -.035em;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1.12;
+  color: var(--ink);
+}
+.cv-degree {
+  font-size: 0.45em;
+  font-weight: 550;
+  letter-spacing: -.01em;
+  color: var(--secondary);
+  white-space: nowrap;
+}
+.cv-introduction {
+  max-width: 65ch;
+  line-height: 1.8;
+  color: var(--secondary);
+}
+.cv-contact,
+.cv-entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.2rem;
+  margin-block: 1.1rem;
+  font-size: 0.9rem;
+}
+.academic-cv a {
+  color: var(--link);
+  text-underline-offset: 0.18em;
+}
+.academic-cv a:hover {
+  text-decoration: underline;
+}
+.cv-print {
+  padding: .6rem 1.05rem;
+  min-height: 44px;
+  border: 0;
+  border-radius: 100px;
+  color: var(--ink);
+  background: var(--soft);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+.cv-print:hover {
+  background: var(--tint);
+  color: var(--link);
+}
+.academic-cv :is(button, a):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+.cv-section {
+  display: grid;
+  grid-template-columns: minmax(130px, 0.27fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 46px);
+  margin-top: var(--card-gap);
+  padding: var(--card-pad);
+}
+.cv-section h2 {
+  margin: 0;
+  font-size: 1.13rem;
+  line-height: 1.5;
+}
+.cv-entries li + li {
+  margin-top: 16px;
+}
+.cv-entry-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.9rem;
+  line-height: 1.5;
+}
+.cv-entry-heading strong,
+.cv-entry-heading a {
+  font-weight: 650;
+}
+.cv-entry-heading a {
+  color: var(--ink);
+}
+.cv-entry-heading a:hover {
+  color: var(--link);
+}
+.cv-date {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.cv-entries p {
+  margin: 0.22em 0 0;
+  line-height: 1.6;
+  color: var(--secondary);
+  font-size: 0.92rem;
+}
+.cv-entries cite {
+  color: var(--ink);
+}
+@media (max-width: 680px) {
+  .cv-section {
+    display: block;
+    margin-top: 27px;
+    padding: var(--card-pad);
+  }
+  .cv-section h2 {
+    margin-bottom: 16px;
+  }
+  .cv-entry-heading {
+    flex-wrap: wrap;
+    gap: 0.1rem 0.6rem;
+  }
+}
+@media screen and (min-width: 760px) {
+  .cv-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(205px, 0.36fr);
+    column-gap: clamp(20px, 5vw, 65px);
+    align-items: start;
+    max-width: none;
+  }
+  .cv-document-title {
+    grid-column: 1/-1;
+    font-weight: 600;
+    color: var(--link);
+  }
+  .cv-heading h1 {
+    grid-column: 1;
+    margin: 12px 0 14px;
+  }
+  .cv-introduction {
+    grid-column: 1;
+  }
+  .cv-contact {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    margin: 0 0 12px;
+  }
+  .cv-print {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: start;
+  }
+  .cv-section:first-of-type {
+    margin-top: 32px;
+  }
+  .cv-section h2 {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: clamp(22px, 2vw, 27px);
+  }
+  .cv-date {
+    font-size: .8125rem;
+  }
+}
+@media print {
+  .academic-cv {
+    width: auto;
+    max-width: none;
+    padding: 0;
+    color: #000;
+    font-size: 10pt;
+  }
+  .cv-document-title,
+  .cv-date {
+    font-size: 9pt;
+  }
+  .cv-heading {
+    max-width: none;
+  }
+  .cv-heading h1 {
+    font-size: 27pt;
+    margin-block: 0.18em;
+  }
+  .cv-contact {
+    margin-block: 5pt;
+    font-size: 9pt;
+  }
+  .cv-print {
+    display: none;
+  }
+  .cv-section {
+    display: block;
+    margin-top: 11pt;
+    padding: 6pt 0 0;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+  .cv-section h2 {
+    font-size: 12pt;
+    margin: 0 0 4pt;
+    break-after: avoid;
+  }
+  .cv-entries li {
+    break-inside: avoid;
+  }
+  .cv-entries li + li {
+    margin-top: 6pt;
+  }
+  .cv-entries p {
+    margin-top: 0;
+    font-size: 9.5pt;
+    line-height: 1.4;
+  }
+  .cv-entry-heading {
+    flex-wrap: nowrap;
+  }
+  .cv-introduction,
+  .cv-entry-heading {
+    line-height: 1.4;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 14mm 16mm;
+}

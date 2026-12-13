@@ -7,11 +7,17 @@
         menu.querySelector("summary")?.focus();
       }
     });
-    menu.querySelectorAll("a").forEach((link) =>
-      link.addEventListener("click", () => {
+    document.addEventListener("click", (event) => {
+      if (menu.open && (!menu.contains(event.target) || event.target.closest("nav a"))) {
         menu.open = false;
-      }),
-    );
+      }
+    });
+    menu.addEventListener("focusout", (event) => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+    matchMedia("(max-width: 760px)").addEventListener("change", () => {
+      menu.open = false;
+    });
   });
 
   document.querySelectorAll(".amd-workflow-nav").forEach((nav) => {
@@ -61,5 +67,29 @@
     };
     update();
     media.addEventListener("change", update);
+    menu.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !media.matches && menu.open) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+    menu.addEventListener("click", (event) => {
+      if (!media.matches && event.target.closest("a[href]")) menu.open = false;
+    });
   });
 })();
+
+document.querySelectorAll("[data-guide-preview]").forEach((preview) => {
+  const controls = preview.querySelector(".amd-preview-controls");
+  const buttons = [...controls.querySelectorAll("button")];
+  controls.hidden = false;
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      for (const tab of buttons) {
+        const selected = tab === button;
+        tab.setAttribute("aria-pressed", String(selected));
+        document.getElementById(tab.getAttribute("aria-controls")).hidden = !selected;
+      }
+    });
+  });
+});

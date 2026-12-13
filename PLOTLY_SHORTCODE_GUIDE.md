@@ -136,9 +136,9 @@
 ## 🎨 样式定制
 
 Shortcode已内置与你的主题匹配的样式：
-- 主题色：`#ad5389` (渐变紫)
-- 标题色：`#3c1053` (深紫)
-- 网格：`#e8e8e8` (浅灰)
+- 主题色：`#b4462d` (朱砂色)
+- 标题色：`#252326` (石墨)
+- 网格：`#e6e1df` (浅灰)
 
 ## ⚡ 性能提示
 
@@ -177,7 +177,7 @@ def create_interactive_plot(func, param_name, param_values, title):
         fig.add_trace(go.Scatter(
             x=x, y=y,
             mode='lines',
-            line=dict(color='#ad5389', width=3),
+            line=dict(color='#b4462d', width=3),
             name=f'{param_name} = {param_val}',
             visible=(param_val == param_values[1])
         ))

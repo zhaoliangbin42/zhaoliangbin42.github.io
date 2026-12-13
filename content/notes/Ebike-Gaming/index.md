@@ -4,9 +4,11 @@ meta_title: "小电驴博弈趣事"
 description: ""
 date: 2025-12-01
 image: "index.assets/banner.png"
+archive_image: "index.assets/Gemini_Generated_Image_k5bk5sk5bk5sk5bk - 01.png"
 categories: ["Reflections"]
 author: "Liangbin"
 tags: ["Reflections"]
+reading_summary: "开车嫌小电驴钻空子，骑上去又觉得这条缝刚好。都是我朋友说的。"
 summary: "在城市道路上，小电驴是一种很神奇的存在。它既不是车，也不是人，介于秩序与混乱之间，像是现代交通体系中的野生动物，靠直觉与勇气闯荡。在北京，十里之内，电驴最快的事实，也让小电驴保有量急剧扩张，随之而来的就是小电驴与原有道路交通之间的各种顶级博弈行为。这些博弈行为让我感慨：人工智能想要模仿，还道阻且长。"
 math: false
 draft: false

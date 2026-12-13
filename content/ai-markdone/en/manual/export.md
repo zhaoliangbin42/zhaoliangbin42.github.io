@@ -1,6 +1,6 @@
 ---
 title: "Export messages and offline files"
-description: "Select ChatGPT messages and export Markdown, an offline ZIP with attachments, PDF, or PNG, with options for charts and long content."
+description: "Save selected exchanges as Markdown, an offline ZIP, PDF or PNG. Edit equations, add images and adjust page settings before printing."
 type: "ai-markdone"
 amd_lang: "en"
 page_kind: "manual_feature"
@@ -12,53 +12,48 @@ next_url: "/ai-markdone/en/manual/settings/"
 next_label: "Next: settings"
 ---
 
-Open **Export** from a reply toolbar or directory preview to save selected questions and replies locally. Text, code, formulas, and charts have different output needs. Choose a format and check the selected messages before saving.
+If a derivation and its correction are several replies apart, you can save just those two exchanges. For a handout, you can also remove the detours and edit the equations before printing.
 
-## Select the messages to save
+## Choose the exchanges and format
 
-1. Expand the toolbar below the target reply and choose **Export**, or use Export in its directory preview.
-2. The dialog initially selects the current reply's entry. It does not automatically select the whole conversation.
-3. Click numbered entries to add or remove them. Use **Select all**, **Invert selection**, or **Deselect all** for batch selection.
-4. Check the selected count, choose a format, and click **Save**.
+1. Select **Export** below a reply or in its directory preview. **Export messages** starts with that exchange selected.
+2. Click numbers to add or remove exchanges. You can also **Select all**, **Invert selection** or **Deselect all**. Each question stays with its answer, in conversation order.
+3. Choose a format, review the options and select **Save**. To edit a PDF first, select **Preview & edit**.
 
-The file follows the original conversation order and includes the selected entries' available questions and replies. The numbers represent messages currently obtained by the extension, not a guarantee that every earlier message has loaded. If replies are missing, load more history in ChatGPT, then reopen Export and check the selection. See [Message navigation](/ai-markdone/en/manual/message-navigation/).
+| What you need | Format |
+|---|---|
+| Text you can edit in a notes app | **Markdown** downloads a `.md` file. |
+| Charts you can read offline | **Markdown offline bundle (ZIP)** packages the text with available attachments. |
+| A printable document | **PDF** opens the print dialog or lets you edit a draft first. |
+| An image of one or more exchanges | **PNG** |
 
-## Choose a format
+If earlier replies are missing, close the dialog, load the older messages in the [directory](../message-navigation/) and reopen Export messages. Select all covers the entries listed in this dialog.
 
-| Format | What you receive | When to use it |
-|---|---|---|
-| Markdown | A `.md` file with editable text, code, and formula source. | Further editing, note-taking, or version control. |
-| Markdown offline bundle (ZIP) | `conversation.md` and supported image attachments in one ZIP. | Keeping supported charts and cards alongside the text. |
-| PDF | A document in the browser's print dialog. Choose **Save as PDF** there. | Reading, archiving, or sharing a fixed-layout document. |
-| PNG | One image, or a ZIP when the output needs multiple image files. | Sharing long images or placing content in presentations. |
+## Edit a PDF before printing
 
-**PNG packaging depends on the number of output images, not simply the number of selected messages.** One very long reply may need several images, while several short replies may fit in one.
+Select at least one exchange and choose **PDF → Preview & edit**. For example, remove a repeated question, add a heading to a derivation and put the corrected equation below the original.
 
-## Keep charts, cards, and other rich content
+{{< amd-guide-image file="pdf-editor.png" alt="PDF draft showing Markdown and LaTeX on the left and the typeset preview on the right" caption="Edit the Markdown on the left and check the FFT equation and frequency table on the right. Drag the divider to resize the panes." >}}
 
-Ordinary Markdown copy and `.md` export preserve readable labels, explanations, or available data for supported charts and cards. They do not turn every interactive component into executable code.
+- **Edit the text.** Write Markdown directly or use the toolbar for headings, lists, code, tables and inline or display formulas.
+- **Insert image.** Choose a PNG, JPEG, WebP or GIF up to 8 MB per file. If the draft reaches its image limit, try a smaller file.
+- **Page setup.** Choose Formal, Clean or Notes, then A4 or Letter. A new draft starts with Formal, A4 and 20 mm margins. You can set margins from 8 to 36 mm.
+- **Save PDF.** Check the final page breaks, scale and paper size in your browser’s print preview. Choose **Save as PDF** as the destination and save.
 
-Choose **Markdown offline bundle (ZIP)** when you need supported visual attachments. Extract the archive and open `conversation.md`. Keep its relative location to the `assets` folder; moving only the Markdown file can break image references.
+Edits apply only to this PDF. Your original conversation stays intact. If you choose **Discard edits** when leaving, the next draft starts over. If Preview & edit is missing, check that PDF is selected and look for an extension update.
 
-For PDF and PNG, **Charts and rich content** appears only when selected messages contain relevant rich blocks:
+## Keep charts and images
 
-- **Include images** attempts to preserve static visuals.
-- **Use text placeholders** substitutes readable descriptions.
+Extract the ZIP and open `conversation.md`. If you move it, take the adjacent `assets` folder with it. An ordinary Markdown file can keep image links, but those need a connection and may expire.
 
-Content that has not loaded, cannot be accessed, exceeds processing limits, or is not supported may use a text explanation. The completion message reports how many images were included and which content needed placeholders. Offline files do not retain chart interactions, buttons, or features requiring the website. Not every ordinary remote image is guaranteed to work offline either.
+PDF, PNG and offline bundles include static images when available. Interactive charts and cards still need the original site for their controls. If a visual hasn’t loaded, can’t be read or exceeds the size limit, you’ll see a text description. Choose **Use text placeholders** for a text-only version.
 
-## Adjust content and image size
+## Adjust links, code and image quality
 
-- **Settings → Reading & messages → Content to keep** controls reply links and code blocks. By default, link destinations are removed and code blocks retained. These options also apply to whole-message Markdown copy and Reader.
-- **Settings → Copy & export** controls formula formatting in Markdown output.
-- **Settings → Copy & export → Message PNG images** controls width presets, custom width, and pixel ratio. For oversized or difficult exports, reduce the width or ratio, or select fewer messages.
+- For Markdown and ZIP, change the link, code block and formula options for this export.
+- Set your usual preferences under **Settings → Reading & messages → Content to keep**. By default, code blocks and link text stay, while destination URLs are removed. Choose formula formatting under **Copy & export**.
+- For PNG, adjust width and pixel ratio under **Copy & export**. For a very long image, AI-MarkDone tries a lower pixel ratio first. If the result still exceeds the single-image limit, you’ll get a ZIP of numbered PNG files. If the export is too large or you need finer detail, select fewer exchanges at a time.
 
-You can inspect progress or choose **Cancel** while processing. PDF preparation eventually opens the browser's own print dialog; save or cancel there once it opens.
+To paste the current reply into another app, hover over **Copy Markdown** and choose **Copy as PNG**. If the extension reports a download, look in your downloads folder.
 
-## Copy only the current reply as an image
-
-Hover over **Copy Markdown** in the reply toolbar and choose **Copy as PNG** above it. This processes the current reply without opening the batch-selection dialog.
-
-If one image is generated, AI-MarkDone attempts to write it to the clipboard. An ordinary clipboard-write failure may fall back to downloading the image. If the browser explicitly lacks image-clipboard support, an error is shown; use **Export → PNG** instead. Multiple generated images are downloaded as a ZIP rather than copied as one image.
-
-Open saved files and inspect formulas, tables, code, and chart explanations. Keep a Markdown copy as well if you need an editable version.
+You can cancel while the extension prepares the file. Once the print dialog opens, use the browser’s controls to cancel or save.

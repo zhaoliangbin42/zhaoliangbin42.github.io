@@ -11,38 +11,26 @@ next_url: "/ai-markdone/en/manual/reader/"
 next_label: "Next: Reader"
 ---
 
-AI-MarkDone is available as a desktop extension for Chrome and Firefox. Use it on ChatGPT after installation; you do not need a separate AI-MarkDone account.
+Install AI-MarkDone in a desktop browser and open a ChatGPT conversation. You can try it with your usual ChatGPT account.
 
-## Install from the official store
+## Install the extension
 
-- [Chrome Web Store: AI-MarkDone](https://chromewebstore.google.com/detail/ai-markdone/bmdhdihdbhjbkfaaainidcjbgidkbeoh)
-- [Firefox Add-ons: AI-MarkDone](https://addons.mozilla.org/en-US/firefox/addon/ai-markdone/)
+- [Chrome Web Store](https://chromewebstore.google.com/detail/ai-markdone/bmdhdihdbhjbkfaaainidcjbgidkbeoh) for Chrome 111 or later
+- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/ai-markdone/) for Firefox 128 or later
 
-The current packages declare Chrome 111 and Firefox 128 as their minimum versions. Using your browser's current stable version is recommended. This site does not provide Safari or mobile-browser packages.
+Browser stores can receive updates at different times. If Grouped directory mode or **Preview & edit** for PDFs is missing, check your installed version and available updates in your browser’s extensions manager.
 
-## Open it for the first time
+## Copy your first reply
 
-1. Add the extension from the matching store and confirm the installation prompt.
-2. Open ChatGPT, sign in, and enter a conversation with existing replies.
-3. If the tab was already open before installation, refresh it once.
-4. Look below a reply for the AI-MarkDone toolbar. Hover over **More** to expand actions that are not kept visible, such as **Reader**, **Bookmark**, and **Export**.
-5. Click the AI-MarkDone extension icon in the browser toolbar to open the management panel, then open **Settings** there.
+1. Open [ChatGPT](https://chatgpt.com/). Reload the tab if it was open before installation.
+2. Open an existing conversation or ask, “What is a fast Fourier transform?”
+3. Wait for the reply to finish. Hover over **More** below it and choose **Copy Markdown**.
+4. Paste into a notes app or text editor to see the headings, lists and formula source.
 
-You can pin the extension icon to the browser toolbar for easier access to Library and Settings. New installations show the message directory by default. Input enhancement can also be adjusted in Settings.
+From the same toolbar, open [Reader](../reader/) to focus on a long answer or use [Bookmark](../bookmarks/) to save the exchange. To write your own equation, see [Formulas in the composer](../composer/).
 
-## Try one action
+## Find Settings and Library
 
-- Keep editable text: choose **Copy Markdown**, then paste into an editor.
-- Read a long reply: open **Reader**.
-- Keep something for later: add a bookmark.
-- Write a formula in the input box: see [Input formula assistance](/ai-markdone/en/manual/composer/).
+Click AI-MarkDone in the browser toolbar or at the bottom right of ChatGPT. The panel includes Library, Settings and Feature overview. Pin the extension in your browser toolbar for quick access.
 
-## After an update, or when buttons are missing
-
-1. Confirm the extension is enabled in this browser profile and allowed to access ChatGPT.
-2. Refresh ChatGPT. A tab left open during an extension update may still be running older code.
-3. Wait for the reply to finish. Messages that are still loading, still generating, or are not ordinary replies may not have every action.
-4. Check **Settings → Buttons**, and look inside **More** for actions that are hidden or not kept visible.
-5. If the problem remains, record the browser and extension versions and follow [Troubleshooting](/ai-markdone/en/manual/troubleshooting/).
-
-Signing out of ChatGPT is usually unnecessary. Do not start by uninstalling the extension to troubleshoot buttons: uninstalling can remove the local Library. Make a [backup](/ai-markdone/en/manual/privacy-storage/) first.
+If the reply buttons are missing, check that the extension is enabled and allowed to run on ChatGPT. Reload, wait for the reply to finish and look under **Settings → Buttons & shortcuts → Buttons → Message buttons**. See [Troubleshooting](../troubleshooting/) if you’re still stuck. [Back up Library](../privacy-storage/) before reinstalling.

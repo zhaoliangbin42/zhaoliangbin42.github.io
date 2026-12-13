@@ -1,6 +1,6 @@
 ---
-title: "Research"
-description: "I study wireless communications and signal processing, exploring how communication systems can also sense the world around them."
+title: "Publications"
+description: "My main research areas are wireless communication, signal processing, and integrated sensing and communication (ISAC)."
 translationKey: "research"
 draft: false
 ---

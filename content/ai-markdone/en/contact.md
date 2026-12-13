@@ -1,6 +1,6 @@
 ---
 title: "AI-MarkDone contact and feedback"
-description: "Contact AI-MarkDone by email or GitHub Issue for feedback about ChatGPT Reader, Markdown copy, formulas, bookmarks, exports, and annotations."
+description: "Contact the developer by email or open a GitHub issue. Include your browser and extension versions and the steps that led to the problem."
 type: "ai-markdone"
 layout: "single"
 page_kind: "contact"

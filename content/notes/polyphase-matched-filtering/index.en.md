@@ -7,6 +7,7 @@ image: "index.assets/banner.png"
 categories: ["Communication"]
 author: "Liangbin"
 tags: ["Signal Processing"]
+reading_summary: "I work out the matrices for 32- and 64-way parallel matched filters, starting from the filter coefficients."
 summary: "Derivations and implementation notes for variable-rate pulse shaping and high-speed parallel matched filters."
 math: true
 draft: false

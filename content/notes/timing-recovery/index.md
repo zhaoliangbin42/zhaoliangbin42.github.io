@@ -4,16 +4,18 @@ meta_title: "定时同步算法"
 description: ""
 date: 2022-08-03
 image: "index.assets/banner.png"
+archive_image: "index.assets/raised-cosine.svg"
+archive_image_alt: "滚降系数为 0、0.5 和 1 时的升余弦脉冲，在符号采样时刻以外呈现不同的旁瓣。"
 categories: ["Communication"]
 author: "Liangbin"
 tags: ["Signal Processing"]
-summary: "介绍了通信系统中经典的自适应信道均衡算法，包括Sato算法、CMA恒模算法、MMA多模算法、DD算法、MCMA改进恒模算法及CADAMA等算法原理。"
+summary: "整理频域匹配滤波与 O&M 定时同步，并讨论 Gardner 算法的特点、误差公式与频偏影响。"
 math: true
 draft: false
 
 translationKey: "notes-timing-recovery"
 aliases: ["/writing/timing-recovery/"]
-reading_summary: "整理频域匹配滤波与 O&M 定时同步，并讨论 Gardner 算法的特点、误差公式与频偏影响。"
+reading_summary: "整理了 O&M 定时同步的推导。再改一改滚降系数，看看 Gardner 检测器的自噪声怎么变。"
 ---
 
 ## 频域匹配滤波联合O&M算法定时同步

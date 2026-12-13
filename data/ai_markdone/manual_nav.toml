@@ -24,8 +24,8 @@ en = "Reading and navigation"
 
   [[groups.items]]
   id = "message-navigation"
-  zh = "消息目录与位置"
-  en = "Messages and reading position"
+  zh = "消息目录、大纲与搜索"
+  en = "Directory, outline and search"
   zhURL = "/ai-markdone/manual/message-navigation/"
   enURL = "/ai-markdone/en/manual/message-navigation/"
 
@@ -37,9 +37,11 @@ en = "Reading and navigation"
   enURL = "/ai-markdone/en/manual/sticky/"
 
 [[groups]]
-id = "copy-formulas"
-zh = "复制与公式"
-en = "Copying and formulas"
+id = "copy-export"
+zh = "复制与导出"
+en = "Copy and export"
+zhAnchor = "复制与公式"
+enAnchor = "copying-and-formulas"
 
   [[groups.items]]
   id = "copy-markdown"
@@ -56,6 +58,18 @@ en = "Copying and formulas"
   enURL = "/ai-markdone/en/manual/partial-copy/"
 
   [[groups.items]]
+  id = "export"
+  zh = "导出问答与编辑 PDF"
+  en = "Export and edit PDFs"
+  zhURL = "/ai-markdone/manual/export/"
+  enURL = "/ai-markdone/en/manual/export/"
+
+[[groups]]
+id = "formulas-input"
+zh = "公式与输入"
+en = "Formulas and writing"
+
+  [[groups.items]]
   id = "formulas"
   zh = "回答中的公式"
   en = "Formulas in answers"
@@ -64,8 +78,8 @@ en = "Copying and formulas"
 
   [[groups.items]]
   id = "composer"
-  zh = "输入框公式"
-  en = "Formulas in the composer"
+  zh = "输入公式与提示词"
+  en = "Formulas and prompts in the composer"
   zhURL = "/ai-markdone/manual/composer/"
   enURL = "/ai-markdone/en/manual/composer/"
 
@@ -76,8 +90,8 @@ en = "Highlights and annotations"
 
   [[groups.items]]
   id = "highlights"
-  zh = "内容高亮"
-  en = "Highlights"
+  zh = "高亮与高亮栏"
+  en = "Highlights and Sticky"
   zhURL = "/ai-markdone/manual/highlights/"
   enURL = "/ai-markdone/en/manual/highlights/"
 

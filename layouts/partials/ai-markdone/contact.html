@@ -15,7 +15,7 @@
 <section class="amd-section amd-contact-section">
   <div class="amd-container">
     <div class="amd-contact-grid">
-      <article class="amd-contact-card">
+      <article class="amd-contact-card index-card">
         <h2>{{ if $isEN }}Email{{ else }}邮件{{ end }}</h2>
         <p>
           {{ if $isEN }}
@@ -28,7 +28,7 @@
           >zhaoliangbin42@gmail.com</a
         >
       </article>
-      <article class="amd-contact-card">
+      <article class="amd-contact-card index-card">
         <h2>GitHub Issues</h2>
         <p>
           {{ if $isEN }}
@@ -50,7 +50,7 @@
           {{ end }}{{ partial "ai-markdone/icon.html" (dict "name" "arrow-up-right") }}</a
         >
       </article>
-      <article class="amd-contact-card">
+      <article class="amd-contact-card index-card">
         <h2>
           {{ if $isEN }}For a problem report{{ else }}反馈问题时请附上{{ end }}
         </h2>
@@ -64,9 +64,10 @@
           </li>
           <li>
             {{ if $isEN }}
-              Steps that lead to the problem.
+              Where you started (the ChatGPT page, Reader, or Library) and the
+              steps that reproduce the problem.
             {{ else }}
-              从哪个入口开始、做了哪些操作。
+              问题发生在 ChatGPT 原页面、阅读器还是资料库，以及复现问题的步骤。
             {{ end }}
           </li>
           <li>

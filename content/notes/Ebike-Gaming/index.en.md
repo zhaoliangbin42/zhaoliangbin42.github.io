@@ -4,9 +4,11 @@ meta_title: "The Everyday Game Theory of E-Bikes"
 description: "On city streets, e-bikes occupy a curious position between cars and pedestrians, order and chaos. In Beijing, they can be the fastest option for trips within a few kilometers, and their growing numbers create all kinds of strategic encounters with the existing traffic system. Watching these games makes me think that AI still has a long way to go before it can imitate them."
 date: 2025-12-01
 image: "index.assets/banner.png"
+archive_image: "index.assets/Gemini_Generated_Image_k5bk5sk5bk5sk5bk - 01.png"
 categories: ["Reflections"]
 author: "Liangbin"
 tags: ["Reflections"]
+reading_summary: "Too narrow for a car. Just right for an e-bike. Or so a friend tells me."
 summary: "On city streets, e-bikes occupy a curious position between cars and pedestrians, order and chaos. In Beijing, they can be the fastest option for trips within a few kilometers, and their growing numbers create all kinds of strategic encounters with the existing traffic system. Watching these games makes me think that AI still has a long way to go before it can imitate them."
 math: false
 draft: false

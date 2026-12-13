@@ -7,6 +7,7 @@ image: "index.assets/banner.png"
 categories: ["Tips"]
 author: "Liangbin"
 tags: ["Ubuntu"]
+reading_summary: "I edit code on the server with VS Code and leave simulations running in Byobu when I close my laptop."
 summary: "How can researchers work more comfortably with remote Ubuntu servers?"
 math: false
 draft: false
